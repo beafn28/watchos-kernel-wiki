@@ -1,4 +1,4 @@
-### 3.52.2 `AppleJPEGDriver`: las strings de overflow son logging a posteriori, no un check preventivo — candidato sin confirmar
+### 3.52.2 `AppleJPEGDriver`: las strings de overflow son logging a posteriori, no un check preventivo, candidato sin confirmar
 
 Reversing profundo de `AppleJPEGDriverUserClient` (subclase directa confirmada de `IOUserClient` por cruce de bytes entre dos binarios distintos de esta investigación, el mismo puntero `superMetaClass` ya identificado en `AppleMultitouchDriver`, [§3.49.1](../sec3/sec3-055-3-49-1-applefirmwareupdatekext-un-bypass-real-de-validacion-de-firmwar.md)). La API real (vía firmas C++ completas conservadas en los strings de logging): `newUserClient`/`startDecoder`/`startDecoderExt`/`startEncoder`/`startEncoderExt`. **Antes de tocar DMA, sí hay hardening real preexistente**: `doRestOfBufferSetupForDecode_gated`/`_Encode_gated` y `setupBuffersForCoding_gated` validan en software alineación de 32/4/4096 bytes de origen/destino, contigüidad de memoria, y tamaño esperado vs. real de la `IOSurface` antes de aceptar el buffer del cliente.
 

@@ -1,4 +1,4 @@
-### 3.52.22 Corrección importante: 3 de los 6 kexts de audio/video/display marcados "sin superficie de userspace" sí tienen `UserClient` real — el triage por strings se equivocó
+### 3.52.22 Corrección importante: 3 de los 6 kexts de audio/video/display marcados "sin superficie de userspace" sí tienen `UserClient` real, el triage por strings se equivocó
 
 Seis kexts (`AppleSynopsysOTGDevice`, `AppleEmbeddedAudio`, `AppleM2ScalerCSCDriver`, `AppleVXD393`, `ApplePMGR`, `AppleAVEM8`) habían quedado marcados en §3 (triage temprano por strings, lista de 12 kexts) como "sin superficie de userspace ni dato sensible visible". Una decompilación real con Ghidra headless (forzando modo Thumb donde el auto-analyzer clasificaba erróneamente constructores como datos, mismo patrón documentado ya varias veces en esta investigación) encuentra que **esa conclusión era correcta para 3 de los 6, pero falsa para los otros 3.**
 

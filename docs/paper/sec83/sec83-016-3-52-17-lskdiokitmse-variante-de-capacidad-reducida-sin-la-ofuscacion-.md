@@ -1,4 +1,4 @@
-### 3.52.17 `LSKDIOKitMSE`: variante de capacidad reducida, sin la ofuscación del original — cierra los ~20 candidatos recuperados por strings
+### 3.52.17 `LSKDIOKitMSE`: variante de capacidad reducida, sin la ofuscación del original, cierra los ~20 candidatos recuperados por strings
 
 Último de los ~20 candidatos recuperados solo por strings a lo largo de las tandas de control de calidad, decompilado a fondo. Tamaño confirmado contra el plist: 16.384 B frente a los 442.368 B del `LSKDIOKit` original (27x más pequeño). **Hallazgo central: NO tiene la misma ofuscación de flujo de control del original ([§3.51](../sec3/sec3-056-3-51-lskdiokit-el-unico-binario-de-toda-la-sesion-con-ofuscacion-delib.md)).** Arquitectura plana, sin dispatcher centralizado: cada selector tiene su propia función 1:1 de delegación directa a una vtable interna: el mismo patrón ya documentado para `FairPlayIOKitUserClient` ([§3.23](../sec3/sec3-027-3-23-fairplay-lskd-los-binarios-mas-silenciosos-de-toda-la-sesion-y-un.md)), no el patrón de dispatchers con aritmética XOR/overflow disfrazada del `LSKDIOKit` original. No hay nada que desofuscar aquí.
 

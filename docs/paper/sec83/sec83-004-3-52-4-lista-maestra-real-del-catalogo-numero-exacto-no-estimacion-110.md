@@ -1,4 +1,4 @@
-### 3.52.4 Lista maestra real del catálogo: número exacto, no estimación — 110 de 162 tocados, 52 sin ningún tipo de atención
+### 3.52.4 Lista maestra real del catálogo: número exacto, no estimación (110 de 162 tocados, 52 sin ningún tipo de atención)
 
 **Reemplazo de las estimaciones vagas ("~22", "~37-40") por un cruce automatizado real.** Se cruzó el catálogo completo de 162 kexts (`tool/kext_catalog_63.tsv`) contra todo lo mencionado en este documento, los reportes de QC, y los binarios ya extraídos en `tool/*.bin`, verificando sin falsos positivos por coincidencia parcial de nombre. **Resultado exacto: 110/162 kexts tienen algún tipo de atención (reversing real, verificación por strings, o descarte documentado). Quedan 52 sin ningún tipo de atención.**
 
