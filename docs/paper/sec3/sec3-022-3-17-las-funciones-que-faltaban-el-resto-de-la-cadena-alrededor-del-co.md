@@ -1,6 +1,6 @@
 ### 3.17 Las funciones que faltaban: el resto de la cadena alrededor del consumidor de certificado (`0x80e0165c`)
 
-Un barrido de verificación detectó algo real: estas 6 funciones se habían analizado en profundidad al principio de la investigación (anotadas entonces en mis notas de trabajo) pero **nunca se escribieron en este documento**. Se corrige aquí, no se oculta el hueco.
+Estas 6 funciones se analizaron en profundidad al principio de la investigación (anotadas entonces en mis notas de trabajo), pero nunca llegaron a documentarse formalmente hasta ahora.
 
 **`FUN_80e012ec` (408 bytes):** llama a tres stubs de `corecrypto` ya catalogados (`0x805e5ef0`, `0x805eea54`, `0x805f3268`) más el patrón `trap-on-overflow` ya documentado, consistente con una operación criptográfica real (hash o verificación de firma), sin poder identificar cuál exactamente.
 
