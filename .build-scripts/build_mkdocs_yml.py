@@ -43,7 +43,7 @@ nav = [
 ]
 
 config = {
-    "site_name": "watchOS Kernel Wiki — Apple Watch Series 2 (Watch2,3)",
+    "site_name": "watchOS Kernel Wiki: Apple Watch Series 2 (Watch2,3)",
     "site_url": "https://beafn28.github.io/watchos-kernel-wiki/",
     "copyright": "CC BY-NC-SA 4.0",
     "site_description": "Ingeniería inversa del kernel y kexts de watchOS 6.3 en un Apple Watch Series 2 (Watch2,3). Investigación de seguridad autorizada sobre un dispositivo propio.",

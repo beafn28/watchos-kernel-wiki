@@ -1,4 +1,4 @@
-# watchOS Kernel Wiki — Apple Watch Series 2 (`Watch2,3`)
+# watchOS Kernel Wiki: Apple Watch Series 2 (`Watch2,3`)
 
 Ingeniería inversa del kernel (XNU) y sus kexts en **watchOS 6.3**, sobre un **Apple Watch Series 2 de 38mm, modelo `Watch2,3`** (chip `S1P`/`T8002`, ARMv7k) propiedad del investigador. Investigación de seguridad autorizada, sin jailbreak y sin dispositivo comprometido: todo el análisis es estático, sobre el kernelcache y los kexts extraídos del firmware público de Apple.
 

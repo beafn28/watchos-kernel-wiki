@@ -1,6 +1,6 @@
 # Mapa de arquitectura
 
-Vista de conjunto de cómo encajan entre sí los componentes del kernel de watchOS 6.3 (`Watch2,3`) ya documentados en el [whitepaper](paper-intro.md). Cada nodo enlaza a la página donde se decompiló/confirmó ese componente — nada de lo que aparece aquí es una relación inferida sin evidencia de código, salvo que el propio texto de la página lo marque explícitamente como inferencia.
+Vista de conjunto de cómo encajan entre sí los componentes del kernel de watchOS 6.3 (`Watch2,3`) ya documentados en el [whitepaper](paper-intro.md). Cada nodo enlaza a la página donde se decompiló/confirmó ese componente: nada de lo que aparece aquí es una relación inferida sin evidencia de código, salvo que el propio texto de la página lo marque explícitamente como inferencia.
 
 ## 1. Cadena de confianza de arranque y firma de código
 
@@ -21,7 +21,7 @@ graph LR
     click E "../paper/sec3/sec3-021-3-16-barrido-final-individual-sobre-amfi-sandbox-y-las-funciones-media/"
 ```
 
-**Estado**: los cuatro nodos reales (A-D) están decompilados a fondo, con el hallazgo más fuerte de toda la sesión siendo la CA `"img4 test secp256r1 Root Certificate Authority"` embebida en un kext `RELEASE` — [§3.8](paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md). Si esa CA es aceptada en producción real (nodo punteado F) es la pregunta abierta de mayor valor de toda la investigación, sin resolver.
+**Estado**: los cuatro nodos reales (A-D) están decompilados a fondo, con el hallazgo más fuerte de toda la sesión siendo la CA `"img4 test secp256r1 Root Certificate Authority"` embebida en un kext `RELEASE` (ver [§3.8](paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md)). Si esa CA es aceptada en producción real (nodo punteado F) es la pregunta abierta de mayor valor de toda la investigación, sin resolver.
 
 ## 2. Cadena de cifrado de almacenamiento en reposo
 
@@ -40,7 +40,7 @@ graph LR
     click MBOX "../paper/sec3/sec3-054-3-49-los-ultimos-4-del-top-10-el-framework-mailbox-que-confirma-el-aop/"
 ```
 
-**Estado**: arquitectura completa confirmada por código (strings `sep_wrapped`, `unwrap_media_key_from_class`). `apfs.kext` tiene un pendiente propio de atribución de tablas de dispatch — ver más abajo.
+**Estado**: arquitectura completa confirmada por código (strings `sep_wrapped`, `unwrap_media_key_from_class`). `apfs.kext` tiene un pendiente propio de atribución de tablas de dispatch, ver más abajo.
 
 ## 3. El patrón de coprocesador físico (y su única excepción confirmada)
 
@@ -66,7 +66,7 @@ graph TD
     click DC "../paper/sec3/sec3-053-3-48-1-correccion-importante-la-conclusion-anterior-era-incorrecta-la-/"
 ```
 
-Nota aparte, sin relación de código directa confirmada con lo anterior: [`AppleSSE`](paper/sec3/sec3-038-3-34-applesse-a-fondo-no-es-apple-pay-pero-es-autenticacion-real-de-se.md) sí vive en el kernel del AP y usa el SEP como ancla de confianza para autenticación de sesión tipo EMV — no es Apple Pay, como se sospechó inicialmente.
+Nota aparte, sin relación de código directa confirmada con lo anterior: [`AppleSSE`](paper/sec3/sec3-038-3-34-applesse-a-fondo-no-es-apple-pay-pero-es-autenticacion-real-de-se.md) sí vive en el kernel del AP y usa el SEP como ancla de confianza para autenticación de sesión tipo EMV, no Apple Pay como se sospechó inicialmente.
 
 ## 4. Estado de los candidatos de seguridad abiertos
 
@@ -96,4 +96,4 @@ graph TD
     click APFS "../paper/sec3/sec3-031-3-27-apfs-kext-y-encryptedblockstorage-se-cierra-la-cadena-de-cifrado-/"
 ```
 
-Rojo claro (`open`): candidato real sin cerrar en ninguna dirección. Ámbar (`mem`): único bug de memoria confirmado, impacto bajo, alcanzabilidad sin confirmar. Ninguno en verde porque, por diseño, este grafo solo lista lo que sigue abierto — ver el [whitepaper](paper-intro.md) para la lista completa de hallazgos ya cerrados como confirmados seguros.
+Rojo claro (`open`): candidato real sin cerrar en ninguna dirección. Ámbar (`mem`): único bug de memoria confirmado, impacto bajo, alcanzabilidad sin confirmar. Ninguno en verde porque, por diseño, este grafo solo lista lo que sigue abierto: ver el [whitepaper](paper-intro.md) para la lista completa de hallazgos ya cerrados como confirmados seguros.

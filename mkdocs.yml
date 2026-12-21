@@ -1,4 +1,4 @@
-site_name: watchOS Kernel Wiki — Apple Watch Series 2 (Watch2,3)
+site_name: 'watchOS Kernel Wiki: Apple Watch Series 2 (Watch2,3)'
 site_url: https://beafn28.github.io/watchos-kernel-wiki/
 copyright: CC BY-NC-SA 4.0
 site_description: Ingeniería inversa del kernel y kexts de watchOS 6.3 en un Apple Watch Series 2 (Watch2,3). Investigación de seguridad autorizada sobre un dispositivo propio.
@@ -69,7 +69,7 @@ nav:
     - '3.5 Ingeniería inversa de código real: dentro de `CoreTrust.kext` (watchOS 5.0, 16R364)': paper/sec3/sec3-008-3-5-ingenieria-inversa-de-codigo-real-dentro-de-coretrust-kext-watchos.md
     - '3.6 Ingeniería inversa de código real: dentro de `AppleImage4.kext`': paper/sec3/sec3-009-3-6-ingenieria-inversa-de-codigo-real-dentro-de-appleimage4-kext-el-ha.md
     - '3.7 Reconstrucción del flujo de control real: la ruta exacta que lee el ApNonce': paper/sec3/sec3-010-3-7-reconstruccion-del-flujo-de-control-real-la-ruta-exacta-que-lee-el.md
-    - 3.8 Los certificados raíz reales embebidos en `AppleImage4` — incluida una CA de test en un build de release: paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md
+    - 3.8 Los certificados raíz reales embebidos en `AppleImage4`, incluida una CA de test en un build de release: paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md
     - '3.7.1 Actualización importante: Ghidra confirma todo el análisis manual de §3.7, y añade detalles nuevos': paper/sec3/sec3-012-3-7-1-actualizacion-importante-ghidra-confirma-todo-el-analisis-manual.md
     - '3.7.2 Intento de localizar la vtable real del despacho `+0x88`: resultado no concluyente': paper/sec3/sec3-013-3-7-2-intento-de-localizar-la-vtable-real-del-despacho-0x88-resultado-.md
     - '3.9 AMFI y sandbox (watchOS 6.3): versiones exactas de código fuente confirmadas por string, mismo método': paper/sec3/sec3-014-3-9-amfi-y-sandbox-watchos-6-3-versiones-exactas-de-codigo-fuente-conf.md
@@ -88,7 +88,7 @@ nav:
       : paper/sec3/sec3-025-3-21-iocryptoacceleratorfamily-aceleracion-criptografica-por-hardware-.md
     - '3.22 `AppleBCMWLANCore`: auditado por muestra, el string "WTF" con dueño confirmado': paper/sec3/sec3-026-3-22-applebcmwlancore-el-kext-mas-grande-del-catalogo-auditado-por-mue.md
     - '3.23 FairPlay/LSKD: tabla de dispatch real que resulta ser pura delegación': paper/sec3/sec3-027-3-23-fairplay-lskd-los-binarios-mas-silenciosos-de-toda-la-sesion-y-un.md
-    - ? '3.24 La interfaz AP↔SEP: `AppleSEPManager`, `AppleSEPKeyStore`, `AppleCredentialManager` — y USB Restricted Mode confirmado en este dispositivo'
+    - ? '3.24 La interfaz AP↔SEP: `AppleSEPManager`, `AppleSEPKeyStore`, `AppleCredentialManager`, y USB Restricted Mode confirmado en este dispositivo'
       : paper/sec3/sec3-028-3-24-la-interfaz-apsep-applesepmanager-applesepkeystore-applecredentia.md
     - '3.25 `IO80211Family`: parsing real del 4-way handshake WPA, con checks presentes': paper/sec3/sec3-029-3-25-io80211family-el-otro-lado-de-la-pila-wifi-parsing-real-del-4-way.md
     - '3.26 `AppleMobileApNonce`: origen del ApNonce, hash por hardware, y almacenamiento en NVRAM': paper/sec3/sec3-030-3-26-applemobileapnonce-se-cierra-el-circulo-del-apnonce-origen-hash-p.md

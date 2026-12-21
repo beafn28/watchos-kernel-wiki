@@ -2,4 +2,4 @@
 
 *Ver también: [Mapa de arquitectura](architecture.md).*
 
-**Estado: BORRADOR DE TRABAJO — en progreso, verificado incrementalmente**
+**Estado: borrador de trabajo, en progreso y verificado incrementalmente**

@@ -44,7 +44,7 @@
     "paper/sec3/sec3-010-3-7-reconstruccion-del-flujo-de-control-real-la-ruta-exacta-que-lee-el.md"
   ],
   [
-    "3.8 Los certificados raíz reales embebidos en `AppleImage4` — incluida una CA de test en un build de release",
+    "3.8 Los certificados raíz reales embebidos en `AppleImage4`, incluida una CA de test en un build de release",
     "paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md"
   ],
   [
@@ -112,7 +112,7 @@
     "paper/sec3/sec3-027-3-23-fairplay-lskd-los-binarios-mas-silenciosos-de-toda-la-sesion-y-un.md"
   ],
   [
-    "3.24 La interfaz AP↔SEP: `AppleSEPManager`, `AppleSEPKeyStore`, `AppleCredentialManager` — y USB Restricted Mode confirmado en este dispositivo",
+    "3.24 La interfaz AP↔SEP: `AppleSEPManager`, `AppleSEPKeyStore`, `AppleCredentialManager`, y USB Restricted Mode confirmado en este dispositivo",
     "paper/sec3/sec3-028-3-24-la-interfaz-apsep-applesepmanager-applesepkeystore-applecredentia.md"
   ],
   [
