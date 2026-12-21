@@ -12,7 +12,7 @@ Dicho de otra forma: lo que AMFI decide, en el fondo, es si un proceso puede eje
 
 ### sandbox: el motor del intérprete de bytecode SBPL, encontrado
 
-Esto es lo más grande que encontré en todo este tramo del trabajo. Nunca se habían encontrado, en esta investigación, los nombres reales de los perfiles SBPL compilados: se compilan a bytecode binario antes de enlazarse, documentado como resultado negativo honesto varias secciones atrás. Pero el **motor que ejecuta ese bytecode** sí se puede encontrar, y es una función de 7250 bytes, la más grande, con diferencia, de toda esta investigación, incluyendo cualquier función de CoreTrust o AppleImage4.
+Esto es lo más grande que encontré en todo este tramo del trabajo. Nunca se habían encontrado, en esta investigación, los nombres reales de los perfiles SBPL compilados: se compilan a bytecode binario antes de enlazarse, documentado como resultado negativo varias secciones atrás. Pero el **motor que ejecuta ese bytecode** sí se puede encontrar, y es una función de 7250 bytes, la más grande, con diferencia, de toda esta investigación, incluyendo cualquier función de CoreTrust o AppleImage4.
 
 ```c
 uVar18 = *param_3;                           // cursor actual en el programa
