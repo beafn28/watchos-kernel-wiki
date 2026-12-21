@@ -1,6 +1,6 @@
 ## Capturas de Ghidra (grupo 1)
 
-Las diecinueve imágenes de esta carpeta son capturas reales de pantalla, tomadas con `screencapture -l<window_id>` sobre una instancia de Ghidra corriendo en local con cada binario ya importado y analizado — no son renders ni mockups de ningún tipo, y cada una corresponde a un hallazgo concreto ya descrito en el texto de arriba.
+Las diecinueve imágenes de esta carpeta son capturas reales de pantalla, tomadas con `screencapture -l<window_id>` sobre una instancia de Ghidra corriendo en local con cada binario ya importado y analizado. No son renders ni mockups de ningún tipo, y cada una corresponde a un hallazgo concreto ya descrito en el texto de arriba.
 
 **El núcleo central (CoreTrust/AppleImage4/AMFI/sandbox):**
 
@@ -54,7 +54,7 @@ Las diecinueve imágenes de esta carpeta son capturas reales de pantalla, tomada
 
 **LSKDIOKit, el único binario con ofuscación deliberada:**
 
-![la aritmética ofuscada real del dispatcher — multiplicaciones por constantes mágicas y XOR antes de la llamada indirecta](../assets/img/ghidra_real_lskdiokit_obfuscated_dispatch.png)
+![la aritmética ofuscada real del dispatcher, multiplicaciones por constantes mágicas y XOR antes de la llamada indirecta](../assets/img/ghidra_real_lskdiokit_obfuscated_dispatch.png)
 
 **El parser del formato de imagen de disco, validado de verdad:**
 

@@ -1,6 +1,6 @@
 ## Capturas de Ghidra (grupo 2) — catálogo ampliado
 
-Las cuarenta y una imágenes de este bloque corresponden a los hallazgos descritos en el resto de este texto, a partir de aquí. Igual que las anteriores, son capturas reales de pantalla sobre Ghidra con cada binario importado y analizado — tres de ellas (LwVM, HealthDaemon/NanoHealthDaemon y el propio kernelcache para `_IOMalloc`/`_kalloc`) requirieron re-extraer el binario correspondiente directamente del kernelcache o del dyld shared cache, porque el `.bin` aislado que había usado en el análisis original ya no existía en disco.
+Las cuarenta y una imágenes de este bloque corresponden a los hallazgos descritos en el resto de este texto, a partir de aquí. Igual que las anteriores, son capturas reales de pantalla sobre Ghidra con cada binario importado y analizado. Tres de ellas (LwVM, HealthDaemon/NanoHealthDaemon y el propio kernelcache para `_IOMalloc`/`_kalloc`) requirieron re-extraer el binario correspondiente directamente del kernelcache o del dyld shared cache, porque el `.bin` aislado que había usado en el análisis original ya no existía en disco.
 
 **`IOAcceleratorFamily2`: validación real y la identidad del singleton de la GPU:**
 
@@ -38,7 +38,7 @@ Las cuarenta y una imágenes de este bloque corresponden a los hallazgos descrit
 
 ![el dispatcher de selectores de `AppleARMFabricTrace`, con manejo seguro del caso `default` y su string de error real](../assets/img/ghidra_real_armplatform_selector_dispatch.png)
 
-**`pairedunlockd`: las dos funciones nuevas, el candidato más fuerte encontrado para el parche de CVE-2020-27951 — sin confirmar del todo, como se cuenta más abajo:**
+**`pairedunlockd`: las dos funciones nuevas, el candidato más fuerte encontrado para el parche de CVE-2020-27951 (sin confirmar del todo, como se cuenta más abajo):**
 
 ![`_SSEGetEntangledAuthorizationRandom`, función real y nueva en el build 6.3, ausente en 6.2.9](../assets/img/ghidra_real_pairedunlockd_entangled_auth.png)
 
@@ -52,7 +52,7 @@ Las cuarenta y una imágenes de este bloque corresponden a los hallazgos descrit
 
 **`IOSurfaceRootUserClient`, selector 30: la sospecha de fuga de KASLR, refutada por código:**
 
-![la función real detrás del selector 30, escribiendo `structureVariableOutputData` — no un puntero crudo de kernel — en el campo de salida](../assets/img/ghidra_real_iosurface_sel30_refuted.png)
+![la función real detrás del selector 30, escribiendo `structureVariableOutputData` (no un puntero crudo de kernel) en el campo de salida](../assets/img/ghidra_real_iosurface_sel30_refuted.png)
 
 **El motor de sandbox, el bounds-check real del dispatcher de filtros:**
 
@@ -64,7 +64,7 @@ Las cuarenta y una imágenes de este bloque corresponden a los hallazgos descrit
 
 ![el `switch` de los doce selectores reales, con el caso 4 (`format`) gateado por el flag `SecureRoot`](../assets/img/ghidra_real_effaceablestorage_switch_cases.png)
 
-Lo que este kext gestiona es una región reservada del almacenamiento flash pensada para guardar material criptográfico —claves y nonces de protección de datos— que debe poder borrarse de forma segura e irreversible sin borrar todo el disco entero; es la contraparte funcional del borrado de fábrica o de invalidar una clase de protección de datos completa. A diferencia de casi todos los demás `UserClient` vistos hasta ahora, no usa una tabla de dispatch por struct: es un único `switch` manual de doce casos, cada uno identificado por su propio string de validación, protegido por tres comprobaciones en cascada antes de llegar a cualquier handler — privilegio de root, un flag de estado seguro que falla cerrado si la consulta misma falla, y un tercer gate específico que además re-protege por dentro la operación más destructiva, el borrado completo.
+Lo que este kext gestiona es una región reservada del almacenamiento flash pensada para guardar material criptográfico (claves y nonces de protección de datos) que debe poder borrarse de forma segura e irreversible sin borrar todo el disco entero; es la contraparte funcional del borrado de fábrica o de invalidar una clase de protección de datos completa. A diferencia de casi todos los demás `UserClient` vistos hasta ahora, no usa una tabla de dispatch por struct: es un único `switch` manual de doce casos, cada uno identificado por su propio string de validación, protegido por tres comprobaciones en cascada antes de llegar a cualquier handler: privilegio de root, un flag de estado seguro que falla cerrado si la consulta misma falla, y un tercer gate específico que además re-protege por dentro la operación más destructiva, el borrado completo.
 
 **`CoreAnalyticsUserClient::checkEntitlement`, un gate duro de verdad:**
 
@@ -98,7 +98,7 @@ Lo que este kext gestiona es una región reservada del almacenamiento flash pens
 
 ![el slot de vtable real que resuelve `AppleJPEGHal::executeOperation_gated`](../assets/img/ghidra_real_applejpeghal_vtable_executeop.png)
 
-Esa tarde dejé pendiente, por tiempo, encontrar la tabla de despacho real del cliente de JPEG — sabía que usaba el mecanismo antiguo (`getTargetAndMethodForIndex`, sin las strings modernas de `IOExternalMethodDispatch`), pero localizar una tabla de ese formato antiguo a ciegas en un binario sin símbolos no es trivial: el struct tiene campos mezclados, enteros y punteros, y mi primer barrido asumía el tamaño de struct equivocado. Volví con el tamaño correcto y apareció enseguida: siete entradas reales, separadas exactamente 24 bytes cada una, en `0x81647a08`. Mejor todavía, encontré la propia función que las indexa — el `getTargetAndMethodForIndex` real — y la desensamblé instrucción a instrucción: compara el selector contra 6 y rechaza cualquier valor mayor antes de tocar nada, comprueba que un puntero de contexto no sea nulo, decide a qué objeto despachar según el selector, y calcula la dirección de la entrada multiplicando el selector por 24 exactos — el mismo número que ya había medido a mano en los datos crudos. De los siete selectores, cinco llevan tamaños de buffer reales y plausibles (88 bytes para una estructura de control pequeña, una página entera de 4096 bytes para los otros dos) que encajan con los nombres de método ya conocidos por los strings de logging. No digo qué selector es cuál nombre exacto —eso sería inventar una correspondencia que no verifiqué—, pero la tabla ya no es un hueco en el documento: existe, tiene la forma correcta, y su bounds-check es real.
+Esa tarde dejé pendiente, por tiempo, encontrar la tabla de despacho real del cliente de JPEG: sabía que usaba el mecanismo antiguo (`getTargetAndMethodForIndex`, sin las strings modernas de `IOExternalMethodDispatch`), pero localizar una tabla de ese formato antiguo a ciegas en un binario sin símbolos no es trivial: el struct tiene campos mezclados, enteros y punteros, y mi primer barrido asumía el tamaño de struct equivocado. Volví con el tamaño correcto y apareció enseguida: siete entradas reales, separadas exactamente 24 bytes cada una, en `0x81647a08`. Mejor todavía, encontré la propia función que las indexa, el `getTargetAndMethodForIndex` real, y la desensamblé instrucción a instrucción: compara el selector contra 6 y rechaza cualquier valor mayor antes de tocar nada, comprueba que un puntero de contexto no sea nulo, decide a qué objeto despachar según el selector, y calcula la dirección de la entrada multiplicando el selector por 24 exactos, el mismo número que ya había medido a mano en los datos crudos. De los siete selectores, cinco llevan tamaños de buffer reales y plausibles (88 bytes para una estructura de control pequeña, una página entera de 4096 bytes para los otros dos) que encajan con los nombres de método ya conocidos por los strings de logging. No digo qué selector es cuál nombre exacto (eso sería inventar una correspondencia que no verifiqué), pero la tabla ya no es un hueco en el documento: existe, tiene la forma correcta, y su bounds-check es real.
 
 Lo que hay detrás de esas dos capturas: `AppleJPEGDriver` expone el bloque de hardware dedicado a codificar/decodificar JPEG, despachado por el convenio antiguo de IOKit hacia los métodos públicos de arrancar/parar decodificación y codificación. Antes de tocar DMA, funciones de preparación validan en software la alineación y el tamaño de los buffers que entrega el cliente; la operación física la ejecuta otra clase vía una llamada resuelta por vtable que vive fuera de este kext, en el mecanismo genérico del kernel.
 
