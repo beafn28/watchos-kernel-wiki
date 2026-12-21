@@ -52,7 +52,7 @@
     "paper/sec3/sec3-012-3-7-1-actualizacion-importante-ghidra-confirma-todo-el-analisis-manual.md"
   ],
   [
-    "3.7.2 Intento de localizar la vtable real del despacho `+0x88` — resultado: no concluyente",
+    "3.7.2 Intento de localizar la vtable real del despacho `+0x88`: resultado no concluyente",
     "paper/sec3/sec3-013-3-7-2-intento-de-localizar-la-vtable-real-del-despacho-0x88-resultado-.md"
   ],
   [
@@ -64,7 +64,7 @@
     "paper/sec3/sec3-015-3-10-clasificacion-formal-de-los-hallazgos-del-nucleo-original-4-kexts.md"
   ],
   [
-    "3.11 Decompilación exhaustiva de las 181 (AppleImage4) + 54 (CoreTrust) funciones — revisadas en 4 bloques sucesivos",
+    "3.11 Decompilación exhaustiva de las 181 (AppleImage4) + 54 (CoreTrust) funciones: revisadas en 4 bloques sucesivos",
     "paper/sec3/sec3-016-3-11-decompilacion-exhaustiva-de-las-181-appleimage4-54-coretrust-func.md"
   ],
   [
@@ -76,7 +76,7 @@
     "paper/sec3/sec3-018-3-12-segunda-tanda-resolucion-del-oid-pendiente-los-14-llamadores-de-l.md"
   ],
   [
-    "3.13 Barrido final de completitud — CoreTrust (54/54 funciones revisadas) y búsqueda del dispatcher real de IOUserClient",
+    "3.13 Barrido final de completitud: CoreTrust (54/54 funciones revisadas) y búsqueda del dispatcher real de IOUserClient",
     "paper/sec3/sec3-019-3-13-barrido-final-de-completitud-coretrust-54-54-funciones-revisadas-.md"
   ],
   [
@@ -92,7 +92,7 @@
     "paper/sec3/sec3-022-3-17-las-funciones-que-faltaban-el-resto-de-la-cadena-alrededor-del-co.md"
   ],
   [
-    "3.18 `com.apple.kec.corecrypto`, analizado directamente — no solo como destino de llamadas externas",
+    "3.18 `com.apple.kec.corecrypto`: analizado directamente, no solo como destino de llamadas externas",
     "paper/sec3/sec3-023-3-18-com-apple-kec-corecrypto-analizado-directamente-por-primera-vez-n.md"
   ],
   [
@@ -100,11 +100,11 @@
     "paper/sec3/sec3-024-3-20-busqueda-de-kexts-de-movimiento-inerciales-negativo-confirmado-y-.md"
   ],
   [
-    "3.21 `IOCryptoAcceleratorFamily`: aceleración criptográfica por hardware confirmada — pero como clase base abstracta, no como código final",
+    "3.21 `IOCryptoAcceleratorFamily`: aceleración criptográfica por hardware confirmada, pero como clase base abstracta, no como código final",
     "paper/sec3/sec3-025-3-21-iocryptoacceleratorfamily-aceleracion-criptografica-por-hardware-.md"
   ],
   [
-    "3.22 `AppleBCMWLANCore`: auditado por muestra — el string \"WTF\" con dueño confirmado",
+    "3.22 `AppleBCMWLANCore`: auditado por muestra, el string \"WTF\" con dueño confirmado",
     "paper/sec3/sec3-026-3-22-applebcmwlancore-el-kext-mas-grande-del-catalogo-auditado-por-mue.md"
   ],
   [
@@ -116,7 +116,7 @@
     "paper/sec3/sec3-028-3-24-la-interfaz-apsep-applesepmanager-applesepkeystore-applecredentia.md"
   ],
   [
-    "3.25 `IO80211Family`: el otro lado de la pila WiFi — parsing real del 4-way handshake WPA, con checks presentes",
+    "3.25 `IO80211Family`: parsing real del 4-way handshake WPA, con checks presentes",
     "paper/sec3/sec3-029-3-25-io80211family-el-otro-lado-de-la-pila-wifi-parsing-real-del-4-way.md"
   ],
   [
@@ -128,7 +128,7 @@
     "paper/sec3/sec3-031-3-27-apfs-kext-y-encryptedblockstorage-se-cierra-la-cadena-de-cifrado-.md"
   ],
   [
-    "3.28 `AppleAuthCP` y `ProvInfoIOKit`: autenticación de accesorios MFi, y un mecanismo de dispatch distinto a todos los vistos hasta ahora",
+    "3.28 `AppleAuthCP` y `ProvInfoIOKit`: autenticación de accesorios MFi y un mecanismo de dispatch distinto a todos los vistos hasta ahora",
     "paper/sec3/sec3-032-3-28-appleauthcp-y-provinfoiokit-autenticacion-de-accesorios-mfi-y-un-.md"
   ],
   [
@@ -156,7 +156,7 @@
     "paper/sec3/sec3-038-3-34-applesse-a-fondo-no-es-apple-pay-pero-es-autenticacion-real-de-se.md"
   ],
   [
-    "3.35 Batería/PMU: parámetros térmicos reales, y una curiosidad histórica — AirPower sigue vivo en el binario de 2020",
+    "3.35 Batería/PMU: parámetros térmicos reales, y una curiosidad histórica: AirPower sigue vivo en el binario de 2020",
     "paper/sec3/sec3-039-3-35-bateria-pmu-parametros-termicos-reales-y-una-curiosidad-historica.md"
   ],
   [
@@ -164,15 +164,15 @@
     "paper/sec3/sec3-040-3-36-ioskywalkfamily-el-doorbell-overflow-es-diagnostico-no-una-defens.md"
   ],
   [
-    "3.37 `AppleAstrisGpioProbe`: una anomalía estructural real en la lógica de habilitación JTAG/SWD — sin validar, a confirmar",
+    "3.37 `AppleAstrisGpioProbe`: una anomalía estructural real en la lógica de habilitación JTAG/SWD, sin validar, a confirmar",
     "paper/sec3/sec3-041-3-37-appleastrisgpioprobe-una-anomalia-estructural-real-en-la-logica-d.md"
   ],
   [
-    "3.38 `AppleOsmiumHIDEventService`: hipótesis de Digital Crown sin confirmar — apunta a telemetría de energía",
+    "3.38 `AppleOsmiumHIDEventService`: hipótesis de Digital Crown sin confirmar, apunta a telemetría de energía",
     "paper/sec3/sec3-042-3-38-appleosmiumhideventservice-hipotesis-de-digital-crown-sin-confirm.md"
   ],
   [
-    "3.39 El pipeline de display: HDCP 2.x real confirmado — en un dispositivo sin salida de vídeo externa conocida",
+    "3.39 El pipeline de display: HDCP 2.x real confirmado en un dispositivo sin salida de vídeo externa conocida",
     "paper/sec3/sec3-043-3-39-el-pipeline-de-display-hdcp-2-x-real-confirmado-en-un-dispositivo.md"
   ],
   [
@@ -184,11 +184,11 @@
     "paper/sec3/sec3-045-3-41-segundo-triage-de-12-kexts-nuevos-tres-candidatos-fuertes-para-la.md"
   ],
   [
-    "3.42 `AppleHIDTransport`: la Digital Crown sigue sin identificarse — cuarto caso del mismo patrón",
+    "3.42 `AppleHIDTransport`: la Digital Crown sigue sin identificarse, cuarto caso del mismo patrón",
     "paper/sec3/sec3-046-3-42-applehidtransport-la-digital-crown-sigue-sin-identificarse-cuarto.md"
   ],
   [
-    "3.43 `IOAVDisplayMemoryUserClient`: tabla de dispatch de 16 entradas — 4 selectores con validación real confirmada, el resto delega",
+    "3.43 `IOAVDisplayMemoryUserClient`: tabla de dispatch de 16 entradas, 4 selectores con validación real confirmada, el resto delega",
     "paper/sec3/sec3-047-3-43-ioavdisplaymemoryuserclient-tabla-de-dispatch-de-16-entradas-4-se.md"
   ],
   [
@@ -204,15 +204,15 @@
     "paper/sec3/sec3-050-3-46-apples8000aes-cierra-el-circulo-de-3-21-la-subclase-real-del-acel.md"
   ],
   [
-    "3.47 `AppleTriStar`: el controlador físico del conector, activo y no vestigial — pero sin conexión directa con la autenticación MFi",
+    "3.47 `AppleTriStar`: el controlador físico del conector, activo y no vestigial, pero sin conexión directa con la autenticación MFi",
     "paper/sec3/sec3-051-3-47-appletristar-el-controlador-fisico-del-conector-activo-y-no-vesti.md"
   ],
   [
-    "3.48 `AppleM68Buttons`: quinto y último intento de la Digital Crown — conclusión consolidada",
+    "3.48 `AppleM68Buttons`: quinto y último intento de la Digital Crown, conclusión consolidada",
     "paper/sec3/sec3-052-3-48-applem68buttons-quinto-y-ultimo-intento-de-la-digital-crown-concl.md"
   ],
   [
-    "3.48.1 Corrección importante: la conclusión anterior era incorrecta — la Digital Crown SÍ vive en el kernel del AP",
+    "3.48.1 Corrección importante: la conclusión anterior era incorrecta, la Digital Crown SÍ vive en el kernel del AP",
     "paper/sec3/sec3-053-3-48-1-correccion-importante-la-conclusion-anterior-era-incorrecta-la-.md"
   ],
   [
