@@ -1,4 +1,4 @@
-### 3.41 Segundo triage de 12 kexts nuevos: tres candidatos fuertes para la siguiente pasada
+### 3.41 Segundo triage de 12 kexts nuevos: tres candidatos fuertes para profundizar
 
 Continuando la cobertura del catálogo (ya ~23 kexts tocados con algún nivel de profundidad), se extrajeron y analizaron por strings 12 más.
 

@@ -112,7 +112,7 @@ nav:
     - '3.39 El pipeline de display: HDCP 2.x real confirmado en un dispositivo sin salida de vídeo externa conocida': paper/sec3/sec3-043-3-39-el-pipeline-de-display-hdcp-2-x-real-confirmado-en-un-dispositivo.md
     - ? '3.40 El pipeline de display, completado: strings de HDCP localizadas en `IOMobileGraphicsFamily`, exposición real a userspace sin confirmar (ver cierre al final de esta sección)'
       : paper/sec3/sec3-044-3-40-el-pipeline-de-display-completado-strings-de-hdcp-localizadas-en-.md
-    - '3.41 Segundo triage de 12 kexts nuevos: tres candidatos fuertes para la siguiente pasada': paper/sec3/sec3-045-3-41-segundo-triage-de-12-kexts-nuevos-tres-candidatos-fuertes-para-la.md
+    - '3.41 Segundo triage de 12 kexts nuevos: tres candidatos fuertes para profundizar': paper/sec3/sec3-045-3-41-segundo-triage-de-12-kexts-nuevos-tres-candidatos-fuertes-para-la.md
     - '3.42 `AppleHIDTransport`: la Digital Crown sigue sin identificarse, cuarto caso del mismo patrón': paper/sec3/sec3-046-3-42-applehidtransport-la-digital-crown-sigue-sin-identificarse-cuarto.md
     - ? '3.43 `IOAVDisplayMemoryUserClient`: tabla de dispatch de 16 entradas, 4 selectores con validación real confirmada, el resto delega'
       : paper/sec3/sec3-047-3-43-ioavdisplaymemoryuserclient-tabla-de-dispatch-de-16-entradas-4-se.md
