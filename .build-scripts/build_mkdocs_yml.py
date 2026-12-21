@@ -7,10 +7,10 @@ from pathlib import Path
 
 WIKI = Path("/private/tmp/claude-501/s/053463410344/scratchpad/ipsw_research/wiki")
 
-nav_paper = json.loads((WIKI / "nav_paper.json").read_text())
-nav_sec3 = json.loads((WIKI / "nav_sec3.json").read_text())
-nav_sec83 = json.loads((WIKI / "nav_sec83.json").read_text())
-nav_blog = json.loads((WIKI / "nav_blog.json").read_text())
+nav_paper = json.loads((WIKI / ".build-scripts" / "nav_paper.json").read_text())
+nav_sec3 = json.loads((WIKI / ".build-scripts" / "nav_sec3.json").read_text())
+nav_sec83 = json.loads((WIKI / ".build-scripts" / "nav_sec83.json").read_text())
+nav_blog = json.loads((WIKI / ".build-scripts" / "nav_blog.json").read_text())
 
 paper_nav = []
 for title, path in nav_paper:

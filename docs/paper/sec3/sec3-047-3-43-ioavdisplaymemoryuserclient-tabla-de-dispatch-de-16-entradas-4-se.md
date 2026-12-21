@@ -1,4 +1,4 @@
-### 3.43 `IOAVDisplayMemoryUserClient`: tabla de dispatch de 16 entradas — 4 selectores con validación real confirmada, el resto delega (título corregido en auditoría posterior: una versión anterior decía "delegación pura", pero la pasada final de esta misma sección encuentra validación real en los selectores 0/1/10/11)
+### 3.43 `IOAVDisplayMemoryUserClient`: tabla de dispatch de 16 entradas — 4 selectores con validación real confirmada, el resto delega
 
 `IOAVDisplayMemoryUserClient` (`IOAVFamily`, classSize `0x88`), gateado por el entitlement `com.apple.private.ioavfamily.user-access-displaymemory`. **Tabla `IOExternalMethodDispatch` real localizada, nunca vista en análisis anteriores**: 16 entradas contiguas en `0x80db239c`–`0x80db24c8`, mismo stride de 20 bytes ya confirmado en toda la sesión.
 

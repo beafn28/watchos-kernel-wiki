@@ -1,4 +1,4 @@
-### 3.27 `apfs.kext` y `EncryptedBlockStorage`: se cierra la cadena de cifrado de almacenamiento en reposo
+### 3.27 `apfs.kext` y `EncryptedBlockStorage`: cadena de cifrado de almacenamiento en reposo
 
 Con `IOCryptoAcceleratorFamily` ([§3.21](sec3-025-3-21-iocryptoacceleratorfamily-aceleracion-criptografica-por-hardware-.md)) y `AppleEffaceableStorage` ([§3.24](sec3-028-3-24-la-interfaz-apsep-applesepmanager-applesepkeystore-applecredentia.md)) ya confirmados como piezas de la cadena de cifrado de almacenamiento, faltaban los dos eslabones que la completan: el propio filesystem y la capa de bloque cifrado.
 

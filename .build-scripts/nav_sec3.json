@@ -1,6 +1,6 @@
 [
   [
-    "Índice / resumen",
+    "3. Hallazgo central: evolución de componentes de seguridad del kernel (2017 → 2020)",
     "paper/sec3/sec3-00-index.md"
   ],
   [
@@ -36,7 +36,7 @@
     "paper/sec3/sec3-008-3-5-ingenieria-inversa-de-codigo-real-dentro-de-coretrust-kext-watchos.md"
   ],
   [
-    "3.6 Ingeniería inversa de código real: dentro de `AppleImage4.kext` — el hallazgo más fuerte de la sesión",
+    "3.6 Ingeniería inversa de código real: dentro de `AppleImage4.kext`",
     "paper/sec3/sec3-009-3-6-ingenieria-inversa-de-codigo-real-dentro-de-appleimage4-kext-el-ha.md"
   ],
   [
@@ -48,11 +48,11 @@
     "paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md"
   ],
   [
-    "3.7.1 Actualización importante: Ghidra confirma todo el análisis manual de §3.7, y añade detalles nuevos",
+    "3.7.1 Actualización importante: Ghidra confirma todo el análisis manual de [§3.7](sec3-010-3-7-reconstruccion-del-flujo-de-control-real-la-ruta-exacta-que-lee-el.md), y añade detalles nuevos",
     "paper/sec3/sec3-012-3-7-1-actualizacion-importante-ghidra-confirma-todo-el-analisis-manual.md"
   ],
   [
-    "3.7.2 Intento de localizar la vtable real del despacho `+0x88` — resultado honesto: no concluyente",
+    "3.7.2 Intento de localizar la vtable real del despacho `+0x88` — resultado: no concluyente",
     "paper/sec3/sec3-013-3-7-2-intento-de-localizar-la-vtable-real-del-despacho-0x88-resultado-.md"
   ],
   [
@@ -64,7 +64,7 @@
     "paper/sec3/sec3-015-3-10-clasificacion-formal-de-los-hallazgos-del-nucleo-original-4-kexts.md"
   ],
   [
-    "3.11 Decompilación exhaustiva de las 181 (AppleImage4) + 54 (CoreTrust) funciones — resultados de 4 análisis en paralelo",
+    "3.11 Decompilación exhaustiva de las 181 (AppleImage4) + 54 (CoreTrust) funciones — revisadas en 4 bloques sucesivos",
     "paper/sec3/sec3-016-3-11-decompilacion-exhaustiva-de-las-181-appleimage4-54-coretrust-func.md"
   ],
   [
@@ -80,7 +80,7 @@
     "paper/sec3/sec3-019-3-13-barrido-final-de-completitud-coretrust-54-54-funciones-revisadas-.md"
   ],
   [
-    "3.15 Primer reversing de código real de AMFI y sandbox (hasta ahora solo analizados por string)",
+    "3.15 Reversing de código real de AMFI y sandbox (previamente solo analizados por string)",
     "paper/sec3/sec3-020-3-15-primer-reversing-de-codigo-real-de-amfi-y-sandbox-hasta-ahora-sol.md"
   ],
   [
@@ -92,7 +92,7 @@
     "paper/sec3/sec3-022-3-17-las-funciones-que-faltaban-el-resto-de-la-cadena-alrededor-del-co.md"
   ],
   [
-    "3.18 `com.apple.kec.corecrypto`, analizado directamente por primera vez — no solo como destino de llamadas externas",
+    "3.18 `com.apple.kec.corecrypto`, analizado directamente — no solo como destino de llamadas externas",
     "paper/sec3/sec3-023-3-18-com-apple-kec-corecrypto-analizado-directamente-por-primera-vez-n.md"
   ],
   [
@@ -104,15 +104,15 @@
     "paper/sec3/sec3-025-3-21-iocryptoacceleratorfamily-aceleracion-criptografica-por-hardware-.md"
   ],
   [
-    "3.22 `AppleBCMWLANCore`: el kext más grande del catálogo, auditado por muestra — y el string \"WTF\" por fin con dueño confirmado",
+    "3.22 `AppleBCMWLANCore`: auditado por muestra — el string \"WTF\" con dueño confirmado",
     "paper/sec3/sec3-026-3-22-applebcmwlancore-el-kext-mas-grande-del-catalogo-auditado-por-mue.md"
   ],
   [
-    "3.23 FairPlay/LSKD: los binarios más silenciosos de toda la sesión, y una tabla de dispatch real que resulta ser pura delegación",
+    "3.23 FairPlay/LSKD: tabla de dispatch real que resulta ser pura delegación",
     "paper/sec3/sec3-027-3-23-fairplay-lskd-los-binarios-mas-silenciosos-de-toda-la-sesion-y-un.md"
   ],
   [
-    "3.24 La interfaz AP↔SEP: `AppleSEPManager`, `AppleSEPKeyStore`, `AppleCredentialManager` — y USB Restricted Mode confirmado por primera vez en este dispositivo",
+    "3.24 La interfaz AP↔SEP: `AppleSEPManager`, `AppleSEPKeyStore`, `AppleCredentialManager` — y USB Restricted Mode confirmado en este dispositivo",
     "paper/sec3/sec3-028-3-24-la-interfaz-apsep-applesepmanager-applesepkeystore-applecredentia.md"
   ],
   [
@@ -120,11 +120,11 @@
     "paper/sec3/sec3-029-3-25-io80211family-el-otro-lado-de-la-pila-wifi-parsing-real-del-4-way.md"
   ],
   [
-    "3.26 `AppleMobileApNonce`: se cierra el círculo del ApNonce — origen, hash por hardware, y almacenamiento en NVRAM",
+    "3.26 `AppleMobileApNonce`: origen del ApNonce, hash por hardware, y almacenamiento en NVRAM",
     "paper/sec3/sec3-030-3-26-applemobileapnonce-se-cierra-el-circulo-del-apnonce-origen-hash-p.md"
   ],
   [
-    "3.27 `apfs.kext` y `EncryptedBlockStorage`: se cierra la cadena de cifrado de almacenamiento en reposo",
+    "3.27 `apfs.kext` y `EncryptedBlockStorage`: cadena de cifrado de almacenamiento en reposo",
     "paper/sec3/sec3-031-3-27-apfs-kext-y-encryptedblockstorage-se-cierra-la-cadena-de-cifrado-.md"
   ],
   [
@@ -144,7 +144,7 @@
     "paper/sec3/sec3-035-3-31-taptic-engine-negativo-confirmado-y-el-patron-de-coprocesador-se-.md"
   ],
   [
-    "3.32 El parsing de Information Elements 802.11 en `AppleBCMWLANCore`: la pregunta de seguridad más directa del dispositivo, respondida con código real",
+    "3.32 El parsing de Information Elements 802.11 en `AppleBCMWLANCore`, confirmado con código real",
     "paper/sec3/sec3-036-3-32-el-parsing-de-information-elements-802-11-en-applebcmwlancore-la-.md"
   ],
   [
@@ -188,7 +188,7 @@
     "paper/sec3/sec3-046-3-42-applehidtransport-la-digital-crown-sigue-sin-identificarse-cuarto.md"
   ],
   [
-    "3.43 `IOAVDisplayMemoryUserClient`: tabla de dispatch de 16 entradas — 4 selectores con validación real confirmada, el resto delega (título corregido en auditoría posterior: una versión anterior decía \"delegación pura\", pero la pasada final de esta misma sección encuentra validación real en los selectores 0/1/10/11)",
+    "3.43 `IOAVDisplayMemoryUserClient`: tabla de dispatch de 16 entradas — 4 selectores con validación real confirmada, el resto delega",
     "paper/sec3/sec3-047-3-43-ioavdisplaymemoryuserclient-tabla-de-dispatch-de-16-entradas-4-se.md"
   ],
   [
@@ -200,7 +200,7 @@
     "paper/sec3/sec3-049-3-45-triage-final-exhaustivo-del-catalogo-completo-10-candidatos-prior.md"
   ],
   [
-    "3.46 `AppleS8000AES` cierra el círculo de §3.21: la subclase real del acelerador AES encontrada",
+    "3.46 `AppleS8000AES`: la subclase real del acelerador AES de [§3.21](sec3-025-3-21-iocryptoacceleratorfamily-aceleracion-criptografica-por-hardware-.md)",
     "paper/sec3/sec3-050-3-46-apples8000aes-cierra-el-circulo-de-3-21-la-subclase-real-del-acel.md"
   ],
   [
@@ -224,7 +224,7 @@
     "paper/sec3/sec3-055-3-49-1-applefirmwareupdatekext-un-bypass-real-de-validacion-de-firmwar.md"
   ],
   [
-    "3.51 `LSKDIOKit`: el único binario de toda la sesión con ofuscación deliberada de flujo de control",
+    "3.51 `LSKDIOKit`: el único binario del catálogo analizado con ofuscación deliberada de flujo de control",
     "paper/sec3/sec3-056-3-51-lskdiokit-el-unico-binario-de-toda-la-sesion-con-ofuscacion-delib.md"
   ],
   [
@@ -232,7 +232,7 @@
     "paper/sec3/sec3-057-3-52-verificacion-de-calidad-del-descarte-masivo-del-triage-un-candida.md"
   ],
   [
-    "3.52.1 Segunda ronda de verificación de calidad: la subestimación es sistemática, no un caso aislado",
+    "3.52.1 Segunda tanda de verificación de calidad: la subestimación es sistemática, no un caso aislado",
     "paper/sec3/sec3-058-3-52-1-segunda-ronda-de-verificacion-de-calidad-la-subestimacion-es-si.md"
   ]
 ]

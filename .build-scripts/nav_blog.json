@@ -1,78 +1,78 @@
 [
   [
-    "el dispositivo y por qué watchOS en concreto",
+    "Alcance: dispositivo, modelo y motivación",
     "blog/01-el-dispositivo-y-por-que-watchos-en-concreto.md"
   ],
   [
-    "siete builds, un error de suposición incluido",
+    "Builds de firmware analizadas (7)",
     "blog/02-siete-builds-un-error-de-suposicion-incluido.md"
   ],
   [
-    "la ventana de seis meses",
+    "Cronología: introducción de CoreTrust/AppleImage4 (2017-2018)",
     "blog/03-la-ventana-de-seis-meses.md"
   ],
   [
-    "entornos de arranque que no existían en 2017",
+    "Entornos de arranque alternativos (`osenvironments`)",
     "blog/04-entornos-de-arranque-que-no-existian-en-2017.md"
   ],
   [
-    "CoreTrust: parsing CMS escrito a mano, sin apoyarse en boilerplate",
+    "`CoreTrust`: parser CMS/X.509",
     "blog/05-coretrust-parsing-cms-escrito-a-mano-sin-apoyarse-en-boilerplate.md"
   ],
   [
-    "AppleImage4: la clase IOKit que sí es, y lo que hay dentro",
+    "`AppleImage4`: parser IMG4 y UserClient",
     "blog/06-appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro.md"
   ],
   [
-    "AMFI y sandbox: de strings sueltos a código real",
+    "AMFI y sandbox: reversing de código",
     "blog/07-amfi-y-sandbox-de-strings-sueltos-a-codigo-real.md"
   ],
   [
-    "el barrido final: confirmar lo que ya creía saber, no solo repetirlo",
+    "Barrido final de verificación (núcleo original)",
     "blog/08-el-barrido-final-confirmar-lo-que-ya-creia-saber-no-solo-repetirlo.md"
   ],
   [
-    "lo que hay fuera de los cuatro kexts principales: Bluetooth, sensores, y por fin `corecrypto` en sí mismo",
+    "Bluetooth, sensores y `corecrypto`",
     "blog/09-lo-que-hay-fuera-de-los-cuatro-kexts-principales-bluetooth-sensores-y-por-fin-co.md"
   ],
   [
-    "cosas que me han parecido interesantes, sin más pretensión",
+    "Notas adicionales sin impacto de seguridad",
     "blog/10-cosas-que-me-han-parecido-interesantes-sin-mas-pretension.md"
   ],
   [
-    "capturas reales",
+    "Capturas de Ghidra (grupo 1)",
     "blog/11-capturas-reales.md"
   ],
   [
-    "segunda tanda de capturas: el catálogo ampliado, LwVM, HealthDaemon y el núcleo del kernel",
+    "Capturas de Ghidra (grupo 2) — catálogo ampliado",
     "blog/12-segunda-tanda-de-capturas-el-catalogo-ampliado-lwvm-healthdaemon-y-el-nucleo-del.md"
   ],
   [
-    "ampliando el radio: el resto del catálogo, y el hallazgo que no esperaba",
+    "Barrido del catálogo completo",
     "blog/13-ampliando-el-radio-el-resto-del-catalogo-y-el-hallazgo-que-no-esperaba.md"
   ],
   [
-    "cerrando el catálogo: cuarenta candidatos más, y el primer bug de memoria real de toda la sesión",
+    "Cierre del catálogo y `KDIURL` (bug de memoria)",
     "blog/14-cerrando-el-catalogo-cuarenta-candidatos-mas-y-el-primer-bug-de-memoria-real-de-.md"
   ],
   [
-    "cerrando los hilos que quedaron sueltos",
+    "Correcciones y cierres pendientes",
     "blog/15-cerrando-los-hilos-que-quedaron-sueltos.md"
   ],
   [
-    "el 162 de 162 de verdad: la auditoría que encontró el hueco real",
+    "Auditoría de cobertura: 162/162 kexts",
     "blog/16-el-162-de-162-de-verdad-la-auditoria-que-encontro-el-hueco-real.md"
   ],
   [
-    "ocho meses detrás de una CVE sin nombre público",
+    "CVE-2020-27951: investigación de localización",
     "blog/17-ocho-meses-detras-de-una-cve-sin-nombre-publico.md"
   ],
   [
-    "el hilo que trato con más cuidado que ningún otro: ECG",
+    "`HealthDaemon`/ECG: entitlements y alcance",
     "blog/18-el-hilo-que-trato-con-mas-cuidado-que-ningun-otro-ecg.md"
   ],
   [
-    "balance final",
+    "Resumen de resultados",
     "blog/19-balance-final.md"
   ]
 ]

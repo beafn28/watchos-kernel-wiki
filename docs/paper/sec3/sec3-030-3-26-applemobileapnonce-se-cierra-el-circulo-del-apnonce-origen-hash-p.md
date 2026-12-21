@@ -1,4 +1,4 @@
-### 3.26 `AppleMobileApNonce`: se cierra el círculo del ApNonce — origen, hash por hardware, y almacenamiento en NVRAM
+### 3.26 `AppleMobileApNonce`: origen del ApNonce, hash por hardware, y almacenamiento en NVRAM
 
 `AppleMobileApNonce-28` (24.576 B, `0x81348000`) es pequeño pero cierra un extremo importante del flujo ya documentado desde el lado consumidor en la función de entrada de AppleImage4 ([§3.6](sec3-009-3-6-ingenieria-inversa-de-codigo-real-dentro-de-appleimage4-kext-el-ha.md)). Registra 2 clases de 0x80 bytes cada una (`AppleMobileApNonce`, `AppleMobileApNonceUserClient`), con `externalMethod` por selector numérico (string `"bad selector %u"` confirma rechazo de selectores inválidos) y los métodos reales `generateNonce`/`_generateNonce`/`_generateNonceHash`/`_saveNonce`.
 

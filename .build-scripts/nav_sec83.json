@@ -1,6 +1,6 @@
 [
   [
-    "Índice / resumen",
+    "8.3 Trabajo pendiente de la fase de catálogo ([§3.18](../sec3/sec3-023-3-18-com-apple-kec-corecrypto-analizado-directamente-por-primera-vez-n.md) en adelante) — consolidado, para no repetirlo más adelante",
     "paper/sec83/sec83-00-index.md"
   ],
   [
@@ -32,7 +32,7 @@
     "paper/sec83/sec83-007-3-52-7-applearmplatform-registro-de-userclient-gateado-por-propiedad-d.md"
   ],
   [
-    "3.52.9 `CoreAnalyticsFamily`, `IOCECFamily`, `IOReportFamily`: reversing real sobre los tres candidatos recuperados en §3.52.1",
+    "3.52.9 `CoreAnalyticsFamily`, `IOCECFamily`, `IOReportFamily`: reversing real sobre los tres candidatos recuperados en [§3.52.1](../sec3/sec3-058-3-52-1-segunda-ronda-de-verificacion-de-calidad-la-subestimacion-es-si.md)",
     "paper/sec83/sec83-008-3-52-9-coreanalyticsfamily-iocecfamily-ioreportfamily-reversing-real-s.md"
   ],
   [
@@ -52,11 +52,11 @@
     "paper/sec83/sec83-012-3-52-13-iostreamfamily-candidato-de-buffer-compartido-confirmado-por-c.md"
   ],
   [
-    "3.52.14 `DiskImages`/`KDIURL`: confirmado un over-read de heap de 1 byte en el parser de URL — primer bug de memoria real de toda la investigación, de severidad menor y alcanzabilidad sin confirmar (el título de esta sección usaba inicialmente `IOHDIXController`, hipótesis refutada más abajo en esta misma sección — `KDIURL` es la clase real)",
+    "3.52.14 `DiskImages`/`KDIURL`: over-read de heap de 1 byte en el parser de URL, severidad menor y alcanzabilidad sin confirmar",
     "paper/sec83/sec83-013-3-52-14-diskimages-kdiurl-confirmado-un-over-read-de-heap-de-1-byte-en.md"
   ],
   [
-    "3.52.15 `AppleHDQGasGaugeControl`: primitivas de bus decompiladas, candidato de tamaño fijo sin confirmar — límite de herramienta documentado honestamente",
+    "3.52.15 `AppleHDQGasGaugeControl`: primitivas de bus decompiladas, candidato de tamaño fijo sin confirmar — límite de herramienta documentado",
     "paper/sec83/sec83-014-3-52-15-applehdqgasgaugecontrol-primitivas-de-bus-decompiladas-candida.md"
   ],
   [
@@ -68,23 +68,23 @@
     "paper/sec83/sec83-016-3-52-17-lskdiokitmse-variante-de-capacidad-reducida-sin-la-ofuscacion-.md"
   ],
   [
-    "3.52.18 Barrido de profundidad total del catálogo: segundo lote de 10 kexts \"genéricos\" decompilados función por función",
+    "3.52.18 Barrido de profundidad total del catálogo: segunda tanda de 10 kexts \"genéricos\" decompilados función por función",
     "paper/sec83/sec83-017-3-52-18-barrido-de-profundidad-total-del-catalogo-segundo-lote-de-10-k.md"
   ],
   [
-    "3.52.19 Tercer lote de 10 kexts \"genéricos\" decompilados función por función: SPI/I2C/GPIO/DMA/USB interno",
+    "3.52.19 Tercera tanda de 10 kexts \"genéricos\" decompilados función por función: SPI/I2C/GPIO/DMA/USB interno",
     "paper/sec83/sec83-018-3-52-19-tercer-lote-de-10-kexts-genericos-decompilados-funcion-por-fun.md"
   ],
   [
-    "3.52.20 Cuarto lote de 11 kexts \"genéricos\" decompilados función por función: clocking/serial/watchdog/PWM/DiskImages internos",
+    "3.52.20 Cuarta tanda de 11 kexts \"genéricos\" decompilados función por función: clocking/serial/watchdog/PWM/DiskImages internos",
     "paper/sec83/sec83-019-3-52-20-cuarto-lote-de-11-kexts-genericos-decompilados-funcion-por-fun.md"
   ],
   [
-    "3.52.21 Quinto lote de 10 kexts \"genéricos\": 8 confirman el descarte, pero `AppleT8002CLPC` resulta ser el motor completo de power/perf management del SoC",
+    "3.52.21 Quinta tanda de 10 kexts \"genéricos\": 8 confirman el descarte, pero `AppleT8002CLPC` resulta ser el motor completo de power/perf management del SoC",
     "paper/sec83/sec83-020-3-52-21-quinto-lote-de-10-kexts-genericos-8-confirman-el-descarte-pero.md"
   ],
   [
-    "3.52.22 Corrección importante: 3 de los 6 kexts de audio/video/display marcados \"sin superficie de userspace\" sí tienen `UserClient` real — la pasada por strings se equivocó",
+    "3.52.22 Corrección importante: 3 de los 6 kexts de audio/video/display marcados \"sin superficie de userspace\" sí tienen `UserClient` real — el triage por strings se equivocó",
     "paper/sec83/sec83-021-3-52-22-correccion-importante-3-de-los-6-kexts-de-audio-video-display-.md"
   ],
   [
@@ -100,7 +100,7 @@
     "paper/sec83/sec83-024-3-52-25-auditoria-de-cobertura-real-35-kexts-tenian-solo-verificacion-.md"
   ],
   [
-    "3.52.28 Índice de \"cómo funciona\" individual del resto del catálogo (consolidado desde §3.52.18-27, sin investigación nueva)",
+    "3.52.28 Índice de \"cómo funciona\" individual del resto del catálogo (consolidado desde [§3.52.18](sec83-017-3-52-18-barrido-de-profundidad-total-del-catalogo-segundo-lote-de-10-k.md)-27, sin investigación nueva)",
     "paper/sec83/sec83-025-3-52-28-indice-de-como-funciona-individual-del-resto-del-catalogo-cons.md"
   ],
   [

@@ -24,7 +24,7 @@
     "paper/06-3-hallazgo-central-evolucion-de-componentes-de-seguridad-del-kernel-2017-2020.md"
   ],
   [
-    "4. Hallazgo nuevo: arquitectura de entornos de arranque alternativos (añadida entre 2017 y 2020)",
+    "4. Arquitectura de entornos de arranque alternativos (añadida entre 2017 y 2020)",
     "paper/07-4-hallazgo-nuevo-arquitectura-de-entornos-de-arranque-alternativos-anadida-entre.md"
   ],
   [
@@ -40,11 +40,11 @@
     "paper/10-6-1-catalogo-de-entitlements-privados-relacionados-con-salud-sensores-bluetooth-.md"
   ],
   [
-    "6.2 Los kexts de hardware detrás de esos entitlements, por primera vez con evidencia de código",
+    "6.2 Los kexts de hardware detrás de esos entitlements",
     "paper/11-6-2-los-kexts-de-hardware-detras-de-esos-entitlements-por-primera-vez-con-eviden.md"
   ],
   [
-    "7. Curiosidades de cultura interna (sin impacto de seguridad, valor narrativo)",
+    "7. Cultura interna (sin impacto de seguridad)",
     "paper/12-7-curiosidades-de-cultura-interna-sin-impacto-de-seguridad-valor-narrativo.md"
   ],
   [
@@ -52,11 +52,11 @@
     "paper/13-8-trabajo-pendiente-real-no-resuelto-en-esta-sesion.md"
   ],
   [
-    "8.1 Pista de investigación novedosa: CVE-2020-27951 (sin writeup público)",
+    "8.1 CVE-2020-27951 (sin writeup público)",
     "paper/14-8-1-pista-de-investigacion-novedosa-cve-2020-27951-sin-writeup-publico.md"
   ],
   [
-    "8.2 Resultado del diff 6.2.9 vs 6.3: localización negativa, pero informativa",
+    "8.2 Resultado del diff 6.2.9 vs 6.3: localización negativa",
     "paper/15-8-2-resultado-del-diff-6-2-9-vs-6-3-localizacion-negativa-pero-informativa.md"
   ],
   [

@@ -1,4 +1,4 @@
-### 3.52.14 `DiskImages`/`KDIURL`: confirmado un over-read de heap de 1 byte en el parser de URL — primer bug de memoria real de toda la investigación, de severidad menor y alcanzabilidad sin confirmar (el título de esta sección usaba inicialmente `IOHDIXController`, hipótesis refutada más abajo en esta misma sección — `KDIURL` es la clase real)
+### 3.52.14 `DiskImages`/`KDIURL`: over-read de heap de 1 byte en el parser de URL, severidad menor y alcanzabilidad sin confirmar
 
 Localizada la función real del parser de URL vía xrefs directos a las 6 tablas de charset de validación (incluido el charset hexadecimal). Es un **validador de bien-formado**, no un decodificador de `%XX`: separa el string de entrada en 9 campos `KDIURL*` y valida cada carácter contra charsets mediante una función equivalente a `strchr`.
 

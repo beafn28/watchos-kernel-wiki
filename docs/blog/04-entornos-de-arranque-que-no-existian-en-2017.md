@@ -14,7 +14,7 @@ También tenía extraído el payload de iBoot de watchOS 3.2.3 desde el principi
 
 Lo distingo del resto de cosas que quedan pendientes en este texto porque es de una categoría distinta: lo demás son límites de tiempo, de herramienta, o de qué tan lejos llegó el rastro de un puntero. Esto es un límite criptográfico real — no hay cantidad de tiempo adicional, ni mejor herramienta, que lo resuelva sin el chip físico delante o una clave que nadie ha filtrado.
 
-### el SEP: primer contacto real, y el mismo muro
+### el SEP: mismo límite que iBoot, confirmado por código
 
 El Secure Enclave no se había tocado en ningún momento de toda esta investigación — ni siquiera había confirmado que el paquete de firmware lo incluyera. Lo comprobé: el `BuildManifest.plist` que ya tenía extraído de la OTA de 3.2.3 lista `Firmware/all_flash/sep-firmware.n74.RELEASE.im4p` bajo las claves `RestoreSEP` y `SEP`. Lo extraje directamente, sin descargar la OTA entera de nuevo (ya la había borrado para no quedarme sin disco) — `ipsw` soporta extracción remota por rangos HTTP sobre un patrón, así que pedí solo ese fichero desde la URL original de Apple:
 

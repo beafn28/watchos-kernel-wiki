@@ -1,4 +1,4 @@
-### 3.22 `AppleBCMWLANCore`: el kext más grande del catálogo, auditado por muestra — y el string "WTF" por fin con dueño confirmado
+### 3.22 `AppleBCMWLANCore`: auditado por muestra — el string "WTF" con dueño confirmado
 
 `com.apple.driver.AppleBCMWLANCore` (`0x80a02000`, `0x13b000` bytes = 1.290.240, firmware `AppleBCMWLANV3-615.2`) es el kext más grande de los 162 del catálogo — el driver WiFi Broadcom, la mayor superficie de ataque remota de todo el firmware (procesa tramas 802.11 potencialmente de un atacante no autenticado en el aire). Dado su tamaño (2.465 funciones), esta es una auditoría por muestra, no exhaustiva — se documenta así explícitamente.
 

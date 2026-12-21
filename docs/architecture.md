@@ -53,7 +53,7 @@ graph TD
         NFC["AppleStockholmControl<br/>shim GPIO+SPMI"]
         HAP["Taptic Engine<br/>ni siquiera un shim en el AP"]
     end
-    subgraph "Excepción confirmada tras 7 intentos"
+    subgraph "Excepción confirmada tras 6 intentos"
         DC["AppleLisaHIDEventDriver<br/>SÍ vive en el kernel del AP"]
     end
     BT -.->|mismo patrón que| NFC

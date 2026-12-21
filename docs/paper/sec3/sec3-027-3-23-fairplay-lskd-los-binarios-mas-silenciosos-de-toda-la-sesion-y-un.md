@@ -1,4 +1,4 @@
-### 3.23 FairPlay/LSKD: los binarios con menos huella de logging del catálogo, y una tabla de dispatch real que resulta ser pura delegación
+### 3.23 FairPlay/LSKD: tabla de dispatch real que resulta ser pura delegación
 
 `FairPlayIOKit` (`0x80bfc000`, 417.792 B) y `LSKDIOKit` (`0x80f3c000`, 442.368 B — LSKD = "License Server Key Delivery", confirmado por string `com_apple_driver_KeyDeliveryIOKit`, no por suposición del nombre) son el par de DRM del dispositivo. Ambos resultan **los binarios más silenciosos de toda la investigación**: solo sobreviven el bundle ID y el nombre de las dos clases de cada uno (clase base + `UserClient`, 88/136 bytes de instancia idénticos entre los dos kexts) — ni un solo mensaje de error, log o entitlement, frente a las docenas o cientos de los demás kexts auditados. Es en sí mismo un dato de hardening, no solo una limitación de la extracción.
 

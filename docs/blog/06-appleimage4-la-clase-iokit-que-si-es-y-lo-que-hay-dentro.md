@@ -157,7 +157,7 @@ La rama del nonce, completa, con un detalle que vale la pena señalar:
 
 `bhs` en vez de `bge`: la comparación de longitudes es explícitamente sin signo. Es el detalle correcto a nivel de instrucción — una comparación con signo en este punto exacto es el tipo de error que permitiría a un valor negativo disfrazarse de longitud válida y colarse por debajo del chequeo. Aquí no pasa.
 
-### el memcpy compartido, por fin confirmado de verdad
+### el memcpy compartido, confirmado por código
 
 Desde el principio de esta investigación había una primitiva de bajo nivel, en modo ARM puro (no Thumb, raro en un kernelcache que es casi todo Thumb-2), compartida entre CoreTrust y AppleImage4 — la había etiquetado como "candidata a `memcpy`" solo por el patrón de tres argumentos en el sitio de llamada (`dst, src, len`), nunca había mirado su cuerpo. Está en el kernel base, no en ningún kext, así que la pude desensamblar directamente del mismo kernelcache que ya tenía:
 
@@ -332,7 +332,7 @@ El objetivo fue cerrar una pregunta que había quedado abierta en el análisis e
 
 Confirmado con ejecución real, no con lectura de opcode: ambos valores son centinelas de "coincide con cualquier cosa". Cuando el valor de una propiedad del manifiesto es exactamente ese centinela, la comparación se da por buena sin que el PC real pase nunca por la lógica de comparación genuina. Sigue sin determinarse para qué propiedad concreta se usa esto en la práctica — no rastreé qué descriptor de los diecinueve invoca a cada una de las dos funciones — pero el mecanismo en sí ya no es una inferencia de lectura de código. Se ejecutó.
 
-### lo que se intentó y no salió, dicho sin rodeos
+### lo que se intentó y no salió
 
 La llamada virtual del offset `+0x88` en la función de entrada — qué clase C++ concreta la implementa — la intenté aislar cinco veces en total, con tres técnicas distintas y dos herramientas distintas. Buscar la dirección de la función de entrada como entrada de una vtable estática: nada. Buscar la racha más larga de punteros consecutivos hacia código en `__DATA,__const`: encontré 227 entradas seguidas, pero es demasiado grande para ser una sola vtable — son varias clases distintas fusionadas por el enlazador, sin forma de separar cuál es cuál sin más contexto. Buscar referencias al nombre de clase: cero, porque ese string solo se usa en el `Info.plist`, no desde código C++. Repetí todo esto después de decompilar con Ghidra los dos constructores reales de `OSMetaClass` (lo cual sí dio las dos clases registradas), con la esperanza de que eso diera una pista nueva — mismo resultado. El objeto que recibe esa llamada se construye en otra parte del sistema, fuera de este binario, y no hay forma de rastrear eso sin tocar código de usuario o de otro kext que lo instancie. No es una limitación de herramienta — Ghidra decompila perfectamente todo lo que se le pide — es un límite real de lo que hay dentro de este archivo concreto.
 

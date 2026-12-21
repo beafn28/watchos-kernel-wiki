@@ -1,4 +1,4 @@
-### 3.18 `com.apple.kec.corecrypto`, analizado directamente por primera vez — no solo como destino de llamadas externas
+### 3.18 `com.apple.kec.corecrypto`, analizado directamente — no solo como destino de llamadas externas
 
 Durante toda la sesión se hizo referencia constante al rango de direcciones de `corecrypto` como destino de decenas de llamadas desde CoreTrust, AppleImage4 y AMFI, pero nunca se había extraído ni analizado el kext en sí. Se extrajo del kernelcache de watchOS 6.3 (`0x8064e000`, `0x55000` bytes — 348.160, coincide exacto con el tamaño ya citado en [§3.3](sec3-006-3-3-nota-metodologica-el-numero-de-version-de-un-kext-no-es-fiable.md) para este kext desde el diff de versión), confirmado como Mach-O `KEXTBUNDLE` ARMv7k válido.
 
