@@ -1,0 +1,4373 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Ingeniería inversa del kernel y kexts de watchOS 6.3 en un Apple Watch Series 2 (Watch2,3). Investigación de seguridad autorizada sobre un dispositivo propio.">
+      
+      
+      
+      
+        <link rel="prev" href="../sec3-021-3-16-barrido-final-individual-sobre-amfi-sandbox-y-las-funciones-media/">
+      
+      
+        <link rel="next" href="../sec3-023-3-18-com-apple-kec-corecrypto-analizado-directamente-por-primera-vez-n/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>3.17 Las funciones que faltaban: el resto de la cadena alrededor del consumidor de certificado (`0x80e0165c`) - watchOS Kernel Wiki — Apple Watch Series 2 (Watch2,3)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#317-las-funciones-que-faltaban-el-resto-de-la-cadena-alrededor-del-consumidor-de-certificado-0x80e0165c" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../.." title="watchOS Kernel Wiki — Apple Watch Series 2 (Watch2,3)" class="md-header__button md-logo" aria-label="watchOS Kernel Wiki — Apple Watch Series 2 (Watch2,3)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            watchOS Kernel Wiki — Apple Watch Series 2 (Watch2,3)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3.17 Las funciones que faltaban: el resto de la cadena alrededor del consumidor de certificado (`0x80e0165c`)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Modo oscuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo oscuro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="watchOS Kernel Wiki — Apple Watch Series 2 (Watch2,3)" class="md-nav__button md-logo" aria-label="watchOS Kernel Wiki — Apple Watch Series 2 (Watch2,3)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    watchOS Kernel Wiki — Apple Watch Series 2 (Watch2,3)
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapa de arquitectura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Whitepaper técnico
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Whitepaper técnico
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-resumen-ejecutivo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen ejecutivo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-glosario-rapido/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glosario rápido
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-0-etica-de-investigacion-responsible-research/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. Ética de investigación (Responsible Research)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-1-metodologia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Metodología
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-2-hallazgos-cadena-de-arranque/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Hallazgos: cadena de arranque
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Hallazgo central (índice de kexts, 59 subsecciones)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3. Hallazgo central (índice de kexts, 59 subsecciones)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-00-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice / resumen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-001-3-0-resolucion-temporal-de-tres-puntos-actualizacion-se-anadio-un-punt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.0 Resolución temporal de tres puntos (actualización: se añadió un punto intermedio)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-002-3-0-1-cuarto-punto-temporal-watchos-4-0-sept-2017-build-15r372-sha-256/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.0.1 Cuarto punto temporal: watchOS 4.0 (sept. 2017, build 15R372, SHA-256 `32da4813838d178bbdbfd214f75050ba3f60b274612d19ca9cbd7c83f6a04589`)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-003-3-0-2-quinto-punto-temporal-watchos-4-3-marzo-2018-build-15t212-sha-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.0.2 Quinto punto temporal: watchOS 4.3 (marzo 2018, build 15T212, SHA-256 `6ba82616f90bb3a972c2d249e32a0312ed0ffb485d3333a4a46e983ae1dab627`)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-004-3-1-componentes-anadidos-de-seguridad-directa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1 Componentes añadidos de seguridad directa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-005-3-2-poda-de-superficie-de-ataque-drivers-eliminados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2 Poda de superficie de ataque (drivers eliminados)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-006-3-3-nota-metodologica-el-numero-de-version-de-un-kext-no-es-fiable/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3 Nota metodológica: el número de versión de un kext NO es fiable
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-007-3-4-contenido-del-segmento-bootdata-verificado-no-solo-su-existencia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.4 Contenido del segmento `__BOOTDATA` (verificado, no solo su existencia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-008-3-5-ingenieria-inversa-de-codigo-real-dentro-de-coretrust-kext-watchos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.5 Ingeniería inversa de código real: dentro de `CoreTrust.kext` (watchOS 5.0, 16R364)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-009-3-6-ingenieria-inversa-de-codigo-real-dentro-de-appleimage4-kext-el-ha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.6 Ingeniería inversa de código real: dentro de `AppleImage4.kext` — el hallazgo más fuerte de la sesión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-010-3-7-reconstruccion-del-flujo-de-control-real-la-ruta-exacta-que-lee-el/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.7 Reconstrucción del flujo de control real: la ruta exacta que lee el ApNonce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.8 Los certificados raíz reales embebidos en `AppleImage4` — incluida una CA de test en un build de release
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-012-3-7-1-actualizacion-importante-ghidra-confirma-todo-el-analisis-manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.7.1 Actualización importante: Ghidra confirma todo el análisis manual de §3.7, y añade detalles nuevos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-013-3-7-2-intento-de-localizar-la-vtable-real-del-despacho-0x88-resultado-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.7.2 Intento de localizar la vtable real del despacho `+0x88` — resultado honesto: no concluyente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-014-3-9-amfi-y-sandbox-watchos-6-3-versiones-exactas-de-codigo-fuente-conf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.9 AMFI y sandbox (watchOS 6.3): versiones exactas de código fuente confirmadas por string, mismo método
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-015-3-10-clasificacion-formal-de-los-hallazgos-del-nucleo-original-4-kexts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.10 Clasificación formal de los hallazgos del núcleo original (4 kexts)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-016-3-11-decompilacion-exhaustiva-de-las-181-appleimage4-54-coretrust-func/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.11 Decompilación exhaustiva de las 181 (AppleImage4) + 54 (CoreTrust) funciones — resultados de 4 análisis en paralelo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-017-3-14-confirmacion-dinamica-real-emulacion-con-unicorn-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.14 Confirmación dinámica real: emulación con `unicorn-engine`
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-018-3-12-segunda-tanda-resolucion-del-oid-pendiente-los-14-llamadores-de-l/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.12 Segunda tanda: resolución del OID pendiente, los 14 llamadores de la función de entrada, y refutación de una hipótesis propia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-019-3-13-barrido-final-de-completitud-coretrust-54-54-funciones-revisadas-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.13 Barrido final de completitud — CoreTrust (54/54 funciones revisadas) y búsqueda del dispatcher real de IOUserClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-020-3-15-primer-reversing-de-codigo-real-de-amfi-y-sandbox-hasta-ahora-sol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.15 Primer reversing de código real de AMFI y sandbox (hasta ahora solo analizados por string)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-021-3-16-barrido-final-individual-sobre-amfi-sandbox-y-las-funciones-media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.16 Barrido final individual sobre AMFI, sandbox y las funciones medianas restantes de AppleImage4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.17 Las funciones que faltaban: el resto de la cadena alrededor del consumidor de certificado (`0x80e0165c`)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.17 Las funciones que faltaban: el resto de la cadena alrededor del consumidor de certificado (`0x80e0165c`)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#317-las-funciones-que-faltaban-el-resto-de-la-cadena-alrededor-del-consumidor-de-certificado-0x80e0165c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.17 Las funciones que faltaban: el resto de la cadena alrededor del consumidor de certificado (0x80e0165c)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-023-3-18-com-apple-kec-corecrypto-analizado-directamente-por-primera-vez-n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.18 `com.apple.kec.corecrypto`, analizado directamente por primera vez — no solo como destino de llamadas externas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-024-3-20-busqueda-de-kexts-de-movimiento-inerciales-negativo-confirmado-y-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.20 Búsqueda de kexts de movimiento/inerciales: negativo confirmado, y el patrón AOP se repite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-025-3-21-iocryptoacceleratorfamily-aceleracion-criptografica-por-hardware-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.21 `IOCryptoAcceleratorFamily`: aceleración criptográfica por hardware confirmada — pero como clase base abstracta, no como código final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-026-3-22-applebcmwlancore-el-kext-mas-grande-del-catalogo-auditado-por-mue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.22 `AppleBCMWLANCore`: el kext más grande del catálogo, auditado por muestra — y el string "WTF" por fin con dueño confirmado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-027-3-23-fairplay-lskd-los-binarios-mas-silenciosos-de-toda-la-sesion-y-un/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.23 FairPlay/LSKD: los binarios más silenciosos de toda la sesión, y una tabla de dispatch real que resulta ser pura delegación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-028-3-24-la-interfaz-apsep-applesepmanager-applesepkeystore-applecredentia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.24 La interfaz AP↔SEP: `AppleSEPManager`, `AppleSEPKeyStore`, `AppleCredentialManager` — y USB Restricted Mode confirmado por primera vez en este dispositivo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-029-3-25-io80211family-el-otro-lado-de-la-pila-wifi-parsing-real-del-4-way/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.25 `IO80211Family`: el otro lado de la pila WiFi — parsing real del 4-way handshake WPA, con checks presentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-030-3-26-applemobileapnonce-se-cierra-el-circulo-del-apnonce-origen-hash-p/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.26 `AppleMobileApNonce`: se cierra el círculo del ApNonce — origen, hash por hardware, y almacenamiento en NVRAM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-031-3-27-apfs-kext-y-encryptedblockstorage-se-cierra-la-cadena-de-cifrado-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.27 `apfs.kext` y `EncryptedBlockStorage`: se cierra la cadena de cifrado de almacenamiento en reposo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-032-3-28-appleauthcp-y-provinfoiokit-autenticacion-de-accesorios-mfi-y-un-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.28 `AppleAuthCP` y `ProvInfoIOKit`: autenticación de accesorios MFi, y un mecanismo de dispatch distinto a todos los vistos hasta ahora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-033-3-29-la-pila-usb-hipotesis-de-superficie-minima-refutada-no-confirmada/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.29 La pila USB: hipótesis de superficie mínima refutada, no confirmada
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-034-3-30-nfc-apple-pay-el-chip-stockholm-y-el-mismo-patron-de-shim-ya-conf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.30 NFC/Apple Pay: el chip Stockholm, y el mismo patrón de shim ya confirmado para Bluetooth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-035-3-31-taptic-engine-negativo-confirmado-y-el-patron-de-coprocesador-se-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.31 Taptic Engine: negativo confirmado, y el patrón de coprocesador se extiende un paso más allá
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-036-3-32-el-parsing-de-information-elements-802-11-en-applebcmwlancore-la-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.32 El parsing de Information Elements 802.11 en `AppleBCMWLANCore`: la pregunta de seguridad más directa del dispositivo, respondida con código real
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-037-3-33-triage-de-los-kexts-sin-pista-clara-por-nombre-dos-candidatos-sal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.33 Triage de los kexts sin pista clara por nombre: dos candidatos salen a la superficie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-038-3-34-applesse-a-fondo-no-es-apple-pay-pero-es-autenticacion-real-de-se/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.34 `AppleSSE` a fondo: no es Apple Pay, pero es autenticación real de sesión con el SEP como ancla de confianza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-039-3-35-bateria-pmu-parametros-termicos-reales-y-una-curiosidad-historica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.35 Batería/PMU: parámetros térmicos reales, y una curiosidad histórica — AirPower sigue vivo en el binario de 2020
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-040-3-36-ioskywalkfamily-el-doorbell-overflow-es-diagnostico-no-una-defens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.36 `IOSkywalkFamily`: el "doorbell overflow" es diagnóstico, no una defensa de seguridad clásica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-041-3-37-appleastrisgpioprobe-una-anomalia-estructural-real-en-la-logica-d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.37 `AppleAstrisGpioProbe`: una anomalía estructural real en la lógica de habilitación JTAG/SWD — sin validar, a confirmar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-042-3-38-appleosmiumhideventservice-hipotesis-de-digital-crown-sin-confirm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.38 `AppleOsmiumHIDEventService`: hipótesis de Digital Crown sin confirmar — apunta a telemetría de energía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-043-3-39-el-pipeline-de-display-hdcp-2-x-real-confirmado-en-un-dispositivo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.39 El pipeline de display: HDCP 2.x real confirmado — en un dispositivo sin salida de vídeo externa conocida
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-044-3-40-el-pipeline-de-display-completado-strings-de-hdcp-localizadas-en-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.40 El pipeline de display, completado: strings de HDCP localizadas en `IOMobileGraphicsFamily`, exposición real a userspace sin confirmar (ver cierre al final de esta sección)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-045-3-41-segundo-triage-de-12-kexts-nuevos-tres-candidatos-fuertes-para-la/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.41 Segundo triage de 12 kexts nuevos: tres candidatos fuertes para la siguiente pasada
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-046-3-42-applehidtransport-la-digital-crown-sigue-sin-identificarse-cuarto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.42 `AppleHIDTransport`: la Digital Crown sigue sin identificarse — cuarto caso del mismo patrón
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-047-3-43-ioavdisplaymemoryuserclient-tabla-de-dispatch-de-16-entradas-4-se/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.43 `IOAVDisplayMemoryUserClient`: tabla de dispatch de 16 entradas — 4 selectores con validación real confirmada, el resto delega (título corregido en auditoría posterior: una versión anterior decía "delegación pura", pero la pasada final de esta misma sección encuentra validación real en los selectores 0/1/10/11)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-048-3-44-agxgx2-gpu-validacion-real-confirmada-en-la-ruta-de-comandos-con-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.44 `AGXGX2` (GPU): validación real confirmada en la ruta de comandos, con un dispatch indirecto sin resolver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-049-3-45-triage-final-exhaustivo-del-catalogo-completo-10-candidatos-prior/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.45 Triage final exhaustivo del catálogo completo: 10 candidatos priorizados sobre los ~100 kexts restantes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-050-3-46-apples8000aes-cierra-el-circulo-de-3-21-la-subclase-real-del-acel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.46 `AppleS8000AES` cierra el círculo de §3.21: la subclase real del acelerador AES encontrada
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-051-3-47-appletristar-el-controlador-fisico-del-conector-activo-y-no-vesti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.47 `AppleTriStar`: el controlador físico del conector, activo y no vestigial — pero sin conexión directa con la autenticación MFi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-052-3-48-applem68buttons-quinto-y-ultimo-intento-de-la-digital-crown-concl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.48 `AppleM68Buttons`: quinto y último intento de la Digital Crown — conclusión consolidada
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-053-3-48-1-correccion-importante-la-conclusion-anterior-era-incorrecta-la-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.48.1 Corrección importante: la conclusión anterior era incorrecta — la Digital Crown SÍ vive en el kernel del AP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-054-3-49-los-ultimos-4-del-top-10-el-framework-mailbox-que-confirma-el-aop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.49 Los últimos 4 del top-10: el framework mailbox que confirma el AOP (y también media con el SEP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-055-3-49-1-applefirmwareupdatekext-un-bypass-real-de-validacion-de-firmwar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.49.1 `AppleFirmwareUpdateKext`: un bypass real de validación de firmware vía boot-arg, gateado y sin confirmar en producción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-056-3-51-lskdiokit-el-unico-binario-de-toda-la-sesion-con-ofuscacion-delib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.51 `LSKDIOKit`: el único binario de toda la sesión con ofuscación deliberada de flujo de control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-057-3-52-verificacion-de-calidad-del-descarte-masivo-del-triage-un-candida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52 Verificación de calidad del descarte masivo del triage: un candidato recuperado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec3-058-3-52-1-segunda-ronda-de-verificacion-de-calidad-la-subestimacion-es-si/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.1 Segunda ronda de verificación de calidad: la subestimación es sistemática, no un caso aislado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-4-hallazgo-nuevo-arquitectura-de-entornos-de-arranque-alternativos-anadida-entre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Hallazgo nuevo: arquitectura de entornos de arranque alternativos (añadida entre 2017 y 2020)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08-5-hallazgos-de-infraestructura-anti-downgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Hallazgos de infraestructura: anti-downgrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09-6-catalogo-de-daemons-de-espacio-de-usuario-string-level-limitacion-reconocida-e/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Catálogo de daemons de espacio de usuario (string-level, limitación reconocida en §1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10-6-1-catalogo-de-entitlements-privados-relacionados-con-salud-sensores-bluetooth-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.1 Catálogo de entitlements privados relacionados con salud/sensores/Bluetooth (watchOS 6.3)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11-6-2-los-kexts-de-hardware-detras-de-esos-entitlements-por-primera-vez-con-eviden/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.2 Los kexts de hardware detrás de esos entitlements, por primera vez con evidencia de código
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12-7-curiosidades-de-cultura-interna-sin-impacto-de-seguridad-valor-narrativo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Curiosidades de cultura interna (sin impacto de seguridad, valor narrativo)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13-8-trabajo-pendiente-real-no-resuelto-en-esta-sesion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Trabajo pendiente real (no resuelto en esta sesión)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../14-8-1-pista-de-investigacion-novedosa-cve-2020-27951-sin-writeup-publico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8.1 Pista de investigación novedosa: CVE-2020-27951 (sin writeup público)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../15-8-2-resultado-del-diff-6-2-9-vs-6-3-localizacion-negativa-pero-informativa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8.2 Resultado del diff 6.2.9 vs 6.3: localización negativa, pero informativa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8.3 Trabajo pendiente de la fase de catálogo (27 subsecciones)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    8.3 Trabajo pendiente de la fase de catálogo (27 subsecciones)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-00-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice / resumen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-001-3-52-1-1-iosurfacerootuserclient-tabla-de-44-selectores-localizada-val/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.1.1 `IOSurfaceRootUserClient`: tabla de 44 selectores localizada, validación real confirmada en los de mayor riesgo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-002-3-52-2-applejpegdriver-las-strings-de-overflow-son-logging-a-posterior/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.2 `AppleJPEGDriver`: las strings de overflow son logging a posteriori, no un check preventivo — candidato sin confirmar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-003-3-52-3-appleeffaceablestorage-dispatcher-real-localizado-triple-gate-f/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.3 `AppleEffaceableStorage`: dispatcher real localizado, triple gate fail-closed confirmado en las operaciones destructivas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-004-3-52-4-lista-maestra-real-del-catalogo-numero-exacto-no-estimacion-110/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.4 Lista maestra real del catálogo: número exacto, no estimación — 110 de 162 tocados, 52 sin ningún tipo de atención
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-005-3-52-5-ioacceleratorfamily2-cadena-de-validacion-de-tokens-gpu-confirm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.5 `IOAcceleratorFamily2`: cadena de validación de tokens GPU confirmada consistente — sin bypass encontrado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-006-3-52-6-iohidfamily-4-tablas-de-dispatch-localizadas-por-codigo-un-cand/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.6 `IOHIDFamily`: 4 tablas de dispatch localizadas por código, un candidato de tamaño de asignación sin tope visible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-007-3-52-7-applearmplatform-registro-de-userclient-gateado-por-propiedad-d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.7 `AppleARMPlatform`: registro de UserClient gateado por propiedad de depuración, y un candidato de mapeo de memoria física sin validación de rango visible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-008-3-52-9-coreanalyticsfamily-iocecfamily-ioreportfamily-reversing-real-s/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.9 `CoreAnalyticsFamily`, `IOCECFamily`, `IOReportFamily`: reversing real sobre los tres candidatos recuperados en §3.52.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-009-3-52-10-lightweightvolumemanager-e-iousbdevicefamily-validacion-real-c/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.10 `LightweightVolumeManager` e `IOUSBDeviceFamily`: validación real confirmada, una hipótesis corregida
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-010-3-52-11-ioaudiocodecs-ioaudio2family-parser-de-bitstream-validado-una-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.11 `IOAudioCodecs`/`IOAudio2Family`: parser de bitstream validado, una ventana de 8 bytes sin confirmar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-011-3-52-12-appleppm-setbudget-escribe-un-valor-de-userland-sin-validar-si/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.12 `ApplePPM`: `setBudget` escribe un valor de userland sin validar, sin entitlement visible — candidato real, explotabilidad sin confirmar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-012-3-52-13-iostreamfamily-candidato-de-buffer-compartido-confirmado-por-c/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.13 `IOStreamFamily`: candidato de buffer compartido confirmado por código, dispatcher no cerrado — y una nota de infraestructura importante
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-013-3-52-14-diskimages-kdiurl-confirmado-un-over-read-de-heap-de-1-byte-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.14 `DiskImages`/`KDIURL`: confirmado un over-read de heap de 1 byte en el parser de URL — primer bug de memoria real de toda la investigación, de severidad menor y alcanzabilidad sin confirmar (el título de esta sección usaba inicialmente `IOHDIXController`, hipótesis refutada más abajo en esta misma sección — `KDIURL` es la clase real)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-014-3-52-15-applehdqgasgaugecontrol-primitivas-de-bus-decompiladas-candida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.15 `AppleHDQGasGaugeControl`: primitivas de bus decompiladas, candidato de tamaño fijo sin confirmar — límite de herramienta documentado honestamente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-015-3-52-16-applemultitouchspi-appleinputdevicesupport-check-de-longitud-c/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.16 `AppleMultitouchSPI`/`AppleInputDeviceSupport`: check de longitud confirmado correcto, un assert resultó código muerto de release
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-016-3-52-17-lskdiokitmse-variante-de-capacidad-reducida-sin-la-ofuscacion-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.17 `LSKDIOKitMSE`: variante de capacidad reducida, sin la ofuscación del original — cierra los ~20 candidatos recuperados por strings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-017-3-52-18-barrido-de-profundidad-total-del-catalogo-segundo-lote-de-10-k/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.18 Barrido de profundidad total del catálogo: segundo lote de 10 kexts "genéricos" decompilados función por función
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-018-3-52-19-tercer-lote-de-10-kexts-genericos-decompilados-funcion-por-fun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.19 Tercer lote de 10 kexts "genéricos" decompilados función por función: SPI/I2C/GPIO/DMA/USB interno
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-019-3-52-20-cuarto-lote-de-11-kexts-genericos-decompilados-funcion-por-fun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.20 Cuarto lote de 11 kexts "genéricos" decompilados función por función: clocking/serial/watchdog/PWM/DiskImages internos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-020-3-52-21-quinto-lote-de-10-kexts-genericos-8-confirman-el-descarte-pero/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.21 Quinto lote de 10 kexts "genéricos": 8 confirman el descarte, pero `AppleT8002CLPC` resulta ser el motor completo de power/perf management del SoC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-021-3-52-22-correccion-importante-3-de-los-6-kexts-de-audio-video-display-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.22 Corrección importante: 3 de los 6 kexts de audio/video/display marcados "sin superficie de userspace" sí tienen `UserClient` real — la pasada por strings se equivocó
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-022-3-52-23-applesmc-tabla-de-dispatch-localizada-gating-por-entitlement-c/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.23 `AppleSMC`: tabla de dispatch localizada, gating por entitlement confirmado por código — y `OpticalMultisensor` reconfirmado limpio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-023-3-52-24-com-apple-filesystems-hfs-kext-y-com-apple-driver-usb-networki/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.24 `com.apple.filesystems.hfs.kext` y `com.apple.driver.usb.networking`: los 2 kexts que quedaron fuera del "162/162" — corrección de catalogación y reversing real
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-024-3-52-25-auditoria-de-cobertura-real-35-kexts-tenian-solo-verificacion-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.25 Auditoría de cobertura real: 35 kexts tenían solo verificación por strings o ninguna mención — primer tercio decompilado función por función
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-025-3-52-28-indice-de-como-funciona-individual-del-resto-del-catalogo-cons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.28 Índice de "cómo funciona" individual del resto del catálogo (consolidado desde §3.52.18-27, sin investigación nueva)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sec83/sec83-026-3-52-29-cierre-de-cobertura-los-9-kexts-del-catalogo-sin-como-funciona/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.29 Cierre de cobertura: los 9 kexts del catálogo sin "Cómo funciona internamente" dedicado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../17-9-referencias-verificadas-related-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Referencias verificadas (related work)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Narrativa (blog)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Narrativa (blog)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog-intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/01-el-dispositivo-y-por-que-watchos-en-concreto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    el dispositivo y por qué watchOS en concreto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/02-siete-builds-un-error-de-suposicion-incluido/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    siete builds, un error de suposición incluido
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/03-la-ventana-de-seis-meses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    la ventana de seis meses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/04-entornos-de-arranque-que-no-existian-en-2017/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    entornos de arranque que no existían en 2017
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/05-coretrust-parsing-cms-escrito-a-mano-sin-apoyarse-en-boilerplate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CoreTrust: parsing CMS escrito a mano, sin apoyarse en boilerplate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/06-appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AppleImage4: la clase IOKit que sí es, y lo que hay dentro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/07-amfi-y-sandbox-de-strings-sueltos-a-codigo-real/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AMFI y sandbox: de strings sueltos a código real
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/08-el-barrido-final-confirmar-lo-que-ya-creia-saber-no-solo-repetirlo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    el barrido final: confirmar lo que ya creía saber, no solo repetirlo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/09-lo-que-hay-fuera-de-los-cuatro-kexts-principales-bluetooth-sensores-y-por-fin-co/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lo que hay fuera de los cuatro kexts principales: Bluetooth, sensores, y por fin `corecrypto` en sí mismo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/10-cosas-que-me-han-parecido-interesantes-sin-mas-pretension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cosas que me han parecido interesantes, sin más pretensión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/11-capturas-reales/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    capturas reales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/12-segunda-tanda-de-capturas-el-catalogo-ampliado-lwvm-healthdaemon-y-el-nucleo-del/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    segunda tanda de capturas: el catálogo ampliado, LwVM, HealthDaemon y el núcleo del kernel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/13-ampliando-el-radio-el-resto-del-catalogo-y-el-hallazgo-que-no-esperaba/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ampliando el radio: el resto del catálogo, y el hallazgo que no esperaba
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/14-cerrando-el-catalogo-cuarenta-candidatos-mas-y-el-primer-bug-de-memoria-real-de-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cerrando el catálogo: cuarenta candidatos más, y el primer bug de memoria real de toda la sesión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/15-cerrando-los-hilos-que-quedaron-sueltos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cerrando los hilos que quedaron sueltos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/16-el-162-de-162-de-verdad-la-auditoria-que-encontro-el-hueco-real/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    el 162 de 162 de verdad: la auditoría que encontró el hueco real
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/17-ocho-meses-detras-de-una-cve-sin-nombre-publico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ocho meses detrás de una CVE sin nombre público
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/18-el-hilo-que-trato-con-mas-cuidado-que-ningun-otro-ecg/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    el hilo que trato con más cuidado que ningún otro: ECG
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/19-balance-final/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    balance final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#317-las-funciones-que-faltaban-el-resto-de-la-cadena-alrededor-del-consumidor-de-certificado-0x80e0165c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.17 Las funciones que faltaban: el resto de la cadena alrededor del consumidor de certificado (0x80e0165c)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>3.17 Las funciones que faltaban: el resto de la cadena alrededor del consumidor de certificado (`0x80e0165c`)</h1>
+
+<h3 id="317-las-funciones-que-faltaban-el-resto-de-la-cadena-alrededor-del-consumidor-de-certificado-0x80e0165c">3.17 Las funciones que faltaban: el resto de la cadena alrededor del consumidor de certificado (<code>0x80e0165c</code>)<a class="headerlink" href="#317-las-funciones-que-faltaban-el-resto-de-la-cadena-alrededor-del-consumidor-de-certificado-0x80e0165c" title="Permanent link">&para;</a></h3>
+<p>Un barrido de verificación detectó algo real: estas 6 funciones se habían analizado en profundidad al principio de la sesión (reportadas en conversación) pero <strong>nunca se escribieron en este documento</strong>. Se corrige aquí, no se oculta el hueco.</p>
+<p><strong><code>FUN_80e012ec</code> (408 bytes):</strong> llama a tres stubs de <code>corecrypto</code> ya catalogados (<code>0x805e5ef0</code>, <code>0x805eea54</code>, <code>0x805f3268</code>) más el patrón <code>trap-on-overflow</code> ya documentado — consistente con una operación criptográfica real (hash o verificación de firma), sin poder identificar cuál exactamente.</p>
+<p><strong><code>FUN_80dff904</code> (384 bytes):</strong> llama al <code>memset</code>-style ya catalogado (<code>thunk_EXT_FUN_80009150</code>); se invoca desde <code>FUN_80e0165c</code> con una máscara de 16 bits — consistente con formateo/padding de buffer antes de una operación criptográfica.</p>
+<p><strong><code>FUN_80e01914</code> (436 bytes) — confirma algo que corrige una hipótesis inicial:</strong> itera <code>param_2</code> veces sobre arrays paralelos (stride <code>0x18</code> y <code>0x50</code>), con una extracción acotada por iteración, dos llamadas al <code>memset</code>-style, una llamada a <code>FUN_80dffa84</code> (devuelve un valor de 64 bits, resolución de algoritmo), una validación de enum, y termina cada iteración con <code>FUN_80e02194</code> (ver abajo). <strong>No extrae un campo único del certificado</strong> como se había planteado al principio — itera y valida <code>param_2</code> elementos, cada uno con su propio par de firma. Consistente con recorrer una lista de <code>SignerInfo</code>/firmas, no con leer un campo fijo de un certificado.</p>
+<p><strong><code>FUN_80e01d8c</code> (666 bytes):</strong> misma estructura que la anterior pero con exactamente <strong>2 iteraciones fijas</strong> (no un contador variable) sobre arrays de mayor tamaño (marco de pila de ~504 bytes), llama a <code>FUN_80e02108</code>, repite el patrón de extracción+<code>FUN_80e02194</code>, y al final compara dos campos y hace un <code>memcmp</code> entre dos bloques — consistente con comparar dos resultados de hash/firma entre sí. Produce hasta 2 pares de salida vía llamada recursiva a <code>FUN_80e01aec</code>.</p>
+<p><strong><code>FUN_80e02194</code> (238 bytes), la pieza que cierra el sentido de las dos anteriores:</strong> extrae una <code>SEQUENCE</code> DER de exactamente 2 elementos, con tags <code>0x10</code>/<code>0x20000000</code> el primero y <code>0x11</code>/<code>0x20000000</code> el segundo, escribiendo dos valores de 4 bytes en el struct de salida de 8 bytes del llamador (inicializado a cero al entrar). Consistente con <code>SEQUENCE { r INTEGER, s INTEGER }</code> — el formato estándar de una firma ECDSA (RFC 3279/SEC1). No se confirmó por constante OID textual; es inferencia estructural sobre la forma del DER, no verificación por símbolo.</p>
+<p><strong><code>FUN_80e01c40</code> (208 bytes) — hallazgo arquitectónico real:</strong> llama primero a <code>param_8</code> — un puntero a función <strong>recibido como argumento</strong>, patrón de callback — y después a <code>FUN_80e01914</code> con el resultado. Es una rutina genérica que recibe el proveedor de material de anclaje (certificado/clave) como callback, no hardcodeado. Dado que <code>FUN_80e0165c</code> (el consumidor del certificado "Secure Boot Root CA" ya confirmado en <a href="/paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md">§3.8</a>) tiene firma compatible con ese callback, es razonable —no confirmado por xref directa— que sea una de varias implementaciones concretas de ese callback, una por cada ancla de confianza disponible.</p>
+<p><strong><code>FUN_80e01094</code> (470 bytes) y <code>FUN_80e00b88</code> (426 bytes):</strong> ambas usan el comparador tipo <code>memcmp</code> ya catalogado; propósito exacto no determinado, sin evidencia suficiente para nombrarlas con mayor precisión.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

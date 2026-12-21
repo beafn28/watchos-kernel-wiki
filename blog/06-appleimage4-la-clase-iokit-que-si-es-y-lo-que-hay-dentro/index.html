@@ -1,0 +1,4814 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Ingeniería inversa del kernel y kexts de watchOS 6.3 en un Apple Watch Series 2 (Watch2,3). Investigación de seguridad autorizada sobre un dispositivo propio.">
+      
+      
+      
+      
+        <link rel="prev" href="../05-coretrust-parsing-cms-escrito-a-mano-sin-apoyarse-en-boilerplate/">
+      
+      
+        <link rel="next" href="../07-amfi-y-sandbox-de-strings-sueltos-a-codigo-real/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>AppleImage4: la clase IOKit que sí es, y lo que hay dentro - watchOS Kernel Wiki — Apple Watch Series 2 (Watch2,3)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="watchOS Kernel Wiki — Apple Watch Series 2 (Watch2,3)" class="md-header__button md-logo" aria-label="watchOS Kernel Wiki — Apple Watch Series 2 (Watch2,3)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            watchOS Kernel Wiki — Apple Watch Series 2 (Watch2,3)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              AppleImage4: la clase IOKit que sí es, y lo que hay dentro
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Modo oscuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo oscuro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="watchOS Kernel Wiki — Apple Watch Series 2 (Watch2,3)" class="md-nav__button md-logo" aria-label="watchOS Kernel Wiki — Apple Watch Series 2 (Watch2,3)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    watchOS Kernel Wiki — Apple Watch Series 2 (Watch2,3)
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapa de arquitectura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Whitepaper técnico
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Whitepaper técnico
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/01-resumen-ejecutivo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen ejecutivo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/02-glosario-rapido/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glosario rápido
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/03-0-etica-de-investigacion-responsible-research/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. Ética de investigación (Responsible Research)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/04-1-metodologia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Metodología
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/05-2-hallazgos-cadena-de-arranque/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Hallazgos: cadena de arranque
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Hallazgo central (índice de kexts, 59 subsecciones)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3. Hallazgo central (índice de kexts, 59 subsecciones)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-00-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice / resumen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-001-3-0-resolucion-temporal-de-tres-puntos-actualizacion-se-anadio-un-punt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.0 Resolución temporal de tres puntos (actualización: se añadió un punto intermedio)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-002-3-0-1-cuarto-punto-temporal-watchos-4-0-sept-2017-build-15r372-sha-256/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.0.1 Cuarto punto temporal: watchOS 4.0 (sept. 2017, build 15R372, SHA-256 `32da4813838d178bbdbfd214f75050ba3f60b274612d19ca9cbd7c83f6a04589`)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-003-3-0-2-quinto-punto-temporal-watchos-4-3-marzo-2018-build-15t212-sha-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.0.2 Quinto punto temporal: watchOS 4.3 (marzo 2018, build 15T212, SHA-256 `6ba82616f90bb3a972c2d249e32a0312ed0ffb485d3333a4a46e983ae1dab627`)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-004-3-1-componentes-anadidos-de-seguridad-directa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1 Componentes añadidos de seguridad directa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-005-3-2-poda-de-superficie-de-ataque-drivers-eliminados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2 Poda de superficie de ataque (drivers eliminados)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-006-3-3-nota-metodologica-el-numero-de-version-de-un-kext-no-es-fiable/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3 Nota metodológica: el número de versión de un kext NO es fiable
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-007-3-4-contenido-del-segmento-bootdata-verificado-no-solo-su-existencia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.4 Contenido del segmento `__BOOTDATA` (verificado, no solo su existencia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-008-3-5-ingenieria-inversa-de-codigo-real-dentro-de-coretrust-kext-watchos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.5 Ingeniería inversa de código real: dentro de `CoreTrust.kext` (watchOS 5.0, 16R364)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-009-3-6-ingenieria-inversa-de-codigo-real-dentro-de-appleimage4-kext-el-ha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.6 Ingeniería inversa de código real: dentro de `AppleImage4.kext` — el hallazgo más fuerte de la sesión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-010-3-7-reconstruccion-del-flujo-de-control-real-la-ruta-exacta-que-lee-el/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.7 Reconstrucción del flujo de control real: la ruta exacta que lee el ApNonce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.8 Los certificados raíz reales embebidos en `AppleImage4` — incluida una CA de test en un build de release
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-012-3-7-1-actualizacion-importante-ghidra-confirma-todo-el-analisis-manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.7.1 Actualización importante: Ghidra confirma todo el análisis manual de §3.7, y añade detalles nuevos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-013-3-7-2-intento-de-localizar-la-vtable-real-del-despacho-0x88-resultado-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.7.2 Intento de localizar la vtable real del despacho `+0x88` — resultado honesto: no concluyente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-014-3-9-amfi-y-sandbox-watchos-6-3-versiones-exactas-de-codigo-fuente-conf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.9 AMFI y sandbox (watchOS 6.3): versiones exactas de código fuente confirmadas por string, mismo método
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-015-3-10-clasificacion-formal-de-los-hallazgos-del-nucleo-original-4-kexts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.10 Clasificación formal de los hallazgos del núcleo original (4 kexts)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-016-3-11-decompilacion-exhaustiva-de-las-181-appleimage4-54-coretrust-func/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.11 Decompilación exhaustiva de las 181 (AppleImage4) + 54 (CoreTrust) funciones — resultados de 4 análisis en paralelo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-017-3-14-confirmacion-dinamica-real-emulacion-con-unicorn-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.14 Confirmación dinámica real: emulación con `unicorn-engine`
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-018-3-12-segunda-tanda-resolucion-del-oid-pendiente-los-14-llamadores-de-l/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.12 Segunda tanda: resolución del OID pendiente, los 14 llamadores de la función de entrada, y refutación de una hipótesis propia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-019-3-13-barrido-final-de-completitud-coretrust-54-54-funciones-revisadas-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.13 Barrido final de completitud — CoreTrust (54/54 funciones revisadas) y búsqueda del dispatcher real de IOUserClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-020-3-15-primer-reversing-de-codigo-real-de-amfi-y-sandbox-hasta-ahora-sol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.15 Primer reversing de código real de AMFI y sandbox (hasta ahora solo analizados por string)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-021-3-16-barrido-final-individual-sobre-amfi-sandbox-y-las-funciones-media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.16 Barrido final individual sobre AMFI, sandbox y las funciones medianas restantes de AppleImage4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-022-3-17-las-funciones-que-faltaban-el-resto-de-la-cadena-alrededor-del-co/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.17 Las funciones que faltaban: el resto de la cadena alrededor del consumidor de certificado (`0x80e0165c`)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-023-3-18-com-apple-kec-corecrypto-analizado-directamente-por-primera-vez-n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.18 `com.apple.kec.corecrypto`, analizado directamente por primera vez — no solo como destino de llamadas externas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-024-3-20-busqueda-de-kexts-de-movimiento-inerciales-negativo-confirmado-y-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.20 Búsqueda de kexts de movimiento/inerciales: negativo confirmado, y el patrón AOP se repite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-025-3-21-iocryptoacceleratorfamily-aceleracion-criptografica-por-hardware-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.21 `IOCryptoAcceleratorFamily`: aceleración criptográfica por hardware confirmada — pero como clase base abstracta, no como código final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-026-3-22-applebcmwlancore-el-kext-mas-grande-del-catalogo-auditado-por-mue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.22 `AppleBCMWLANCore`: el kext más grande del catálogo, auditado por muestra — y el string "WTF" por fin con dueño confirmado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-027-3-23-fairplay-lskd-los-binarios-mas-silenciosos-de-toda-la-sesion-y-un/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.23 FairPlay/LSKD: los binarios más silenciosos de toda la sesión, y una tabla de dispatch real que resulta ser pura delegación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-028-3-24-la-interfaz-apsep-applesepmanager-applesepkeystore-applecredentia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.24 La interfaz AP↔SEP: `AppleSEPManager`, `AppleSEPKeyStore`, `AppleCredentialManager` — y USB Restricted Mode confirmado por primera vez en este dispositivo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-029-3-25-io80211family-el-otro-lado-de-la-pila-wifi-parsing-real-del-4-way/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.25 `IO80211Family`: el otro lado de la pila WiFi — parsing real del 4-way handshake WPA, con checks presentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-030-3-26-applemobileapnonce-se-cierra-el-circulo-del-apnonce-origen-hash-p/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.26 `AppleMobileApNonce`: se cierra el círculo del ApNonce — origen, hash por hardware, y almacenamiento en NVRAM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-031-3-27-apfs-kext-y-encryptedblockstorage-se-cierra-la-cadena-de-cifrado-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.27 `apfs.kext` y `EncryptedBlockStorage`: se cierra la cadena de cifrado de almacenamiento en reposo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-032-3-28-appleauthcp-y-provinfoiokit-autenticacion-de-accesorios-mfi-y-un-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.28 `AppleAuthCP` y `ProvInfoIOKit`: autenticación de accesorios MFi, y un mecanismo de dispatch distinto a todos los vistos hasta ahora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-033-3-29-la-pila-usb-hipotesis-de-superficie-minima-refutada-no-confirmada/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.29 La pila USB: hipótesis de superficie mínima refutada, no confirmada
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-034-3-30-nfc-apple-pay-el-chip-stockholm-y-el-mismo-patron-de-shim-ya-conf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.30 NFC/Apple Pay: el chip Stockholm, y el mismo patrón de shim ya confirmado para Bluetooth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-035-3-31-taptic-engine-negativo-confirmado-y-el-patron-de-coprocesador-se-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.31 Taptic Engine: negativo confirmado, y el patrón de coprocesador se extiende un paso más allá
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-036-3-32-el-parsing-de-information-elements-802-11-en-applebcmwlancore-la-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.32 El parsing de Information Elements 802.11 en `AppleBCMWLANCore`: la pregunta de seguridad más directa del dispositivo, respondida con código real
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-037-3-33-triage-de-los-kexts-sin-pista-clara-por-nombre-dos-candidatos-sal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.33 Triage de los kexts sin pista clara por nombre: dos candidatos salen a la superficie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-038-3-34-applesse-a-fondo-no-es-apple-pay-pero-es-autenticacion-real-de-se/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.34 `AppleSSE` a fondo: no es Apple Pay, pero es autenticación real de sesión con el SEP como ancla de confianza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-039-3-35-bateria-pmu-parametros-termicos-reales-y-una-curiosidad-historica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.35 Batería/PMU: parámetros térmicos reales, y una curiosidad histórica — AirPower sigue vivo en el binario de 2020
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-040-3-36-ioskywalkfamily-el-doorbell-overflow-es-diagnostico-no-una-defens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.36 `IOSkywalkFamily`: el "doorbell overflow" es diagnóstico, no una defensa de seguridad clásica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-041-3-37-appleastrisgpioprobe-una-anomalia-estructural-real-en-la-logica-d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.37 `AppleAstrisGpioProbe`: una anomalía estructural real en la lógica de habilitación JTAG/SWD — sin validar, a confirmar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-042-3-38-appleosmiumhideventservice-hipotesis-de-digital-crown-sin-confirm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.38 `AppleOsmiumHIDEventService`: hipótesis de Digital Crown sin confirmar — apunta a telemetría de energía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-043-3-39-el-pipeline-de-display-hdcp-2-x-real-confirmado-en-un-dispositivo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.39 El pipeline de display: HDCP 2.x real confirmado — en un dispositivo sin salida de vídeo externa conocida
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-044-3-40-el-pipeline-de-display-completado-strings-de-hdcp-localizadas-en-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.40 El pipeline de display, completado: strings de HDCP localizadas en `IOMobileGraphicsFamily`, exposición real a userspace sin confirmar (ver cierre al final de esta sección)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-045-3-41-segundo-triage-de-12-kexts-nuevos-tres-candidatos-fuertes-para-la/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.41 Segundo triage de 12 kexts nuevos: tres candidatos fuertes para la siguiente pasada
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-046-3-42-applehidtransport-la-digital-crown-sigue-sin-identificarse-cuarto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.42 `AppleHIDTransport`: la Digital Crown sigue sin identificarse — cuarto caso del mismo patrón
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-047-3-43-ioavdisplaymemoryuserclient-tabla-de-dispatch-de-16-entradas-4-se/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.43 `IOAVDisplayMemoryUserClient`: tabla de dispatch de 16 entradas — 4 selectores con validación real confirmada, el resto delega (título corregido en auditoría posterior: una versión anterior decía "delegación pura", pero la pasada final de esta misma sección encuentra validación real en los selectores 0/1/10/11)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-048-3-44-agxgx2-gpu-validacion-real-confirmada-en-la-ruta-de-comandos-con-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.44 `AGXGX2` (GPU): validación real confirmada en la ruta de comandos, con un dispatch indirecto sin resolver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-049-3-45-triage-final-exhaustivo-del-catalogo-completo-10-candidatos-prior/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.45 Triage final exhaustivo del catálogo completo: 10 candidatos priorizados sobre los ~100 kexts restantes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-050-3-46-apples8000aes-cierra-el-circulo-de-3-21-la-subclase-real-del-acel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.46 `AppleS8000AES` cierra el círculo de §3.21: la subclase real del acelerador AES encontrada
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-051-3-47-appletristar-el-controlador-fisico-del-conector-activo-y-no-vesti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.47 `AppleTriStar`: el controlador físico del conector, activo y no vestigial — pero sin conexión directa con la autenticación MFi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-052-3-48-applem68buttons-quinto-y-ultimo-intento-de-la-digital-crown-concl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.48 `AppleM68Buttons`: quinto y último intento de la Digital Crown — conclusión consolidada
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-053-3-48-1-correccion-importante-la-conclusion-anterior-era-incorrecta-la-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.48.1 Corrección importante: la conclusión anterior era incorrecta — la Digital Crown SÍ vive en el kernel del AP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-054-3-49-los-ultimos-4-del-top-10-el-framework-mailbox-que-confirma-el-aop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.49 Los últimos 4 del top-10: el framework mailbox que confirma el AOP (y también media con el SEP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-055-3-49-1-applefirmwareupdatekext-un-bypass-real-de-validacion-de-firmwar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.49.1 `AppleFirmwareUpdateKext`: un bypass real de validación de firmware vía boot-arg, gateado y sin confirmar en producción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-056-3-51-lskdiokit-el-unico-binario-de-toda-la-sesion-con-ofuscacion-delib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.51 `LSKDIOKit`: el único binario de toda la sesión con ofuscación deliberada de flujo de control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-057-3-52-verificacion-de-calidad-del-descarte-masivo-del-triage-un-candida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52 Verificación de calidad del descarte masivo del triage: un candidato recuperado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec3/sec3-058-3-52-1-segunda-ronda-de-verificacion-de-calidad-la-subestimacion-es-si/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.1 Segunda ronda de verificación de calidad: la subestimación es sistemática, no un caso aislado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/07-4-hallazgo-nuevo-arquitectura-de-entornos-de-arranque-alternativos-anadida-entre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Hallazgo nuevo: arquitectura de entornos de arranque alternativos (añadida entre 2017 y 2020)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/08-5-hallazgos-de-infraestructura-anti-downgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Hallazgos de infraestructura: anti-downgrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/09-6-catalogo-de-daemons-de-espacio-de-usuario-string-level-limitacion-reconocida-e/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Catálogo de daemons de espacio de usuario (string-level, limitación reconocida en §1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/10-6-1-catalogo-de-entitlements-privados-relacionados-con-salud-sensores-bluetooth-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.1 Catálogo de entitlements privados relacionados con salud/sensores/Bluetooth (watchOS 6.3)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/11-6-2-los-kexts-de-hardware-detras-de-esos-entitlements-por-primera-vez-con-eviden/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.2 Los kexts de hardware detrás de esos entitlements, por primera vez con evidencia de código
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/12-7-curiosidades-de-cultura-interna-sin-impacto-de-seguridad-valor-narrativo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Curiosidades de cultura interna (sin impacto de seguridad, valor narrativo)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/13-8-trabajo-pendiente-real-no-resuelto-en-esta-sesion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Trabajo pendiente real (no resuelto en esta sesión)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/14-8-1-pista-de-investigacion-novedosa-cve-2020-27951-sin-writeup-publico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8.1 Pista de investigación novedosa: CVE-2020-27951 (sin writeup público)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/15-8-2-resultado-del-diff-6-2-9-vs-6-3-localizacion-negativa-pero-informativa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8.2 Resultado del diff 6.2.9 vs 6.3: localización negativa, pero informativa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8.3 Trabajo pendiente de la fase de catálogo (27 subsecciones)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    8.3 Trabajo pendiente de la fase de catálogo (27 subsecciones)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-00-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice / resumen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-001-3-52-1-1-iosurfacerootuserclient-tabla-de-44-selectores-localizada-val/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.1.1 `IOSurfaceRootUserClient`: tabla de 44 selectores localizada, validación real confirmada en los de mayor riesgo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-002-3-52-2-applejpegdriver-las-strings-de-overflow-son-logging-a-posterior/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.2 `AppleJPEGDriver`: las strings de overflow son logging a posteriori, no un check preventivo — candidato sin confirmar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-003-3-52-3-appleeffaceablestorage-dispatcher-real-localizado-triple-gate-f/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.3 `AppleEffaceableStorage`: dispatcher real localizado, triple gate fail-closed confirmado en las operaciones destructivas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-004-3-52-4-lista-maestra-real-del-catalogo-numero-exacto-no-estimacion-110/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.4 Lista maestra real del catálogo: número exacto, no estimación — 110 de 162 tocados, 52 sin ningún tipo de atención
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-005-3-52-5-ioacceleratorfamily2-cadena-de-validacion-de-tokens-gpu-confirm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.5 `IOAcceleratorFamily2`: cadena de validación de tokens GPU confirmada consistente — sin bypass encontrado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-006-3-52-6-iohidfamily-4-tablas-de-dispatch-localizadas-por-codigo-un-cand/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.6 `IOHIDFamily`: 4 tablas de dispatch localizadas por código, un candidato de tamaño de asignación sin tope visible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-007-3-52-7-applearmplatform-registro-de-userclient-gateado-por-propiedad-d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.7 `AppleARMPlatform`: registro de UserClient gateado por propiedad de depuración, y un candidato de mapeo de memoria física sin validación de rango visible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-008-3-52-9-coreanalyticsfamily-iocecfamily-ioreportfamily-reversing-real-s/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.9 `CoreAnalyticsFamily`, `IOCECFamily`, `IOReportFamily`: reversing real sobre los tres candidatos recuperados en §3.52.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-009-3-52-10-lightweightvolumemanager-e-iousbdevicefamily-validacion-real-c/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.10 `LightweightVolumeManager` e `IOUSBDeviceFamily`: validación real confirmada, una hipótesis corregida
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-010-3-52-11-ioaudiocodecs-ioaudio2family-parser-de-bitstream-validado-una-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.11 `IOAudioCodecs`/`IOAudio2Family`: parser de bitstream validado, una ventana de 8 bytes sin confirmar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-011-3-52-12-appleppm-setbudget-escribe-un-valor-de-userland-sin-validar-si/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.12 `ApplePPM`: `setBudget` escribe un valor de userland sin validar, sin entitlement visible — candidato real, explotabilidad sin confirmar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-012-3-52-13-iostreamfamily-candidato-de-buffer-compartido-confirmado-por-c/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.13 `IOStreamFamily`: candidato de buffer compartido confirmado por código, dispatcher no cerrado — y una nota de infraestructura importante
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-013-3-52-14-diskimages-kdiurl-confirmado-un-over-read-de-heap-de-1-byte-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.14 `DiskImages`/`KDIURL`: confirmado un over-read de heap de 1 byte en el parser de URL — primer bug de memoria real de toda la investigación, de severidad menor y alcanzabilidad sin confirmar (el título de esta sección usaba inicialmente `IOHDIXController`, hipótesis refutada más abajo en esta misma sección — `KDIURL` es la clase real)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-014-3-52-15-applehdqgasgaugecontrol-primitivas-de-bus-decompiladas-candida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.15 `AppleHDQGasGaugeControl`: primitivas de bus decompiladas, candidato de tamaño fijo sin confirmar — límite de herramienta documentado honestamente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-015-3-52-16-applemultitouchspi-appleinputdevicesupport-check-de-longitud-c/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.16 `AppleMultitouchSPI`/`AppleInputDeviceSupport`: check de longitud confirmado correcto, un assert resultó código muerto de release
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-016-3-52-17-lskdiokitmse-variante-de-capacidad-reducida-sin-la-ofuscacion-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.17 `LSKDIOKitMSE`: variante de capacidad reducida, sin la ofuscación del original — cierra los ~20 candidatos recuperados por strings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-017-3-52-18-barrido-de-profundidad-total-del-catalogo-segundo-lote-de-10-k/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.18 Barrido de profundidad total del catálogo: segundo lote de 10 kexts "genéricos" decompilados función por función
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-018-3-52-19-tercer-lote-de-10-kexts-genericos-decompilados-funcion-por-fun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.19 Tercer lote de 10 kexts "genéricos" decompilados función por función: SPI/I2C/GPIO/DMA/USB interno
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-019-3-52-20-cuarto-lote-de-11-kexts-genericos-decompilados-funcion-por-fun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.20 Cuarto lote de 11 kexts "genéricos" decompilados función por función: clocking/serial/watchdog/PWM/DiskImages internos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-020-3-52-21-quinto-lote-de-10-kexts-genericos-8-confirman-el-descarte-pero/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.21 Quinto lote de 10 kexts "genéricos": 8 confirman el descarte, pero `AppleT8002CLPC` resulta ser el motor completo de power/perf management del SoC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-021-3-52-22-correccion-importante-3-de-los-6-kexts-de-audio-video-display-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.22 Corrección importante: 3 de los 6 kexts de audio/video/display marcados "sin superficie de userspace" sí tienen `UserClient` real — la pasada por strings se equivocó
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-022-3-52-23-applesmc-tabla-de-dispatch-localizada-gating-por-entitlement-c/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.23 `AppleSMC`: tabla de dispatch localizada, gating por entitlement confirmado por código — y `OpticalMultisensor` reconfirmado limpio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-023-3-52-24-com-apple-filesystems-hfs-kext-y-com-apple-driver-usb-networki/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.24 `com.apple.filesystems.hfs.kext` y `com.apple.driver.usb.networking`: los 2 kexts que quedaron fuera del "162/162" — corrección de catalogación y reversing real
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-024-3-52-25-auditoria-de-cobertura-real-35-kexts-tenian-solo-verificacion-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.25 Auditoría de cobertura real: 35 kexts tenían solo verificación por strings o ninguna mención — primer tercio decompilado función por función
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-025-3-52-28-indice-de-como-funciona-individual-del-resto-del-catalogo-cons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.28 Índice de "cómo funciona" individual del resto del catálogo (consolidado desde §3.52.18-27, sin investigación nueva)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/sec83/sec83-026-3-52-29-cierre-de-cobertura-los-9-kexts-del-catalogo-sin-como-funciona/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.52.29 Cierre de cobertura: los 9 kexts del catálogo sin "Cómo funciona internamente" dedicado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/17-9-referencias-verificadas-related-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Referencias verificadas (related work)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Narrativa (blog)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Narrativa (blog)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog-intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-el-dispositivo-y-por-que-watchos-en-concreto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    el dispositivo y por qué watchOS en concreto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-siete-builds-un-error-de-suposicion-incluido/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    siete builds, un error de suposición incluido
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-la-ventana-de-seis-meses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    la ventana de seis meses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-entornos-de-arranque-que-no-existian-en-2017/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    entornos de arranque que no existían en 2017
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-coretrust-parsing-cms-escrito-a-mano-sin-apoyarse-en-boilerplate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CoreTrust: parsing CMS escrito a mano, sin apoyarse en boilerplate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AppleImage4: la clase IOKit que sí es, y lo que hay dentro
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AppleImage4: la clase IOKit que sí es, y lo que hay dentro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AppleImage4: la clase IOKit que sí es, y lo que hay dentro
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AppleImage4: la clase IOKit que sí es, y lo que hay dentro">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dos-clases-c-reales-confirmadas-por-el-constructor-no-por-un-string-suelto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dos clases C++ reales, confirmadas por el constructor, no por un string suelto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-funcion-de-entrada-dispatch-cast-dinamico-y-la-unica-ruta-al-nonce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        la función de entrada: dispatch, cast dinámico, y la única ruta al nonce
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-misma-funcion-ahora-instruccion-a-instruccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        la misma función, ahora instrucción a instrucción
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-memcpy-compartido-por-fin-confirmado-de-verdad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        el memcpy compartido, por fin confirmado de verdad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-tabla-de-diecinueve-propiedades-y-una-correccion-sobre-la-marcha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        la tabla de diecinueve propiedades, y una corrección sobre la marcha
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-bucle-de-las-diecinueve-entradas-instruccion-a-instruccion-y-una-contradiccion-que-dejo-sin-resolver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        el bucle de las diecinueve entradas, instrucción a instrucción — y una contradicción que dejo sin resolver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-certificado-que-el-codigo-si-lee-no-solo-contiene" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        el certificado que el código sí lee, no solo contiene
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saliendo-de-lo-estatico-emulando-el-codigo-de-verdad-con-unicorn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        saliendo de lo estático: emulando el código de verdad con unicorn
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lo-que-se-intento-y-no-salio-dicho-sin-rodeos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lo que se intentó y no salió, dicho sin rodeos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-amfi-y-sandbox-de-strings-sueltos-a-codigo-real/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AMFI y sandbox: de strings sueltos a código real
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-el-barrido-final-confirmar-lo-que-ya-creia-saber-no-solo-repetirlo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    el barrido final: confirmar lo que ya creía saber, no solo repetirlo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-lo-que-hay-fuera-de-los-cuatro-kexts-principales-bluetooth-sensores-y-por-fin-co/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lo que hay fuera de los cuatro kexts principales: Bluetooth, sensores, y por fin `corecrypto` en sí mismo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-cosas-que-me-han-parecido-interesantes-sin-mas-pretension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cosas que me han parecido interesantes, sin más pretensión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-capturas-reales/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    capturas reales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-segunda-tanda-de-capturas-el-catalogo-ampliado-lwvm-healthdaemon-y-el-nucleo-del/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    segunda tanda de capturas: el catálogo ampliado, LwVM, HealthDaemon y el núcleo del kernel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-ampliando-el-radio-el-resto-del-catalogo-y-el-hallazgo-que-no-esperaba/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ampliando el radio: el resto del catálogo, y el hallazgo que no esperaba
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-cerrando-el-catalogo-cuarenta-candidatos-mas-y-el-primer-bug-de-memoria-real-de-/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cerrando el catálogo: cuarenta candidatos más, y el primer bug de memoria real de toda la sesión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15-cerrando-los-hilos-que-quedaron-sueltos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cerrando los hilos que quedaron sueltos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16-el-162-de-162-de-verdad-la-auditoria-que-encontro-el-hueco-real/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    el 162 de 162 de verdad: la auditoría que encontró el hueco real
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17-ocho-meses-detras-de-una-cve-sin-nombre-publico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ocho meses detrás de una CVE sin nombre público
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18-el-hilo-que-trato-con-mas-cuidado-que-ningun-otro-ecg/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    el hilo que trato con más cuidado que ningún otro: ECG
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19-balance-final/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    balance final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AppleImage4: la clase IOKit que sí es, y lo que hay dentro
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AppleImage4: la clase IOKit que sí es, y lo que hay dentro">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dos-clases-c-reales-confirmadas-por-el-constructor-no-por-un-string-suelto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dos clases C++ reales, confirmadas por el constructor, no por un string suelto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-funcion-de-entrada-dispatch-cast-dinamico-y-la-unica-ruta-al-nonce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        la función de entrada: dispatch, cast dinámico, y la única ruta al nonce
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-misma-funcion-ahora-instruccion-a-instruccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        la misma función, ahora instrucción a instrucción
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-memcpy-compartido-por-fin-confirmado-de-verdad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        el memcpy compartido, por fin confirmado de verdad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-tabla-de-diecinueve-propiedades-y-una-correccion-sobre-la-marcha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        la tabla de diecinueve propiedades, y una corrección sobre la marcha
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-bucle-de-las-diecinueve-entradas-instruccion-a-instruccion-y-una-contradiccion-que-dejo-sin-resolver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        el bucle de las diecinueve entradas, instrucción a instrucción — y una contradicción que dejo sin resolver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-certificado-que-el-codigo-si-lee-no-solo-contiene" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        el certificado que el código sí lee, no solo contiene
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saliendo-de-lo-estatico-emulando-el-codigo-de-verdad-con-unicorn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        saliendo de lo estático: emulando el código de verdad con unicorn
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lo-que-se-intento-y-no-salio-dicho-sin-rodeos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lo que se intentó y no salió, dicho sin rodeos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>AppleImage4: la clase IOKit que sí es, y lo que hay dentro</h1>
+
+<h2 id="appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro">AppleImage4: la clase IOKit que sí es, y lo que hay dentro<a class="headerlink" href="#appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro" title="Permanent link">&para;</a></h2>
+<h3 id="dos-clases-c-reales-confirmadas-por-el-constructor-no-por-un-string-suelto">dos clases C++ reales, confirmadas por el constructor, no por un string suelto<a class="headerlink" href="#dos-clases-c-reales-confirmadas-por-el-constructor-no-por-un-string-suelto" title="Permanent link">&para;</a></h3>
+<p>A diferencia de CoreTrust, <code>AppleImage4</code> sí tiene <code>__mod_init_func</code> — dos punteros a constructores estáticos de C++. Los decompilé con Ghidra forzando el registro de contexto <code>TMode</code> (Thumb) manualmente, porque al crear la función directamente Ghidra la interpretó en modo ARM de 32 bits puro y el resultado era basura — y resultaron ser llamadas reales al constructor <code>OSMetaClass::OSMetaClass(this, className, superClass, classSize)</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">// 0x80dfecc4</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">OSMetaClass</span><span class="p">(</span><span class="o">&amp;</span><span class="n">slot_bss_88_bytes</span><span class="p">,</span><span class="w"> </span><span class="s">"AppleImage4"</span><span class="p">,</span><span class="w"> </span><span class="n">superclass_got</span><span class="p">,</span><span class="w"> </span><span class="mh">0x58</span><span class="p">);</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1">// 0x80dff518</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">OSMetaClass</span><span class="p">(</span><span class="o">&amp;</span><span class="n">slot_bss_128_bytes</span><span class="p">,</span><span class="w"> </span><span class="s">"AppleImage4UserClient"</span><span class="p">,</span><span class="w"> </span><span class="n">superclass_got</span><span class="p">,</span><span class="w"> </span><span class="mh">0x80</span><span class="p">);</span>
+</code></pre></div>
+<p><code>AppleImage4UserClient</code> no es un string suelto del <code>Info.plist</code> para matching de <code>IOKitPersonalities</code> — es una clase C++ real, con vtable propia y tamaño de instancia de 128 bytes, registrada en el sistema de metaclases de IOKit. Eso significa que, en teoría, es instanciable y alcanzable desde espacio de usuario vía <code>IOServiceOpen</code> + <code>IOConnectCallMethod</code>. No lo invoqué — no tenía el reloj conectado durante ningún momento de este análisis, todo fue estático sobre el firmware descargado — pero es la superficie de ataque más concreta y mejor fundamentada de todo este trabajo para quien quiera continuar por ahí con el dispositivo físico delante.</p>
+<p>El cuarto argumento de ambos constructores (<code>superclass_got</code> arriba) lo había dejado sin resolver todo este tiempo. Lo resolví al final: son dos direcciones <strong>distintas</strong> para cada clase, y las dos caen dentro del <code>__DATA</code> del kernel base — no del prelink de otro kext. Es decir, <code>IOService</code> e <code>IOUserClient</code> (sus superclases más probables, sin poder confirmarlo por nombre sin símbolos) están compiladas dentro del propio kernel en esta versión de XNU, no como kexts separados. Dos clases, dos bases distintas — exactamente lo que cabría esperar de un driver y su interfaz de usuario asociada.</p>
+<p>Busqué explícitamente la tabla real de despacho de esa clase — el equivalente a <code>IOExternalMethodDispatch</code>, el mecanismo público de IOKit por el que <code>externalMethod()</code> resuelve qué función interna llamar según el selector que llega por <code>IOConnectCallMethod</code>. Dos intentos fallaron: arrays de structs de cinco campos con enteros pequeños (0-8) en <code>__DATA,__const</code> — dos falsos positivos, los mismos siete punteros genéricos del descriptor de propiedad coincidiendo por casualidad numérica — y un switch grande sobre un selector, que tampoco apareció.</p>
+<p>El tercer intento sí dio algo, y de forma incidental: busqué el puntero crudo de una función ya catalogada (<code>FUN_80dff490</code>, un candidato a getter de propiedad tipo <code>copyProperty</code>) en todo el binario, y apareció una única vez, en <code>__DATA,__const</code>, con esta forma alrededor:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>0x80e061d0: puntero a funcion
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>0x80e061d4: 0x0
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>0x80e061d8: FUN_80dff490
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>0x80e061dc: 0x1
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>0x80e061e0: 0x0
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>0x80e061e4: 0x1
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>0x80e061e8: 0x100        ; 256 — EXACTO el limite de buffer ya observado en el comportamiento de esta funcion
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>0x80e061ec: otro puntero a funcion
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>0x80e061f0: 0x3
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>0x80e061f4: 0xffffffff   ; sentinela de tamaño variable
+</code></pre></div>
+<p><code>{función, scalarIn, structIn, scalarOut, structOut}</code> — el struct público <code>IOExternalMethodDispatch</code>, campo a campo. Los dos intentos anteriores no lo vieron porque buscaban enteros pequeños en los cuatro campos de contexto; aquí dos de los tres valores visibles (<code>0x100</code>, <code>0xffffffff</code>) quedan fuera de ese rango y el filtro los descartaba sin mirarlos.</p>
+<p>Un cuarto intento sí dio la confirmación que faltaba: encontré una única xref real a esta tabla, desde una función de 100 bytes que la indexa con el stride exacto de <code>IOExternalMethodDispatch</code> (20 bytes) y el mismo patrón de chequeo de overflow en la multiplicación que aparece en toda esta investigación. Pero el código solo acepta <strong>dos selectores válidos</strong>, 0 y 1 — no las tres entradas que había catalogado, la tercera nunca se usa desde aquí.</p>
+<p>Decompilé las dos funciones de esos dos selectores esperando que fueran la puerta de entrada real al parser de manifiestos. No lo son. La del selector 0 asigna un objeto de 128 bytes y lo inicializa con dos llamadas al kernel base — nada de <code>corecrypto</code>, nada de la función de entrada ya documentada, nada del <code>memcpy</code> de arriba. La del selector 1 es más corta todavía: <code>return constante_global;</code>, sin parámetros, sin lógica. Y hay un detalle en el propio código que explica por qué: el puntero que se lee de la tabla no se llama directamente — solo se comprueba que no sea nulo y se pasa como dato a una llamada virtual sobre un <em>tercer</em> objeto, distinto, en un offset de vtable muy alto (<code>+0x348</code>). Las dos funciones de la tabla son, con toda probabilidad, valores de capacidad que ese tercer objeto consulta antes de decidir qué hacer — no el código que procesa lo que llega de <code>IOConnectCallMethod</code>.</p>
+<p>Así que corrijo mi propio entusiasmo de un párrafo atrás: la tabla existe y se usa de verdad, eso queda confirmado. Pero no cierra el círculo hasta el parser — la puerta real, si pasa por esta clase, está en ese tercer objeto sin identificar. Mismo límite que la vtable <code>+0x88</code> de antes, otra vez.</p>
+<h3 id="la-funcion-de-entrada-dispatch-cast-dinamico-y-la-unica-ruta-al-nonce">la función de entrada: dispatch, cast dinámico, y la única ruta al nonce<a class="headerlink" href="#la-funcion-de-entrada-dispatch-cast-dinamico-y-la-unica-ruta-al-nonce" title="Permanent link">&para;</a></h3>
+<p>La función que coordina gran parte del parsing del manifiesto (<code>0x80dfdf14</code>) tiene este aspecto, resumido:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">FUN_80dfdf14</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">param_1</span><span class="p">,</span><span class="kt">int</span><span class="w"> </span><span class="n">param_2</span><span class="p">,</span><span class="n">undefined4</span><span class="w"> </span><span class="n">param_3</span><span class="p">,</span><span class="n">undefined4</span><span class="w"> </span><span class="n">param_4</span><span class="p">,</span><span class="n">uint</span><span class="w"> </span><span class="o">*</span><span class="n">param_5</span><span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="p">{</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">local_1c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">DAT_80e050c8</span><span class="p">;</span><span class="w">          </span><span class="c1">// valor del stack canary al entrar</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">param_2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1U</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                 </span><span class="c1">// param_2 en {1, 2}</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="p">...</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="n">uVar2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">**</span><span class="p">(</span><span class="n">code</span><span class="o">**</span><span class="p">)(</span><span class="o">*</span><span class="p">(</span><span class="kt">int</span><span class="o">*</span><span class="p">)</span><span class="o">*</span><span class="n">puVar1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mh">0x88</span><span class="p">))(</span><span class="o">*</span><span class="n">puVar1</span><span class="p">,</span><span class="w"> </span><span class="n">param_3</span><span class="p">);</span><span class="w">   </span><span class="c1">// llamada virtual, offset +0x88</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="n">piVar3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">thunk_EXT_FUN_803793e8</span><span class="p">(</span><span class="n">uVar2</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">DAT_80e05150</span><span class="p">);</span><span class="w">            </span><span class="c1">// patron OSDynamicCast</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">piVar3</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">uVar2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x60</span><span class="p">;</span><span class="w"> </span><span class="k">goto</span><span class="w"> </span><span class="n">LAB_80dfdfc8</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="n">uVar4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">**</span><span class="p">(</span><span class="n">code</span><span class="o">**</span><span class="p">)(</span><span class="o">*</span><span class="n">piVar3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mh">0x4c</span><span class="p">))(</span><span class="n">piVar3</span><span class="p">);</span><span class="w">                     </span><span class="c1">// getLength() probable de OSData</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">uVar6</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">uVar4</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">uVar2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x54</span><span class="p">;</span><span class="w"> </span><span class="k">goto</span><span class="w"> </span><span class="n">LAB_80dfdfc8</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="p">...</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="c1">// rama "selector no es 1 ni 2"</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="kt">int</span><span class="o">*</span><span class="p">)(</span><span class="n">param_1</span><span class="o">+</span><span class="mh">0x10</span><span class="p">)</span><span class="o">==</span><span class="mi">0</span><span class="w"> </span><span class="o">||</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">        </span><span class="n">thunk_EXT_FUN_80df8a78</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="kt">int</span><span class="o">*</span><span class="p">)(</span><span class="n">param_1</span><span class="o">+</span><span class="mh">0x10</span><span class="p">),</span><span class="w"> </span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">longitud</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="n">uVar2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="k">goto</span><span class="w"> </span><span class="n">LAB_80dfdfc8</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// AppleMobileApNonce</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">longitud_esperada</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">longitud</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">uVar2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x54</span><span class="p">;</span><span class="w"> </span><span class="k">goto</span><span class="w"> </span><span class="n">LAB_80dfdfc8</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">    </span><span class="p">...</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">DAT_80e050c8</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">local_1c</span><span class="p">)</span><span class="w">           </span><span class="c1">// comprueba el canary al salir</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="w">    </span><span class="n">thunk_EXT_FUN_80009972</span><span class="p">(</span><span class="n">uVar2</span><span class="p">);</span><span class="w">         </span><span class="c1">// panic si cambió</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="p">}</span>
+</code></pre></div>
+<p>Trazé esto dos veces, por vías completamente independientes: primero a mano, instrucción a instrucción, con <code>capstone</code>; después decompilando desde cero con el decompilador real de Ghidra, sin mirar mi trabajo anterior mientras lo hacía. El resultado coincidió exacto en ambos casos — es la validación cruzada más sólida de todo este trabajo. Confirma: un stack canary estándar (<code>___stack_chk_guard</code>, que había identificado al principio solo por aparecer 21 veces en el binario y ahora confirmado por posición y uso); un cast dinámico real (<code>OSDynamicCast</code>/<code>safeMetaCast</code>) sobre el resultado de una llamada virtual; dos llamadas que, por offset de vtable (<code>+0x4c</code>, <code>+0x68</code>) y orden de uso, son consistentes con <code>getLength()</code>/<code>getBytesNoCopy()</code> de la clase pública <code>OSData</code>; y, en la rama "else", la <strong>única</strong> ruta de todo el binario que llama a <code>AppleMobileApNonce</code> — el driver que gestiona el nonce anti-replay del dispositivo.</p>
+<p>La función tiene catorce referencias cruzadas, no una. Las rastreé todas: son catorce funciones casi idénticas, contiguas en un rango de 728 bytes, cada una resolviendo su propio puntero PIC a un objeto distinto, leyendo de él el selector de despacho y un valor asociado, y delegando en la función de entrada. El selector nunca es una constante literal en ninguna de las catorce — siempre se lee dinámicamente. Es consistente con catorce accesores de propiedad autogenerados, uno por cada campo del manifiesto con getter propio — de las diecinueve o veinte propiedades catalogadas más abajo, no determiné por qué exactamente catorce tienen accesor dedicado y las demás no. Ninguna de las catorce tiene lógica de validación propia; todo pasa por la función de entrada.</p>
+<h3 id="la-misma-funcion-ahora-instruccion-a-instruccion">la misma función, ahora instrucción a instrucción<a class="headerlink" href="#la-misma-funcion-ahora-instruccion-a-instruccion" title="Permanent link">&para;</a></h3>
+<p>El prólogo guarda el canary con el mismo patrón de doble indirección que CoreTrust, confirmando que ambos kexts comparten la misma implementación de protección de pila del kernel:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="err">80</span><span class="nf">dfdf14</span><span class="w">  </span><span class="no">push</span><span class="w">    </span><span class="p">{</span><span class="no">r4</span><span class="p">,</span><span class="w"> </span><span class="no">r5</span><span class="p">,</span><span class="w"> </span><span class="no">r6</span><span class="p">,</span><span class="w"> </span><span class="no">r7</span><span class="p">,</span><span class="w"> </span><span class="no">lr</span><span class="p">}</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="err">80</span><span class="nf">dfdf16</span><span class="w">  </span><span class="no">add</span><span class="w">     </span><span class="no">r7</span><span class="p">,</span><span class="w"> </span><span class="no">sp</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">xc</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="err">80</span><span class="nf">dfdf18</span><span class="w">  </span><span class="no">str</span><span class="w">     </span><span class="no">r8</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">sp</span><span class="p">,</span><span class="w"> </span><span class="mi">#-4</span><span class="p">]!</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="err">80</span><span class="nf">dfdf1c</span><span class="w">  </span><span class="no">sub</span><span class="w">     </span><span class="no">sp</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x48</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="err">80</span><span class="nf">dfdf1e</span><span class="w">  </span><span class="no">mov</span><span class="w">     </span><span class="no">r4</span><span class="p">,</span><span class="w"> </span><span class="no">r3</span><span class="w">                  </span><span class="c1">; r4 = param_4, se guarda para mas tarde</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="err">80</span><span class="nf">dfdf20</span><span class="w">  </span><span class="no">movw</span><span class="w">    </span><span class="no">r3</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x7198</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="err">80</span><span class="nf">dfdf24</span><span class="w">  </span><span class="no">movt</span><span class="w">    </span><span class="no">r3</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x0</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="err">80</span><span class="nf">dfdf28</span><span class="w">  </span><span class="no">ldr.w</span><span class="w">   </span><span class="no">r8</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r7</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x8</span><span class="p">]</span><span class="w">          </span><span class="c1">; r8 = param_6, el 5o argumento real</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="err">80</span><span class="nf">dfdf2c</span><span class="w">  </span><span class="no">add</span><span class="w">     </span><span class="no">r3</span><span class="p">,</span><span class="w"> </span><span class="no">pc</span><span class="w">                  </span><span class="c1">; r3 = 0x80e050c8</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="err">80</span><span class="nf">dfdf2e</span><span class="w">  </span><span class="no">ldr</span><span class="w">     </span><span class="no">r3</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r3</span><span class="p">]</span><span class="w">                </span><span class="c1">; primer nivel: GOT -&gt; puntero al canary</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="err">80</span><span class="nf">dfdf30</span><span class="w">  </span><span class="no">ldr</span><span class="w">     </span><span class="no">r3</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r3</span><span class="p">]</span><span class="w">                </span><span class="c1">; segundo nivel: valor real del canary</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="err">80</span><span class="nf">dfdf32</span><span class="w">  </span><span class="no">str</span><span class="w">     </span><span class="no">r3</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">sp</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x44</span><span class="p">]</span>
+</code></pre></div>
+<p><code>0x80e050c8</code> resuelve a <code>0x804b3000</code> — una dirección dentro del <code>__DATA</code> del kernel base, fuera de este kext. Confirma sin ambigüedad que es el mismo slot global <code>___stack_chk_guard</code>, no un dato propio de <code>AppleImage4</code>.</p>
+<p>El despacho por selector usa un truco de una sola resta para cubrir dos valores a la vez:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="err">80</span><span class="nf">dfdf34</span><span class="w">  </span><span class="no">subs</span><span class="w">    </span><span class="no">r3</span><span class="p">,</span><span class="w"> </span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x1</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="err">80</span><span class="nf">dfdf36</span><span class="w">  </span><span class="no">cmp</span><span class="w">     </span><span class="no">r3</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x1</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="err">80</span><span class="nf">dfdf38</span><span class="w">  </span><span class="no">bhi.n</span><span class="w">   </span><span class="mi">0x80dfdf92</span><span class="w">              </span><span class="c1">; si (param_2-1) &gt; 1, el selector NO es {1,2} -&gt; salta al "else"</span>
+</code></pre></div>
+<p><code>(param_2 - 1) &gt; 1</code> es falso únicamente cuando <code>param_2</code> vale 1 o 2 — una resta y una comparación hacen el trabajo de dos <code>if</code> separados. Dentro de esa rama, la selección del sub-objeto y la llamada virtual se resuelven así:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="err">80</span><span class="nf">dfdf3a</span><span class="w">  </span><span class="no">ldr.w</span><span class="w">   </span><span class="no">r6</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r8</span><span class="p">]</span><span class="w">                </span><span class="c1">; r6 = *param_6 (longitud esperada)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="err">80</span><span class="nf">dfdf3e</span><span class="w">  </span><span class="no">cmp</span><span class="w">     </span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x1</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="err">80</span><span class="nf">dfdf40</span><span class="w">  </span><span class="no">ite</span><span class="w">     </span><span class="no">ne</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="err">80</span><span class="nf">dfdf42</span><span class="w">  </span><span class="no">addne</span><span class="w">   </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">xc</span><span class="w">                </span><span class="c1">; si param_2 != 1: usa param_1+0xc</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="err">80</span><span class="nf">dfdf44</span><span class="w">  </span><span class="no">addeq</span><span class="w">   </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x8</span><span class="w">                </span><span class="c1">; si param_2 == 1: usa param_1+0x8</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="err">80</span><span class="nf">dfdf46</span><span class="w">  </span><span class="no">ldr</span><span class="w">     </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r0</span><span class="p">]</span><span class="w">                </span><span class="c1">; r0 = puntero al sub-objeto elegido</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="err">80</span><span class="nf">dfdf48</span><span class="w">  </span><span class="no">ldr</span><span class="w">     </span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r0</span><span class="p">]</span><span class="w">                </span><span class="c1">; r1 = vtable de ese sub-objeto</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="err">80</span><span class="nf">dfdf4a</span><span class="w">  </span><span class="no">ldr.w</span><span class="w">   </span><span class="no">r3</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x88</span><span class="p">]</span><span class="w">         </span><span class="c1">; r3 = vtable[0x88] -&gt; metodo virtual (slot 34)</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="err">80</span><span class="nf">dfdf4e</span><span class="w">  </span><span class="no">mov</span><span class="w">     </span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="no">r2</span><span class="w">                  </span><span class="c1">; segundo argumento de la llamada</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="err">80</span><span class="nf">dfdf50</span><span class="w">  </span><span class="no">blx</span><span class="w">     </span><span class="no">r3</span><span class="w">                      </span><span class="c1">; metodo(this=r0, param_3)</span>
+</code></pre></div>
+<p>El <code>ite ne</code> (if-then-else de Thumb-2, dos instrucciones condicionales encadenadas) decide en una sola pareja si usar <code>param_1+0x8</code> o <code>param_1+0xc</code> — dos sub-objetos distintos del mismo contenedor, elegidos por el mismo selector que ya decidía la rama exterior.</p>
+<p>El dato que no se ve leyendo solo el pseudo-C: tras el cast dinámico, la función llama <strong>dos veces</strong> al mismo slot de vtable (<code>+0x4c</code>), no una:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="err">80</span><span class="nf">dfdf64</span><span class="w">  </span><span class="no">ldr</span><span class="w">     </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r5</span><span class="p">]</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="err">80</span><span class="nf">dfdf66</span><span class="w">  </span><span class="no">ldr</span><span class="w">     </span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x4c</span><span class="p">]</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="err">80</span><span class="nf">dfdf68</span><span class="w">  </span><span class="no">mov</span><span class="w">     </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="no">r5</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="err">80</span><span class="nf">dfdf6a</span><span class="w">  </span><span class="no">blx</span><span class="w">     </span><span class="no">r1</span><span class="w">                      </span><span class="c1">; PRIMERA llamada a vtable+0x4c — solo para comparar</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="err">80</span><span class="nf">dfdf6c</span><span class="w">  </span><span class="no">cmp</span><span class="w">     </span><span class="no">r6</span><span class="p">,</span><span class="w"> </span><span class="no">r0</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="err">80</span><span class="nf">dfdf6e</span><span class="w">  </span><span class="no">blo</span><span class="w">     </span><span class="mi">0x80dfdfb4</span><span class="w">              </span><span class="c1">; si la longitud esperada es menor, error 0x54</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="err">80</span><span class="nf">dfdf70</span><span class="w">  </span><span class="no">ldr</span><span class="w">     </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r5</span><span class="p">]</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="err">80</span><span class="nf">dfdf72</span><span class="w">  </span><span class="no">ldr</span><span class="w">     </span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x4c</span><span class="p">]</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="err">80</span><span class="nf">dfdf74</span><span class="w">  </span><span class="no">mov</span><span class="w">     </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="no">r5</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="err">80</span><span class="nf">dfdf76</span><span class="w">  </span><span class="no">blx</span><span class="w">     </span><span class="no">r1</span><span class="w">                      </span><span class="c1">; SEGUNDA llamada al MISMO slot</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="err">80</span><span class="nf">dfdf78</span><span class="w">  </span><span class="no">mov</span><span class="w">     </span><span class="no">r6</span><span class="p">,</span><span class="w"> </span><span class="no">r0</span><span class="w">                  </span><span class="c1">; esta vez SI se guarda el resultado</span>
+</code></pre></div>
+<p>La primera llamada es de solo lectura, para validar la longitud antes de comprometerse; la segunda se queda con el valor real y lo usa para la copia. No es una llamada redundante por error de compilación — es doble verificación deliberada.</p>
+<p>La rama del nonce, completa, con un detalle que vale la pena señalar:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="err">80</span><span class="nf">dfdf98</span><span class="w">  </span><span class="no">ldr</span><span class="w">     </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x10</span><span class="p">]</span><span class="w">         </span><span class="c1">; r0 = *(param_1 + 0x10)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="err">80</span><span class="nf">dfdf9a</span><span class="w">  </span><span class="no">cbz</span><span class="w">     </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="mi">0x80dfdfa6</span><span class="w">          </span><span class="c1">; si NULL, return 0x2</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="err">80</span><span class="nf">dfdf9c</span><span class="w">  </span><span class="no">add</span><span class="w">     </span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="no">sp</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x10</span><span class="w">           </span><span class="c1">; buffer de salida, 16 bytes en pila</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="err">80</span><span class="nf">dfdf9e</span><span class="w">  </span><span class="no">add</span><span class="w">     </span><span class="no">r2</span><span class="p">,</span><span class="w"> </span><span class="no">sp</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">xc</span><span class="w">            </span><span class="c1">; puntero a la longitud</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="err">80</span><span class="nf">dfdfa0</span><span class="w">  </span><span class="no">bl</span><span class="w">      </span><span class="mi">0x80e02358</span><span class="w">              </span><span class="c1">; AppleMobileApNonce</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="err">80</span><span class="nf">dfdfa4</span><span class="w">  </span><span class="no">cbz</span><span class="w">     </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="mi">0x80dfdfae</span><span class="w">          </span><span class="c1">; si retorno == 0, continua</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="na">...</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="err">80</span><span class="nf">dfdfae</span><span class="w">  </span><span class="no">ldr</span><span class="w">     </span><span class="no">r2</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">sp</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">xc</span><span class="p">]</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="err">80</span><span class="nf">dfdfb0</span><span class="w">  </span><span class="no">cmp</span><span class="w">     </span><span class="no">r5</span><span class="p">,</span><span class="w"> </span><span class="no">r2</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="err">80</span><span class="nf">dfdfb2</span><span class="w">  </span><span class="no">bhs</span><span class="w">     </span><span class="mi">0x80dfdfb8</span><span class="w">              </span><span class="c1">; bhs = "higher or same", comparacion SIN SIGNO</span>
+</code></pre></div>
+<p><code>bhs</code> en vez de <code>bge</code>: la comparación de longitudes es explícitamente sin signo. Es el detalle correcto a nivel de instrucción — una comparación con signo en este punto exacto es el tipo de error que permitiría a un valor negativo disfrazarse de longitud válida y colarse por debajo del chequeo. Aquí no pasa.</p>
+<h3 id="el-memcpy-compartido-por-fin-confirmado-de-verdad">el memcpy compartido, por fin confirmado de verdad<a class="headerlink" href="#el-memcpy-compartido-por-fin-confirmado-de-verdad" title="Permanent link">&para;</a></h3>
+<p>Desde el principio de esta investigación había una primitiva de bajo nivel, en modo ARM puro (no Thumb, raro en un kernelcache que es casi todo Thumb-2), compartida entre CoreTrust y AppleImage4 — la había etiquetado como "candidata a <code>memcpy</code>" solo por el patrón de tres argumentos en el sitio de llamada (<code>dst, src, len</code>), nunca había mirado su cuerpo. Está en el kernel base, no en ningún kext, así que la pude desensamblar directamente del mismo kernelcache que ya tenía:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="err">80008</span><span class="nf">e28</span><span class="w">  </span><span class="no">cmp</span><span class="w">   </span><span class="no">r2</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="err">80008</span><span class="nf">e2c</span><span class="w">  </span><span class="no">cmpne</span><span class="w"> </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="no">r1</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="err">80008</span><span class="nf">e30</span><span class="w">  </span><span class="no">bxeq</span><span class="w">  </span><span class="no">lr</span><span class="w">                 </span><span class="c1">; atajo: longitud 0 o mismo puntero, nada que hacer</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="err">80008</span><span class="nf">e3c</span><span class="w">  </span><span class="no">subhs</span><span class="w"> </span><span class="no">r3</span><span class="p">,</span><span class="w"> </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="no">r1</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="err">80008</span><span class="nf">e40</span><span class="w">  </span><span class="no">sublo</span><span class="w"> </span><span class="no">r3</span><span class="p">,</span><span class="w"> </span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="no">r0</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="err">80008</span><span class="nf">e44</span><span class="w">  </span><span class="no">cmp</span><span class="w">   </span><span class="no">r3</span><span class="p">,</span><span class="w"> </span><span class="no">r2</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="err">80008</span><span class="nf">e48</span><span class="w">  </span><span class="no">blo</span><span class="w">   </span><span class="err">&lt;</span><span class="no">ruta</span><span class="w"> </span><span class="no">de</span><span class="w"> </span><span class="no">solapamiento</span><span class="err">&gt;</span><span class="w">   </span><span class="c1">; detecta si origen/destino se solapan</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="na">...</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="err">80008</span><span class="nf">e78</span><span class="w">  </span><span class="no">ldm</span><span class="w">   </span><span class="no">r1</span><span class="p">!,</span><span class="w"> </span><span class="p">{</span><span class="no">r3</span><span class="p">,</span><span class="no">r4</span><span class="p">,</span><span class="no">r5</span><span class="p">,</span><span class="no">r6</span><span class="p">,</span><span class="no">r8</span><span class="p">,</span><span class="no">sl</span><span class="p">,</span><span class="no">fp</span><span class="p">,</span><span class="no">ip</span><span class="p">}</span><span class="w">   </span><span class="c1">; carga multiple, 32 bytes de golpe</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="err">80008</span><span class="nf">e7c</span><span class="w">  </span><span class="no">pld</span><span class="w">   </span><span class="p">[</span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x20</span><span class="p">]</span><span class="w">                        </span><span class="c1">; prefetch</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="err">80008</span><span class="nf">e80</span><span class="w">  </span><span class="no">stm</span><span class="w">   </span><span class="no">r0</span><span class="p">!,</span><span class="w"> </span><span class="p">{</span><span class="no">r3</span><span class="p">,</span><span class="no">r4</span><span class="p">,</span><span class="no">r5</span><span class="p">,</span><span class="no">r6</span><span class="p">,</span><span class="no">r8</span><span class="p">,</span><span class="no">sl</span><span class="p">,</span><span class="no">fp</span><span class="p">,</span><span class="no">ip</span><span class="p">}</span><span class="w">    </span><span class="c1">; guarda multiple</span>
+</code></pre></div>
+<p>Esto zanja la duda: es un <code>memcpy</code>/<code>memmove</code> optimizado a mano para ARMv7, con detección real de solapamiento de regiones (lo que lo hace seguro como <code>memmove</code>, no solo un <code>memcpy</code> ingenuo), transferencias en bloque de hasta 32 bytes con hints de prefetch, y — lo que más me gustó encontrar — un truco de bits para el resto final: coge los 2 bits bajos del tamaño restante, los mete directamente en los flags del procesador (<code>lsl</code> + <code>msr apsr_nzcvq</code>), y despacha la copia de 1/2/4 bytes sobrante con instrucciones condicionales (<code>ldrbvs</code>/<code>ldrhhs</code>/<code>ldreq</code>) en vez de un bucle. Es el mismo estilo que el <code>memcpy</code> publicado de <code>libplatform</code> de Apple para otras arquitecturas — confirma que ambos kexts llaman al mismo <code>memcpy</code> interno del kernel, no a una función propia de ninguno de los dos.</p>
+<p>El epílogo cierra el círculo del canary, resolviendo exactamente el mismo slot GOT que en el prólogo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="err">80</span><span class="nf">dfdfc8</span><span class="w">  </span><span class="no">ldr</span><span class="w">     </span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">sp</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x44</span><span class="p">]</span><span class="w">         </span><span class="c1">; valor guardado al entrar</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="err">80</span><span class="nf">dfdfd2</span><span class="w">  </span><span class="no">add</span><span class="w">     </span><span class="no">r2</span><span class="p">,</span><span class="w"> </span><span class="no">pc</span><span class="w">                  </span><span class="c1">; mismo calculo PIC -&gt; 0x80e050c8 otra vez</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="err">80</span><span class="nf">dfdfd4</span><span class="w">  </span><span class="no">ldr</span><span class="w">     </span><span class="no">r2</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r2</span><span class="p">]</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="err">80</span><span class="nf">dfdfd6</span><span class="w">  </span><span class="no">ldr</span><span class="w">     </span><span class="no">r2</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r2</span><span class="p">]</span><span class="w">                </span><span class="c1">; valor actual</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="err">80</span><span class="nf">dfdfd8</span><span class="w">  </span><span class="no">subs</span><span class="w">    </span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="no">r2</span><span class="p">,</span><span class="w"> </span><span class="no">r1</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="err">80</span><span class="nf">dfdfda</span><span class="w">  </span><span class="no">ittt</span><span class="w">    </span><span class="no">eq</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="err">80</span><span class="nf">dfdfdc</span><span class="w">  </span><span class="no">addeq</span><span class="w">   </span><span class="no">sp</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x48</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="err">80</span><span class="nf">dfdfde</span><span class="w">  </span><span class="no">ldreq.w</span><span class="w"> </span><span class="no">r8</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">sp</span><span class="p">],</span><span class="w"> </span><span class="mi">#4</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="err">80</span><span class="nf">dfdfe2</span><span class="w">  </span><span class="no">popeq</span><span class="w">   </span><span class="p">{</span><span class="no">r4</span><span class="p">,</span><span class="w"> </span><span class="no">r5</span><span class="p">,</span><span class="w"> </span><span class="no">r6</span><span class="p">,</span><span class="w"> </span><span class="no">r7</span><span class="p">,</span><span class="w"> </span><span class="no">pc</span><span class="p">}</span><span class="w">    </span><span class="c1">; si coincide, retorno normal</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="err">80</span><span class="nf">dfdfe4</span><span class="w">  </span><span class="no">bl</span><span class="w">      </span><span class="mi">0x80e023d8</span><span class="w">              </span><span class="c1">; si NO coincide, abort sin retorno</span>
+</code></pre></div>
+<p>Si el valor cambió entre la entrada y la salida — overflow de pila real — el bloque <code>ittt eq</code> de tres instrucciones condicionales no se ejecuta, y el control cae directo a una llamada de abort sin pasar nunca por el <code>pop</code>.</p>
+<h3 id="la-tabla-de-diecinueve-propiedades-y-una-correccion-sobre-la-marcha">la tabla de diecinueve propiedades, y una corrección sobre la marcha<a class="headerlink" href="#la-tabla-de-diecinueve-propiedades-y-una-correccion-sobre-la-marcha" title="Permanent link">&para;</a></h3>
+<p>Cada campo del manifiesto IMG4 — <code>chip-id</code>, <code>board-id</code>, <code>ecid</code>, <code>certificate-production-status</code>, <code>ap-nonce-hash</code>, y así hasta diecinueve — tiene un descriptor de 96 bytes en <code>__DATA,__const</code>. Localicé cuarenta y tres punteros desde esa región hacia los nombres de propiedad en <code>__cstring</code>, y una entrada completa tiene esta forma:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>+0x00  puntero al nombre humano   ("chip epoch")
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>+0x04  puntero al slug            ("chip-epoch")
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>+0x1c..+0x34  siete punteros a función — IDÉNTICOS en las tres entradas comparadas
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>+0x38  tag FourCC real del wire-format IMG4   ('CHIP', 'CSEC', 'ESEC'...)
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>+0x48  puntero al descriptor de tipo ("uint32", "bool"...)
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>+0x5c  un octavo puntero — cambia por TIPO, no por propiedad
+</code></pre></div>
+<p>La primera lectura de esto fue: parsing genérico puro, cada propiedad tratada exactamente igual, sin casos especiales en el código. Esa lectura estaba equivocada a medias. La función que recorre en bucle las diecinueve entradas (<code>0x80dfe1c8</code>, 966 bytes) sí compara, en varios puntos, la dirección del descriptor actual contra al menos cuatro punteros fijos específicos — una de esas ramas hace una comparación de exactamente veinte bytes, el tamaño de un digest SHA-1, casi con certeza el campo <code>digest</code>/<code>boot-manifest-hash</code>. Corrijo aquí mi propia conclusión anterior en vez de dejarla como estaba: no es puramente genérico a ese nivel. Lo que sí confirmé después, decompilando otra función (<code>0x80dfedd4</code>, un switch de cinco casos que coincide exacto con los cinco tipos ya vistos como string — <code>bool</code>, <code>uint32</code>, <code>uint64</code>, <code>data</code>, <code>crypto</code>), es que existe un segundo nivel, más bajo, que sí es genérico por tipo declarado. Las dos cosas son ciertas al mismo tiempo: hay trato especial para algunas propiedades concretas en el nivel de recorrido, y hay parsing genérico por tipo en el nivel de extracción de valor. No es una contradicción — es que al principio solo estaba mirando un nivel.</p>
+<p>El comparador referenciado por ese octavo puntero (<code>+0x5c</code>) lo encontré en dos funciones casi gemelas (<code>0x80dfd7f4</code> y <code>0x80dfd844</code>, 72 y 70 bytes), cada una con un valor "comodín" que hace que la comparación dé verdadero inmediatamente sin comparar nada — <code>0xff00</code> en una, <code>0xfe</code> en la otra. Más abajo cuento cómo confirmé esto con ejecución real, no solo con lectura de código.</p>
+<h3 id="el-bucle-de-las-diecinueve-entradas-instruccion-a-instruccion-y-una-contradiccion-que-dejo-sin-resolver">el bucle de las diecinueve entradas, instrucción a instrucción — y una contradicción que dejo sin resolver<a class="headerlink" href="#el-bucle-de-las-diecinueve-entradas-instruccion-a-instruccion-y-una-contradiccion-que-dejo-sin-resolver" title="Permanent link">&para;</a></h3>
+<p>El chequeo de límites antes de acceder al array no protege, esta vez, una suma puntero+longitud como en el resto del documento — protege la propia multiplicación índice por stride, antes de usarla para indexar:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="err">80</span><span class="nf">dfe308</span><span class="w">  </span><span class="no">smmul</span><span class="w">   </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="no">r4</span><span class="p">,</span><span class="w"> </span><span class="no">sl</span><span class="w">        </span><span class="c1">; bits altos de (indice * stride) con signo</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="err">80</span><span class="nf">dfe30c</span><span class="w">  </span><span class="no">lsls</span><span class="w">    </span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="no">r4</span><span class="p">,</span><span class="w"> </span><span class="mi">#2</span><span class="w">        </span><span class="c1">; bits bajos: indice*4, via shift</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="err">80</span><span class="nf">dfe30e</span><span class="w">  </span><span class="no">cmp.w</span><span class="w">   </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="no">asr</span><span class="w"> </span><span class="mi">#31</span><span class="w">   </span><span class="c1">; compara los bits altos contra el signo extendido de los bajos</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="err">80</span><span class="nf">dfe312</span><span class="w">  </span><span class="no">mov.w</span><span class="w">   </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="err">80</span><span class="nf">dfe316</span><span class="w">  </span><span class="no">add.w</span><span class="w">   </span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="no">r6</span><span class="p">,</span><span class="w"> </span><span class="no">r4</span><span class="p">,</span><span class="w"> </span><span class="no">lsl</span><span class="w"> </span><span class="mi">#2</span><span class="w"> </span><span class="c1">; puntero candidato = base + indice*4</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="err">80</span><span class="nf">dfe31a</span><span class="w">  </span><span class="no">it</span><span class="w">      </span><span class="no">ne</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="err">80</span><span class="nf">dfe31c</span><span class="w">  </span><span class="no">movne</span><span class="w">   </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="mi">#1</span><span class="w">             </span><span class="c1">; r0=1 si la multiplicacion se salio de rango de 32 bits</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="err">80</span><span class="nf">dfe31e</span><span class="w">  </span><span class="no">cmp</span><span class="w">     </span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="no">r6</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="err">80</span><span class="nf">dfe320</span><span class="w">  </span><span class="no">blo.w</span><span class="w">   </span><span class="mi">0x80dfe58c</span><span class="w">         </span><span class="c1">; si el puntero resultante dio la vuelta -&gt; TRAP</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="err">80</span><span class="nf">dfe324</span><span class="w">  </span><span class="no">cmp</span><span class="w">     </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="err">80</span><span class="nf">dfe326</span><span class="w">  </span><span class="no">bne.w</span><span class="w">   </span><span class="mi">0x80dfe58c</span><span class="w">         </span><span class="c1">; si el flag de overflow de la multiplicacion estaba activo -&gt; TRAP</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="err">80</span><span class="nf">dfe32a</span><span class="w">  </span><span class="no">ldr.w</span><span class="w">   </span><span class="no">fp</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r6</span><span class="p">,</span><span class="w"> </span><span class="no">r4</span><span class="p">,</span><span class="w"> </span><span class="no">lsl</span><span class="w"> </span><span class="mi">#2</span><span class="p">]</span><span class="w"> </span><span class="c1">; SOLO AHORA se accede al array</span>
+</code></pre></div>
+<p><code>smmul</code> calcula los 32 bits altos de un producto con signo; compararlo contra el signo extendido (<code>asr #31</code>) de los bits bajos es la forma estándar de detectar si un <code>int32 * int32</code> se salió de rango antes de usarlo. Dos condiciones de fallo distintas — overflow de la multiplicación, wraparound del puntero ya sumado — convergen en el mismo destino, y ese destino, confirmado en el volcado, es otra vez una instrucción <code>trap</code> real.</p>
+<p>Las dos llamadas virtuales del cuerpo del bucle:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="err">80</span><span class="nf">dfe348</span><span class="w">  </span><span class="no">ldr.w</span><span class="w">   </span><span class="no">r2</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">fp</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x44</span><span class="p">]</span><span class="w">   </span><span class="c1">; puntero a funcion leido directamente de fp+0x44</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="err">80</span><span class="nf">dfe34c</span><span class="w">  </span><span class="no">mov</span><span class="w">     </span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="no">sl</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="err">80</span><span class="nf">dfe34e</span><span class="w">  </span><span class="no">blx</span><span class="w">     </span><span class="no">r2</span><span class="w">                </span><span class="c1">; (*fp-&gt;+0x44)(fp, sl)</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="err">80</span><span class="nf">dfe350</span><span class="w">  </span><span class="no">ldr.w</span><span class="w">   </span><span class="no">r2</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">fp</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x4c</span><span class="p">]</span><span class="w">   </span><span class="c1">; segundo puntero a funcion, fp+0x4c</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="err">80</span><span class="nf">dfe35a</span><span class="w">  </span><span class="no">blx</span><span class="w">     </span><span class="no">r2</span><span class="w">                </span><span class="c1">; (*fp-&gt;+0x4c)(fp, &amp;buffer)</span>
+</code></pre></div>
+<p>Y aquí hay algo que no cuadra con lo que diseccioné a mano más arriba, y lo dejo escrito tal cual en vez de forzar que encaje: en el volcado del descriptor de 96 bytes de <a href="/paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md">§3.8</a>, los offsets <code>+0x44</code> y <code>+0x4c</code> <strong>no eran punteros a función</strong> — <code>+0x44</code> era un entero puesto a cero y <code>+0x4c</code> apuntaba al descriptor de tipo ("uint32"). Aquí el código los trata como punteros a función reales y los invoca. Las dos lecturas no pueden ser ciertas del mismo struct a la vez. La explicación más consistente que tengo, sin confirmar del todo: <code>fp</code> en este bucle no apunta al mismo struct de 96 bytes que diseccioné antes — apunta a una estructura distinta, con ese descriptor embebido o referenciado en otro punto, cuyo layout completo no mapeé. Prefiero dejar la contradicción visible a ajustar uno de los dos análisis para que parezcan coherentes sin estar seguro.</p>
+<p>Una de las comparaciones especiales contra un puntero fijo, resuelta:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="err">80</span><span class="nf">dfe37c</span><span class="w">  </span><span class="no">ldr</span><span class="w">  </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">pc</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x224</span><span class="p">]</span><span class="w">   </span><span class="c1">; literal: 0x6dda</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="err">80</span><span class="nf">dfe37e</span><span class="w">  </span><span class="no">add</span><span class="w">  </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="no">pc</span><span class="w">             </span><span class="c1">; r0 = 0x80e0515c</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="err">80</span><span class="nf">dfe380</span><span class="w">  </span><span class="no">ldr</span><span class="w">  </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r0</span><span class="p">]</span><span class="w">           </span><span class="c1">; r0 = *(0x80e0515c) = 0x80e054d0</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="err">80</span><span class="nf">dfe382</span><span class="w">  </span><span class="no">cmp</span><span class="w">  </span><span class="no">fp</span><span class="p">,</span><span class="w"> </span><span class="no">r0</span><span class="w">             </span><span class="c1">; compara el puntero de la entrada actual contra ese valor fijo</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="err">80</span><span class="nf">dfe384</span><span class="w">  </span><span class="no">beq</span><span class="w">  </span><span class="mi">0x80dfe41c</span><span class="w">         </span><span class="c1">; rama especial si coincide</span>
+</code></pre></div>
+<p><code>0x80e054d0</code> reaparece más adelante en la misma función, resuelto desde un literal pool distinto — dos puntos de código comprobando la misma propiedad concreta. Confirma, a nivel de instrucción, lo que ya se veía en el pseudo-C: hay trato especial por dirección fija para al menos esa propiedad, conviviendo con el parsing genérico por tipo de la otra función.</p>
+<h3 id="el-certificado-que-el-codigo-si-lee-no-solo-contiene">el certificado que el código sí lee, no solo contiene<a class="headerlink" href="#el-certificado-que-el-codigo-si-lee-no-solo-contiene" title="Permanent link">&para;</a></h3>
+<p>Esto es, para mí, el punto más sólido de todo el trabajo sobre <code>AppleImage4</code>. Había extraído y validado cuatro certificados X.509 completos de <code>__TEXT,__const</code> — localización por cabecera ASN.1 <code>30 82</code>, extracción por longitud DER exacta, validación con <code>openssl x509</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>$ openssl x509 -inform DER -in cand_d24.der -noout -subject -dates
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>subject=C=US, O=Apple Inc., OU=Apple Certification Authority, CN=Apple Root CA
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>notBefore=Apr 25 21:40:36 2006 GMT
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>notAfter=Feb  9 21:40:36 2035 GMT
+</code></pre></div>
+<p>Tres de ellos son las CAs de producción de siempre — Apple Root CA, Secure Boot Root CA G2, Secure Boot Root CA G3. La cuarta es la que importa:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>$ openssl x509 -inform DER -in cand_1780.der -noout -subject -dates
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>subject=CN=img4 test secp256r1 Root Certificate Authority, O=Apple, Inc., ST=California
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>notBefore=Aug 27 04:19:40 2015 GMT
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>notAfter=Aug 24 04:19:40 2025 GMT
+</code></pre></div>
+<p>Autofirmada, nombrada literalmente "test", con diez años de validez, embebida en un binario marcado <code>RELEASE</code> — no <code>DEBUG</code>, no <code>DEVELOPMENT</code> — que se compiló en agosto de 2018 y se distribuyó a dispositivos de usuarios finales reales desde entonces. En el momento de compilación todavía le quedaban siete años de validez por delante.</p>
+<p>Hasta ahí, era una curiosidad sin confirmar si el código la usaba de verdad o si era un artefacto muerto del linker. Localicé la estructura interna de la tabla de certificados — son pares <code>{puntero_inicio, puntero_fin}</code>, no <code>{puntero, longitud}</code> — verificándolo restando ambas direcciones para los cuatro certificados y comparando contra el tamaño real del DER validado por <code>openssl</code>: coincide en los cuatro casos con un margen de uno o dos bytes, consistente con padding de alineación. Y después, en una ronda posterior con Ghidra decompilando otra función (<code>0x80e0165c</code>, 672 bytes), encontré el código que resuelve ese par exacto de punteros — coincide byte a byte con el par <code>{inicio, fin}</code> del certificado "Secure Boot Root CA" — y opera sobre él. No es dato muerto. Se lee.</p>
+<p>Instrucción a instrucción, la resolución es esta:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="err">80</span><span class="nf">e0168c</span><span class="w">  </span><span class="no">ldr</span><span class="w">   </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">pc</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x26c</span><span class="p">]</span><span class="w">   </span><span class="c1">; literal: 0x3a3e</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="err">80</span><span class="nf">e01690</span><span class="w">  </span><span class="no">ldr</span><span class="w">   </span><span class="no">r3</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">pc</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x26c</span><span class="p">]</span><span class="w">   </span><span class="c1">; literal: 0x3a36</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="err">80</span><span class="nf">e01696</span><span class="w">  </span><span class="no">add</span><span class="w">   </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="no">pc</span><span class="w">            </span><span class="c1">; r0 = 0x80e050d8</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="err">80</span><span class="nf">e0169a</span><span class="w">  </span><span class="no">add</span><span class="w">   </span><span class="no">r3</span><span class="p">,</span><span class="w"> </span><span class="no">pc</span><span class="w">            </span><span class="c1">; r3 = 0x80e050d4</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="err">80</span><span class="nf">e0169e</span><span class="w">  </span><span class="no">ldr</span><span class="w">   </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r0</span><span class="p">]</span><span class="w">          </span><span class="c1">; r0 = *(0x80e050d8) = 0x80e0370c  (fin del cert)</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="err">80</span><span class="nf">e016a2</span><span class="w">  </span><span class="no">ldr</span><span class="w">   </span><span class="no">r3</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r3</span><span class="p">]</span><span class="w">          </span><span class="c1">; r3 = *(0x80e050d4) = 0x80e0324c  (inicio del cert)</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="err">80</span><span class="nf">e016a6</span><span class="w">  </span><span class="no">ldr</span><span class="w">   </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">r0</span><span class="p">]</span><span class="w">          </span><span class="c1">; r0 = *(0x80e0370c) = 0x4bf</span>
+</code></pre></div>
+<p><code>0x80e050d4</code>/<code>0x80e050d8</code> son dos slots consecutivos de <code>__DATA,__nl_symbol_ptr</code> — parte de la misma tabla de cuatro pares catalogada arriba. Los valores en <code>r3</code> y el primer <code>r0</code> coinciden exactos con el par ya validado del "Secure Boot Root CA". El tercer <code>ldr r0,[r0]</code> va un paso más allá de lo que esperaba: deja de resolver punteros y empieza a leer el contenido de 4 bytes que hay justo después del blob del certificado en memoria (<code>0x4bf</code>). No determiné qué campo es ese entero concreto — lo dejo como observación abierta, no como hallazgo cerrado.</p>
+<p>Con el par ya resuelto, la función entra en un bucle de tres iteraciones, y al final de cada una hace un chequeo de igualdad con un patrón de compilador que vale la pena reconocer si se topa con él en otro sitio:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="err">80</span><span class="nf">e017d2</span><span class="w">  </span><span class="no">eor</span><span class="w">  </span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="no">r1</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x20000000</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="err">80</span><span class="nf">e017d6</span><span class="w">  </span><span class="no">eor</span><span class="w">  </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="mi">#0</span><span class="no">x11</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="err">80</span><span class="nf">e017da</span><span class="w">  </span><span class="no">orrs</span><span class="w"> </span><span class="no">r0</span><span class="p">,</span><span class="w"> </span><span class="no">r1</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="err">80</span><span class="nf">e017dc</span><span class="w">  </span><span class="no">bne</span><span class="w">  </span><span class="err">&lt;</span><span class="no">error</span><span class="err">&gt;</span>
+</code></pre></div>
+<p>Es "ambos campos deben coincidir exactamente", comprimido en tres instrucciones: XOR cada uno contra el valor esperado (el resultado es cero solo si coinciden), OR de los dos resultados, y la rama de error si el OR no da cero. Más abajo se repite el mismo patrón contra <code>0x10</code>/<code>0x20000000</code> — dos variantes de tag que difieren en un bit, consistentes con los dos componentes <code>INTEGER</code> de una <code>SEQUENCE {r, s}</code> de firma ECDSA, donde el bit de signo del DER puede forzar un tag ligeramente distinto según el valor.</p>
+<p>Lo que no he demostrado, y es la pregunta que dejo abierta en vez de responder con una suposición: si esa CA de test en concreto es aceptada por el firmware en un dispositivo en estado de producción real, o si solo es alcanzable con el fusible de hardware del chip en modo no-producción. Lo intenté tres veces, cada vez más a fondo. La última, escaneando las casi 20KB completas de <code>__TEXT,__text</code> con <code>capstone</code> — no una función, todo el código del binario — buscando cualquier instrucción que resuelva la dirección exacta de los descriptores de <code>certificate-production-status</code> o <code>effective-production-status-ap</code>. Cero coincidencias. No hay código en este binario que cargue esas dos direcciones directamente por literal, en ningún punto — y eso sí lo probé de forma exhaustiva sobre el binario completo, no por falta de tiempo. Pero tengo que corregirme a mí mismo aquí, con la misma honestidad de siempre: esa búsqueda solo detecta acceso por dirección fija, y páginas atrás yo mismo documenté que el recorrido dominante de la tabla de diecinueve propiedades es genérico — por índice calculado, no por dirección literal de cada propiedad —, con un dispatcher aparte que decide el comportamiento según el tipo declarado (bool/uint32/etc.), no por nombre de propiedad. Si <code>certificate-production-status</code> y <code>effective-production-status-ap</code> se leen por ese camino genérico —lo más probable, tratándose de dos flags simples— mi búsqueda de direcciones literales nunca las iba a encontrar, estén donde estén. No puedo decir "vive fuera de este archivo": lo honesto es decir que, si vive aquí, vive exactamente en el mecanismo genérico que ya describí, y mi método de búsqueda no era el adecuado para encontrarla ahí.</p>
+<p>Si en algún momento esto se convierte en algo confirmado y explotable, el camino correcto es reportarlo a <a href="https://security.apple.com/bounty/">Apple Security Bounty</a> respetando divulgación coordinada, no publicarlo como prueba de concepto en una charla. Lo dejo escrito aquí para que quede constancia de esa intención antes de que llegue a hacer falta.</p>
+<h3 id="saliendo-de-lo-estatico-emulando-el-codigo-de-verdad-con-unicorn">saliendo de lo estático: emulando el código de verdad con unicorn<a class="headerlink" href="#saliendo-de-lo-estatico-emulando-el-codigo-de-verdad-con-unicorn" title="Permanent link">&para;</a></h3>
+<p>Todo lo anterior es análisis estático — lectura de bytes, desensamblado, decompilación. No tengo el reloj conectado a esta máquina y no lo voy a tener: pairea con iPhone, no con Mac, y no hay jailbreak para esta versión. Eso no es negociable y lo dejo dicho una vez más para que quede claro qué tipo de "dinámico" sigue.</p>
+<p>Lo que sí es ejecutable sin el dispositivo físico es el código máquina que ya tengo extraído, de verdad, instrucción por instrucción, en un emulador. Monté un entorno con <code>unicorn-engine</code>: mapeo en memoria emulada el <code>__TEXT</code> y el <code>__DATA</code> reales de <code>image4_50.bin</code> en sus direcciones verdaderas, inicializo pila y registros, y dejo correr el Thumb-2 real con hooks en dos direcciones concretas para observar hasta dónde llega la ejecución.</p>
+<p>El objetivo fue cerrar una pregunta que había quedado abierta en el análisis estático de <a href="/paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md">§3.8</a>: los dos valores "comodín" (<code>0xff00</code> y <code>0xfe</code>) de las funciones comparadoras <code>0x80dfd7f4</code>/<code>0x80dfd844</code> — ¿de verdad hacen que la comparación se dé por buena sin tocar nada más, o solo lo parecía leyendo el salto condicional? Ejecutando el código real con distintos valores de entrada:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>=== 0x80dfd7f4 (comodin esperado: 0xff00) ===
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>  value=0xff00 -&gt; r0_final=0x0     salto_a_comparacion_real=False
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>  value=0x1234 -&gt; r0_final=0xaaaa  salto_a_comparacion_real=True
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>  value=0x0    -&gt; r0_final=0xaaaa  salto_a_comparacion_real=True
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>=== 0x80dfd844 (comodin esperado: 0xfe) ===
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>  value=0xfe   -&gt; r0_final=0x0     salto_a_comparacion_real=False
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>  value=0x1234 -&gt; r0_final=0xaaaa  salto_a_comparacion_real=True
+</code></pre></div>
+<p>(<code>0xaaaa</code> es un marcador que puse en el hook de la dirección <code>0x80dfd8d4</code> — la comparación genérica real — para confirmar, sin ambigüedad, que el PC de la emulación llegó físicamente hasta ahí.)</p>
+<p>Confirmado con ejecución real, no con lectura de opcode: ambos valores son centinelas de "coincide con cualquier cosa". Cuando el valor de una propiedad del manifiesto es exactamente ese centinela, la comparación se da por buena sin que el PC real pase nunca por la lógica de comparación genuina. Sigue sin determinarse para qué propiedad concreta se usa esto en la práctica — no rastreé qué descriptor de los diecinueve invoca a cada una de las dos funciones — pero el mecanismo en sí ya no es una inferencia de lectura de código. Se ejecutó.</p>
+<h3 id="lo-que-se-intento-y-no-salio-dicho-sin-rodeos">lo que se intentó y no salió, dicho sin rodeos<a class="headerlink" href="#lo-que-se-intento-y-no-salio-dicho-sin-rodeos" title="Permanent link">&para;</a></h3>
+<p>La llamada virtual del offset <code>+0x88</code> en la función de entrada — qué clase C++ concreta la implementa — la intenté aislar cinco veces en total, con tres técnicas distintas y dos herramientas distintas. Buscar la dirección de la función de entrada como entrada de una vtable estática: nada. Buscar la racha más larga de punteros consecutivos hacia código en <code>__DATA,__const</code>: encontré 227 entradas seguidas, pero es demasiado grande para ser una sola vtable — son varias clases distintas fusionadas por el enlazador, sin forma de separar cuál es cuál sin más contexto. Buscar referencias al nombre de clase: cero, porque ese string solo se usa en el <code>Info.plist</code>, no desde código C++. Repetí todo esto después de decompilar con Ghidra los dos constructores reales de <code>OSMetaClass</code> (lo cual sí dio las dos clases registradas), con la esperanza de que eso diera una pista nueva — mismo resultado. El objeto que recibe esa llamada se construye en otra parte del sistema, fuera de este binario, y no hay forma de rastrear eso sin tocar código de usuario o de otro kext que lo instancie. No es una limitación de herramienta — Ghidra decompila perfectamente todo lo que se le pide — es un límite real de lo que hay dentro de este archivo concreto.</p>
+<p>Planteé, en un momento del análisis, que tres funciones medianas parseaban una estructura CMS <code>SignerInfo</code>. Al investigar más a fondo quién las llamaba, la hipótesis no se sostuvo: este binario valida manifiestos IMG4, no estructuras CMS — eso es trabajo exclusivo de CoreTrust. Encontré además que una de las tres funciones ni siquiera es independiente — es la segunda mitad de otra, partida por el compilador en un salto de cola — y que ninguna de las dos tiene un sitio de llamada directo localizable en todo el binario: solo son alcanzables por una vtable construida en tiempo de ejecución, el mismo límite de arriba otra vez. Sustituí la hipótesis por una más acotada — que esas funciones validan el campo de tipo <code>crypto-hash-method</code> del propio manifiesto IMG4 — que tampoco logré confirmar del todo. Lo reporto como no confirmado tras dos intentos, en vez de quedarme con la primera explicación que sonaba razonable.</p>
+<p>Dando un paso atrás: lo que AppleImage4 hace, en el fondo, es comprobar —ya dentro del kernel, no solo en el bootloader donde el soporte IMG4 existe desde 2017— el manifiesto firmado que autoriza qué imagen de firmware o de arranque puede cargarse, contrastando propiedades concretas del chip (<code>chip-epoch</code>, <code>board-id</code>, <code>ecid</code>) y del estado de seguridad (<code>certificate-production-status</code>, <code>effective-security-mode-ap</code>) contra ese manifiesto antes de aceptar nada. La política de qué propiedad significa qué es, en su mayor parte, dirigida por datos: una tabla de entradas de 96 bytes con siete punteros de validación compartidos por casi toda propiedad, más un octavo específico según el tipo declarado — aunque al menos cuatro propiedades, incluido el digest de 20 bytes del <code>boot-manifest-hash</code>, reciben trato especial hardcodeado dentro de esa misma tabla, no puramente genérico. Lo que llama él, confirmado por grafo de llamadas, es <code>AppleMobileApNonce</code> (el anti-replay) y <code>corecrypto</code> (el hashing del manifiesto); quién lo llama a él desde arriba sigue siendo la pregunta que no pude cerrar.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
