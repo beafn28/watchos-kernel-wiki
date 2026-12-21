@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#lo-que-hay-fuera-de-los-cuatro-kexts-principales-bluetooth-sensores-y-por-fin-corecrypto-en-si-mismo" class="md-skip">
+        <a href="#bluetooth-sensores-y-corecrypto" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -3937,10 +3937,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#lo-que-hay-fuera-de-los-cuatro-kexts-principales-bluetooth-sensores-y-por-fin-corecrypto-en-si-mismo" class="md-nav__link">
+  <a href="#bluetooth-sensores-y-corecrypto" class="md-nav__link">
     <span class="md-ellipsis">
       
-        lo que hay fuera de los cuatro kexts principales: Bluetooth, sensores, y por fin corecrypto en sí mismo
+        Bluetooth, sensores y corecrypto
       
     </span>
   </a>
@@ -4268,10 +4268,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#lo-que-hay-fuera-de-los-cuatro-kexts-principales-bluetooth-sensores-y-por-fin-corecrypto-en-si-mismo" class="md-nav__link">
+  <a href="#bluetooth-sensores-y-corecrypto" class="md-nav__link">
     <span class="md-ellipsis">
       
-        lo que hay fuera de los cuatro kexts principales: Bluetooth, sensores, y por fin corecrypto en sí mismo
+        Bluetooth, sensores y corecrypto
       
     </span>
   </a>
@@ -4297,7 +4297,7 @@
 
   <h1>lo que hay fuera de los cuatro kexts principales: Bluetooth, sensores, y por fin `corecrypto` en sí mismo</h1>
 
-<h2 id="lo-que-hay-fuera-de-los-cuatro-kexts-principales-bluetooth-sensores-y-por-fin-corecrypto-en-si-mismo">lo que hay fuera de los cuatro kexts principales: Bluetooth, sensores, y por fin <code>corecrypto</code> en sí mismo<a class="headerlink" href="#lo-que-hay-fuera-de-los-cuatro-kexts-principales-bluetooth-sensores-y-por-fin-corecrypto-en-si-mismo" title="Permanent link">&para;</a></h2>
+<h2 id="bluetooth-sensores-y-corecrypto">Bluetooth, sensores y <code>corecrypto</code><a class="headerlink" href="#bluetooth-sensores-y-corecrypto" title="Permanent link">&para;</a></h2>
 <p>Hasta este punto todo el análisis vivía dentro de CoreTrust, AppleImage4, AMFI y sandbox. Quedaban dos preguntas abiertas que no tenían que ver con parsers de certificados: ¿dónde vive de verdad la pila BLE de este dispositivo?, y ¿qué es <code>corecrypto</code> cuando se mira directamente, no solo como destino de llamadas de otros binarios?</p>
 <p><strong>Bluetooth: un hallazgo negativo, pero confirmado con código, no asumido.</strong> El único kext con "Bluetooth" en el nombre de todo el catálogo de 162 kexts de watchOS 6.3 es <code>AppleBluetooth</code>, y resultó ser trivial: una sola clase, <code>BTReset</code>, de 128 bytes, cuyo cuerpo entero es control de tres pines GPIO (reset, wake, reg-on) vía una llamada externa al kernel base. Nada de HCI, nada de GATT, nada de parsing de paquetes. Esto no cierra del todo, pero sí acota con fuerza, una pregunta que llevaba toda la sesión abierta: si el kernel no tiene nada de BLE (ni HCI, ni GATT, ni parsing de paquetes), la pila completa tiene que vivir en espacio de usuario — una inferencia razonable por eliminación, no una confirmación directa, porque esa pieza positiva (verla de verdad en userspace) sigue sin poder comprobarse: la extracción del dyld shared cache de userspace sigue bloqueada por el formato <code>dyld_v1</code> (necesita el Xcode completo, no solo Command Line Tools), la misma limitación de herramienta de la que ya hablé al principio. <strong>Nota añadida más tarde, con la misma honestidad</strong>: ese bloqueo concreto de herramienta sí se resolvió después, en la caza de la Digital Crown y más tarde en la de CVE-2020-27951 (tirando del extractor nativo de Xcode en vez de mi herramienta habitual) — pero no volví sobre esta pregunta de Bluetooth/BLE con esa vía ya disponible. Queda exactamente donde estaba: una inferencia razonable por eliminación, no la confirmación directa que ahora sí sería posible intentar.</p>
 <p><strong>Los kexts de sensores son mucho más de lo que sugiere su nombre.</strong> <code>AppleEmbeddedLightSensor</code> no es un sensor, es una familia de nueve clases C++ que cubre media docena de chips de luz ambiental distintos por part number (dos de Texas Advanced Optoelectronic/ams, uno de Intersil/Renesas), más un motor de curva de brillo automático y, cosa que no esperaba, un listener de botón físico completo embebido en el mismo binario (<code>installHomeButtonListener</code>, con los strings literales <code>"*** Button Pressed ***"</code> / <code>"*** Button Released ***"</code>). Una pasada posterior sobre <code>setMode()</code> —la función que indexa dos tablas internas sin bounds-check propio— pareció al principio un candidato real: la llamada que sí recibe un valor externo viene de una propiedad del sistema, y sospeché que esa propiedad era la misma <code>IOHIDALSTestMode</code> que ya había visto por string. No lo era —el nombre correcto, confirmado por dirección exacta de instrucción, es <code>ALSIntegrationMode</code>, y esa ruta sí tiene un clamp explícito (<code>cmp r0,#3; bhi</code>, salta si el valor supera 3) justo antes de llamar. Las otras tres llamadas a <code>setMode</code> en todo el kext usan valores fijos de compilación. Cerrado como seguro, no como pendiente.</p>

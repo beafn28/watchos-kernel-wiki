@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#62-los-kexts-de-hardware-detras-de-esos-entitlements-por-primera-vez-con-evidencia-de-codigo" class="md-skip">
+        <a href="#62-los-kexts-de-hardware-detras-de-esos-entitlements" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -2547,15 +2547,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#62-los-kexts-de-hardware-detras-de-esos-entitlements-por-primera-vez-con-evidencia-de-codigo" class="md-nav__link">
+  <a href="#62-los-kexts-de-hardware-detras-de-esos-entitlements" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.2 Los kexts de hardware detrás de esos entitlements, por primera vez con evidencia de código
+        6.2 Los kexts de hardware detrás de esos entitlements
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="6.2 Los kexts de hardware detrás de esos entitlements, por primera vez con evidencia de código">
+    <nav class="md-nav" aria-label="6.2 Los kexts de hardware detrás de esos entitlements">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4285,15 +4285,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#62-los-kexts-de-hardware-detras-de-esos-entitlements-por-primera-vez-con-evidencia-de-codigo" class="md-nav__link">
+  <a href="#62-los-kexts-de-hardware-detras-de-esos-entitlements" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.2 Los kexts de hardware detrás de esos entitlements, por primera vez con evidencia de código
+        6.2 Los kexts de hardware detrás de esos entitlements
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="6.2 Los kexts de hardware detrás de esos entitlements, por primera vez con evidencia de código">
+    <nav class="md-nav" aria-label="6.2 Los kexts de hardware detrás de esos entitlements">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4331,7 +4331,7 @@
 
   <h1>6.2 Los kexts de hardware detrás de esos entitlements, por primera vez con evidencia de código</h1>
 
-<h2 id="62-los-kexts-de-hardware-detras-de-esos-entitlements-por-primera-vez-con-evidencia-de-codigo">6.2 Los kexts de hardware detrás de esos entitlements, por primera vez con evidencia de código<a class="headerlink" href="#62-los-kexts-de-hardware-detras-de-esos-entitlements-por-primera-vez-con-evidencia-de-codigo" title="Permanent link">&para;</a></h2>
+<h2 id="62-los-kexts-de-hardware-detras-de-esos-entitlements">6.2 Los kexts de hardware detrás de esos entitlements<a class="headerlink" href="#62-los-kexts-de-hardware-detras-de-esos-entitlements" title="Permanent link">&para;</a></h2>
 <p><strong><code>com.apple.driver.AppleBluetooth</code> — confirmado que es un shim trivial de control de pines, no el stack BLE.</strong> Único kext con "bluetooth" en el nombre de los 162 catalogados en watchOS 6.3 — se extrajo y decompiló por completo (12.288 bytes). Contiene <strong>una sola función real</strong> (34 bytes): una llamada a <code>OSMetaClass::OSMetaClass</code> ya documentada, registrando una única clase, <code>BTReset</code> (confirmado por string, <code>virtual bool BTReset::start(IOService *)</code>). Las strings del binario completo son inequívocas:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>BTReset / BTResetOpen: asserting RESET / BTResetClose: deasserted RESET
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>BTWakeOpen: asserting WAKE / BTRegOnOpen: deasserting REG_ON

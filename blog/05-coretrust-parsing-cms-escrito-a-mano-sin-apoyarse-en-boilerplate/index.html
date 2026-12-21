@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#coretrust-parsing-cms-escrito-a-mano-sin-apoyarse-en-boilerplate" class="md-skip">
+        <a href="#coretrust-parser-cmsx509" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -3825,15 +3825,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#coretrust-parsing-cms-escrito-a-mano-sin-apoyarse-en-boilerplate" class="md-nav__link">
+  <a href="#coretrust-parser-cmsx509" class="md-nav__link">
     <span class="md-ellipsis">
       
-        CoreTrust: parsing CMS escrito a mano, sin apoyarse en boilerplate
+        CoreTrust: parser CMS/X.509
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="CoreTrust: parsing CMS escrito a mano, sin apoyarse en boilerplate">
+    <nav class="md-nav" aria-label="CoreTrust: parser CMS/X.509">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4362,15 +4362,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#coretrust-parsing-cms-escrito-a-mano-sin-apoyarse-en-boilerplate" class="md-nav__link">
+  <a href="#coretrust-parser-cmsx509" class="md-nav__link">
     <span class="md-ellipsis">
       
-        CoreTrust: parsing CMS escrito a mano, sin apoyarse en boilerplate
+        CoreTrust: parser CMS/X.509
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="CoreTrust: parsing CMS escrito a mano, sin apoyarse en boilerplate">
+    <nav class="md-nav" aria-label="CoreTrust: parser CMS/X.509">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4485,7 +4485,7 @@
 
   <h1>CoreTrust: parsing CMS escrito a mano, sin apoyarse en boilerplate</h1>
 
-<h2 id="coretrust-parsing-cms-escrito-a-mano-sin-apoyarse-en-boilerplate">CoreTrust: parsing CMS escrito a mano, sin apoyarse en boilerplate<a class="headerlink" href="#coretrust-parsing-cms-escrito-a-mano-sin-apoyarse-en-boilerplate" title="Permanent link">&para;</a></h2>
+<h2 id="coretrust-parser-cmsx509"><code>CoreTrust</code>: parser CMS/X.509<a class="headerlink" href="#coretrust-parser-cmsx509" title="Permanent link">&para;</a></h2>
 <p>Primera cosa que confirma el propio binario: CoreTrust no tiene sección <code>__mod_init_func</code>. No es una clase C++/IOKit — es código de kernel en C plano, sin registro en el sistema de metaclases. Es la primera asimetría arquitectónica real frente a <code>AppleImage4</code>, que sí lo es, y vuelve más adelante.</p>
 <h3 id="la-funcion-de-entrada-y-el-patron-que-se-repite-nueve-veces">la función de entrada y el patrón que se repite nueve veces<a class="headerlink" href="#la-funcion-de-entrada-y-el-patron-que-se-repite-nueve-veces" title="Permanent link">&para;</a></h3>
 <p>La función de entrada de CoreTrust (dirección <code>0x80612990</code>) hace lo que cabría esperar de un parser ASN.1 escrito a mano: trae bytes, llama repetidamente al stub externo más usado de todo el binario — 82 veces solo dentro de esta función — pasándole un tag DER distinto cada vez como primer argumento. Resolví ese stub con un script que parsea el Mach-O 32-bit a mano (no depende de <code>otool</code>) y resuelve los 26 trampolines PC-relativos de <code>__TEXT,__stub</code> uno por uno con <code>capstone</code>: el destino cae dentro del rango de direcciones de <code>com.apple.kec.corecrypto</code>. Es decir, CoreTrust delega el parseo de bajo nivel de ASN.1/DER en <code>corecrypto</code>, no lo reimplementa.</p>

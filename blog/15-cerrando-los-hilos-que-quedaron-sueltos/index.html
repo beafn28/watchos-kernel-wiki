@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#cerrando-los-hilos-que-quedaron-sueltos" class="md-skip">
+        <a href="#correcciones-y-cierres-pendientes" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -4105,10 +4105,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#cerrando-los-hilos-que-quedaron-sueltos" class="md-nav__link">
+  <a href="#correcciones-y-cierres-pendientes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        cerrando los hilos que quedaron sueltos
+        Correcciones y cierres pendientes
       
     </span>
   </a>
@@ -4268,10 +4268,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#cerrando-los-hilos-que-quedaron-sueltos" class="md-nav__link">
+  <a href="#correcciones-y-cierres-pendientes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        cerrando los hilos que quedaron sueltos
+        Correcciones y cierres pendientes
       
     </span>
   </a>
@@ -4297,7 +4297,7 @@
 
   <h1>cerrando los hilos que quedaron sueltos</h1>
 
-<h2 id="cerrando-los-hilos-que-quedaron-sueltos">cerrando los hilos que quedaron sueltos<a class="headerlink" href="#cerrando-los-hilos-que-quedaron-sueltos" title="Permanent link">&para;</a></h2>
+<h2 id="correcciones-y-cierres-pendientes">Correcciones y cierres pendientes<a class="headerlink" href="#correcciones-y-cierres-pendientes" title="Permanent link">&para;</a></h2>
 <p>Volví, en otra sesión, sobre la ambigüedad que había dejado escrita sobre el singleton <code>+0x3d0</code> de <code>AGXGX2</code>, la GPU — y esta vez sí se cerró, con la misma disciplina que me había hecho falta para destapar el error de <code>AppleImage4</code> hace ya muchos capítulos. Lo primero que comprobé, por si el problema era otra vez un binario del build equivocado, fue si <code>AGXGX2_63.bin</code> pertenecía de verdad a 6.3: coincide exacto en dirección y tamaño con el plist de prelink, así que no era eso. El error estaba en otro sitio, más tonto y más fácil de cometer de lo que suena: había confundido la dirección del slot <code>__nl_symbol_ptr</code> con el valor que ese slot contiene. <code>0x813be35c</code>, el número que llevaba capítulos arrastrando como "posible singleton sin reclamar", nunca fue la dirección del slot — era su contenido, ya resuelto dentro del binario aislado. Desensamblando a mano la secuencia PIC real encontré la dirección correcta del slot, <code>0x8140d368</code>, y al leerla contra el kernelcache completo del build correcto —el 6.3 de verdad, esta vez confirmado sin ambigüedad— da exactamente <code>0x813be35c</code>. Idéntico.</p>
 <p>Y la identidad, una vez resuelta la dirección, cerró con una sorpresa de propina que corrige un dato mío, no solo lo completa. <code>0x813be35c</code> no cae en el hueco sin reclamar entre <code>AppleMobileDispM8</code> y <code>AGXGX2</code> que yo mismo había documentado como el candidato más probable a ser kernel-base de XNU sin símbolos. Cae dentro de <code>com.apple.iokit.IOAcceleratorFamily2</code> — que termina exactamente donde empieza <code>AGXGX2</code>. El "hueco entre dos kexts" no era tal: lo ocupa <code>IOAcceleratorFamily2</code> entero, y el primer barrido del catálogo no lo había capturado por un filtro de nombre demasiado estrecho. Dentro de su <code>__DATA,__const</code> aparece el patrón clásico de una vtable C++ real de la ABI Itanium — offset-to-top en cero, RTTI nulo, decenas de punteros Thumb — con <code>+0x3d0</code> siendo la entrada número 244, la mayoría apuntando al propio <code>__TEXT</code> de XNU y unas pocas sobrescritas dentro del propio <code>IOAcceleratorFamily2</code>. Mecanismo y ubicación, los dos cerrados con certeza: es una llamada no-virtual a la vtable de una clase real, no un singleton opaco de kernel-base sin reclamar.</p>
 <p>Me quedé con una curiosidad pequeña sin resolver de esa misma tarde: ¿de qué clase exacta era esa vtable? La resolví más tarde, casi de pasada. Decompilé la propia función a la que apunta esa entrada número 244, y ahí estaba, repetido ocho veces en el mismo bloque de strings: <code>virtual void IOAccelCommandQueue2::processSeg...</code>, junto con sus primos <code>IOReturn IOAccelCommandQueue2::submit_command...</code> y <code>::set_priority_a...</code>. Comprobé una segunda entrada vecina de la misma tabla para no quedarme con una sola coincidencia, y salió el mismo apellido otra vez, con sus propios strings de error. Las dos funciones, de paso, validan explícitamente el rango de sus parámetros antes de tocar nada — el mismo patrón defensivo que ya había visto en casi todo lo demás de esta investigación.</p>

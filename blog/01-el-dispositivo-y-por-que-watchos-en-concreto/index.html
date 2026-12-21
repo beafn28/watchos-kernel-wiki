@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#el-dispositivo-y-por-que-watchos-en-concreto" class="md-skip">
+        <a href="#alcance-dispositivo-modelo-y-motivacion" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -3713,10 +3713,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#el-dispositivo-y-por-que-watchos-en-concreto" class="md-nav__link">
+  <a href="#alcance-dispositivo-modelo-y-motivacion" class="md-nav__link">
     <span class="md-ellipsis">
       
-        el dispositivo y por qué watchOS en concreto
+        Alcance: dispositivo, modelo y motivación
       
     </span>
   </a>
@@ -4268,10 +4268,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#el-dispositivo-y-por-que-watchos-en-concreto" class="md-nav__link">
+  <a href="#alcance-dispositivo-modelo-y-motivacion" class="md-nav__link">
     <span class="md-ellipsis">
       
-        el dispositivo y por qué watchOS en concreto
+        Alcance: dispositivo, modelo y motivación
       
     </span>
   </a>
@@ -4297,7 +4297,7 @@
 
   <h1>el dispositivo y por qué watchOS en concreto</h1>
 
-<h2 id="el-dispositivo-y-por-que-watchos-en-concreto">el dispositivo y por qué watchOS en concreto<a class="headerlink" href="#el-dispositivo-y-por-que-watchos-en-concreto" title="Permanent link">&para;</a></h2>
+<h2 id="alcance-dispositivo-modelo-y-motivacion">Alcance: dispositivo, modelo y motivación<a class="headerlink" href="#alcance-dispositivo-modelo-y-motivacion" title="Permanent link">&para;</a></h2>
 <p><code>Watch2,3</code>, Apple Watch Series 2, 38mm, sin celular. Chip S2. La arquitectura del kernelcache de este dispositivo es ARMv7k — 32-bit, Thumb-2 — y usa el formato de prelink monolítico anterior a <code>MH_FILESET</code> que llegó con arm64e. Es, en la práctica, el kernelcache más antiguo que queda vivo en cualquier plataforma Apple todavía soportada en 2020, lo cual significa dos cosas: que casi nadie lo ha mirado en comparación con iOS, y que el tooling moderno no siempre lo soporta bien.</p>
 <p>El dyld shared cache de este dispositivo usa el formato <code>dyld_v1</code>, la versión más vieja que existe. Las herramientas actuales de parseo de dyld cache (las que trae <code>ipsw</code>) no lo reconocen — error literal "invalid dyld_shared_cache magic". Para extraer binarios individuales de espacio de usuario hubiera hecho falta <code>dsc_extractor.bundle</code>, que solo viene con Xcode completo, no con las Command Line Tools que tenía instaladas. Esto bloqueó parte del análisis de espacio de usuario. Lo digo aquí y no lo escondo: es una limitación de tooling real, no una elección.</p>
 <p>Lo que sí funcionó de principio a fin fue todo lo relacionado con el kernel: kernelcache, DeviceTree, los dos kexts de seguridad.</p>

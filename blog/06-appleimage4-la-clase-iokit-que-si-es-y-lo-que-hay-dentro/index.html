@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro" class="md-skip">
+        <a href="#appleimage4-parser-img4-y-userclient" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -3853,15 +3853,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro" class="md-nav__link">
+  <a href="#appleimage4-parser-img4-y-userclient" class="md-nav__link">
     <span class="md-ellipsis">
       
-        AppleImage4: la clase IOKit que sí es, y lo que hay dentro
+        AppleImage4: parser IMG4 y UserClient
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="AppleImage4: la clase IOKit que sí es, y lo que hay dentro">
+    <nav class="md-nav" aria-label="AppleImage4: parser IMG4 y UserClient">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4373,15 +4373,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro" class="md-nav__link">
+  <a href="#appleimage4-parser-img4-y-userclient" class="md-nav__link">
     <span class="md-ellipsis">
       
-        AppleImage4: la clase IOKit que sí es, y lo que hay dentro
+        AppleImage4: parser IMG4 y UserClient
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="AppleImage4: la clase IOKit que sí es, y lo que hay dentro">
+    <nav class="md-nav" aria-label="AppleImage4: parser IMG4 y UserClient">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4507,7 +4507,7 @@
 
   <h1>AppleImage4: la clase IOKit que sí es, y lo que hay dentro</h1>
 
-<h2 id="appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro">AppleImage4: la clase IOKit que sí es, y lo que hay dentro<a class="headerlink" href="#appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro" title="Permanent link">&para;</a></h2>
+<h2 id="appleimage4-parser-img4-y-userclient"><code>AppleImage4</code>: parser IMG4 y UserClient<a class="headerlink" href="#appleimage4-parser-img4-y-userclient" title="Permanent link">&para;</a></h2>
 <h3 id="dos-clases-c-reales-confirmadas-por-el-constructor-no-por-un-string-suelto">dos clases C++ reales, confirmadas por el constructor, no por un string suelto<a class="headerlink" href="#dos-clases-c-reales-confirmadas-por-el-constructor-no-por-un-string-suelto" title="Permanent link">&para;</a></h3>
 <p>A diferencia de CoreTrust, <code>AppleImage4</code> sí tiene <code>__mod_init_func</code> — dos punteros a constructores estáticos de C++. Los decompilé con Ghidra forzando el registro de contexto <code>TMode</code> (Thumb) manualmente, porque al crear la función directamente Ghidra la interpretó en modo ARM de 32 bits puro y el resultado era basura — y resultaron ser llamadas reales al constructor <code>OSMetaClass::OSMetaClass(this, className, superClass, classSize)</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">// 0x80dfecc4</span>

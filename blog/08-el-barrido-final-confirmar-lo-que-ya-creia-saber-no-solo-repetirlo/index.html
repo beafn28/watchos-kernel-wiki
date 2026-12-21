@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#el-barrido-final-confirmar-lo-que-ya-creia-saber-no-solo-repetirlo" class="md-skip">
+        <a href="#barrido-final-de-verificacion-nucleo-original" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -3909,10 +3909,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#el-barrido-final-confirmar-lo-que-ya-creia-saber-no-solo-repetirlo" class="md-nav__link">
+  <a href="#barrido-final-de-verificacion-nucleo-original" class="md-nav__link">
     <span class="md-ellipsis">
       
-        el barrido final: confirmar lo que ya creía saber, no solo repetirlo
+        Barrido final de verificación (núcleo original)
       
     </span>
   </a>
@@ -4268,10 +4268,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#el-barrido-final-confirmar-lo-que-ya-creia-saber-no-solo-repetirlo" class="md-nav__link">
+  <a href="#barrido-final-de-verificacion-nucleo-original" class="md-nav__link">
     <span class="md-ellipsis">
       
-        el barrido final: confirmar lo que ya creía saber, no solo repetirlo
+        Barrido final de verificación (núcleo original)
       
     </span>
   </a>
@@ -4297,7 +4297,7 @@
 
   <h1>el barrido final: confirmar lo que ya creía saber, no solo repetirlo</h1>
 
-<h2 id="el-barrido-final-confirmar-lo-que-ya-creia-saber-no-solo-repetirlo">el barrido final: confirmar lo que ya creía saber, no solo repetirlo<a class="headerlink" href="#el-barrido-final-confirmar-lo-que-ya-creia-saber-no-solo-repetirlo" title="Permanent link">&para;</a></h2>
+<h2 id="barrido-final-de-verificacion-nucleo-original">Barrido final de verificación (núcleo original)<a class="headerlink" href="#barrido-final-de-verificacion-nucleo-original" title="Permanent link">&para;</a></h2>
 <p>Antes de dar esto por cerrado, volví sobre dos afirmaciones que había hecho sin la misma verificación cruda que el resto del texto — "AMFI no usa trap-on-overflow" y "sandbox tampoco" eran, hasta este punto, conclusiones por ausencia (no lo encontré en lo que miré), no resultados de una búsqueda exhaustiva de bytes sobre el binario entero.</p>
 <p>Lo hice bien esta vez: busqué el patrón de bytes exacto de la instrucción <code>UDF</code> en los binarios completos de ambos kexts. En los dos aparecieron un par de coincidencias — y en los dos casos, al desensamblar el contexto real alrededor, resultaron ser relleno de alineación entre funciones, no código alcanzable desde ningún flujo de control. El resultado se mantiene, pero ahora es una comprobación, no una ausencia.</p>
 <p>De paso sí encontré algo real: AMFI referencia entitlements que no tenía catalogados (<code>com.apple.private.security.datavault.controller</code>, <code>com.apple.private.skip-library-validation</code>, entre otros) — ninguno de salud o sensores, eso se mantiene negativo. Y sandbox sí tiene lógica específica, con strings literales, para SensorKit, HomeKit y Siri — <code>com.apple.developer.sensorkit.reader.allow</code>, rutas de <code>/Library/Caches/com.apple.HomeKit</code>. Había dicho que ningún nombre de perfil SBPL sobrevivía a la compilación — seguía siendo cierto en sentido estricto, pero el matiz importa: lo que los perfiles <em>comparan</em> sí está en claro, nombres de proceso como <code>backboardd</code> o <code>accessoryd</code>, aunque el nombre del perfil en sí no aparezca en ningún sitio. Y apareció <code>absinthe-client</code> como nombre de un mach-service — segunda vez que me cruzo con "Absinthe" en este binario, confirmando que es un nombre de proyecto interno real de Apple, no una referencia a la herramienta de jailbreak del mismo nombre de 2012.</p>

@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#el-162-de-162-de-verdad-la-auditoria-que-encontro-el-hueco-real" class="md-skip">
+        <a href="#auditoria-de-cobertura-162162-kexts" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -4133,10 +4133,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#el-162-de-162-de-verdad-la-auditoria-que-encontro-el-hueco-real" class="md-nav__link">
+  <a href="#auditoria-de-cobertura-162162-kexts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        el 162 de 162 de verdad: la auditoría que encontró el hueco real
+        Auditoría de cobertura: 162/162 kexts
       
     </span>
   </a>
@@ -4268,10 +4268,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#el-162-de-162-de-verdad-la-auditoria-que-encontro-el-hueco-real" class="md-nav__link">
+  <a href="#auditoria-de-cobertura-162162-kexts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        el 162 de 162 de verdad: la auditoría que encontró el hueco real
+        Auditoría de cobertura: 162/162 kexts
       
     </span>
   </a>
@@ -4297,7 +4297,7 @@
 
   <h1>el 162 de 162 de verdad: la auditoría que encontró el hueco real</h1>
 
-<h2 id="el-162-de-162-de-verdad-la-auditoria-que-encontro-el-hueco-real">el 162 de 162 de verdad: la auditoría que encontró el hueco real<a class="headerlink" href="#el-162-de-162-de-verdad-la-auditoria-que-encontro-el-hueco-real" title="Permanent link">&para;</a></h2>
+<h2 id="auditoria-de-cobertura-162162-kexts">Auditoría de cobertura: 162/162 kexts<a class="headerlink" href="#auditoria-de-cobertura-162162-kexts" title="Permanent link">&para;</a></h2>
 <p>Después de dar por cerrado el catálogo entero más de una vez en este mismo texto, una auditoría posterior cruzó cada uno de los 162 kexts contra todo lo que había escrito hasta ese momento y encontró algo más serio que cualquiera de los huecos puntuales que ya había ido corrigiendo capítulo a capítulo: 35 kexts nunca habían recibido reversing profundo real. Lo que tenían, en el mejor de los casos, era solo verificación por strings de una ronda de control de calidad anterior — y en diez o doce casos, ni siquiera eso: coincidían por nombre parcial con kexts históricos que ya se habían retirado en versiones anteriores de watchOS. El ejemplo más claro es el <code>AppleT8002USB</code> que sigo citando en este mismo texto: no es el mismo binario que el ya retirado <code>AppleT8002USBEHCI</code>, documentado hace muchos capítulos sobre una build anterior — son dos kexts distintos con un nombre que se parece lo suficiente como para confundirse en un triage rápido. Tengo que corregir aquí, con la misma honestidad de siempre, una afirmación que he repetido varias veces en este texto: "162/162 con al menos algún tipo de atención" no era literalmente cierto para esos diez o doce casos hasta este cierre. La misma auditoría encontró, de paso, un tercer kext de tamaño cero bytes que nunca había señalado como tal — <code>com.apple.iokit.IOHIDEventDriver</code> — y aprovecho para dejar aquí, porque nunca lo había hecho antes en este texto, los otros dos que lo acompañan: <code>IOHIDEventDriverSafeBoot</code> y <code>AppleUSBHostPlatformProperties</code>. Ninguno de los tres tiene binario real: no hay nada que decompilar en ninguno.</p>
 <p>Repartí los 35 en tres rondas paralelas, con el mismo método que ya había fijado para el resto de este descarte sistemático: extracción directa del kernelcache, verificación de cabecera Mach-O, y resolución de cada <code>__mod_init_func</code> hasta el constructor real de <code>OSMetaClass::OSMetaClass</code>.</p>
 <p>La primera ronda, los doce kexts más pequeños (entre 6,6 y 20 KB), confirmó el descarte limpio en la mitad de los casos, pero la otra mitad corrigió algo que había dado por sentado. Las dos pseudoextensiones <code>com.apple.kpi.mach</code> y <code>com.apple.kpi.unsupported</code> resultaron ser exactamente el mismo patrón que ya había documentado para <code>dsep</code>/<code>Libm</code>/<code>pthread</code> hace muchos capítulos: solo segmento <code>__LINKEDIT</code>, sin una sola línea de código propio, puras reexportaciones de símbolos — setenta y una primitivas Mach en un caso (<code>_mach_absolute_time</code>, <code>_current_task</code>), doscientos treinta y tres símbolos C++ de clases internas de IOKit sin garantía de estabilidad en el otro (<code>IOWatchDogTimer</code>, <code>IORTC</code>, <code>IODTNVRAM</code>). Pero <code>AppleMatch</code> no encajó en ese mismo patrón, pese a ser del mismo tamaño: tiene código real, y cero clases <code>OSMetaClass</code> — no es un driver, es una biblioteca de funciones C plana. Su función más grande, casi un tercio de todo su código, resultó ser un intérprete de bytecode con dispatch por opcode, compatible con un motor de expresiones regulares compiladas — coincide, letra por letra, con lo que el catálogo original describía como "Regular Expression Matching Engine", algo que hasta ahora solo tenía por el nombre del bundle. Otros cuatro kexts de este mismo lote (<code>ApplePlatinumDevice</code>, <code>AppleDiagnosticDataAccessReadOnly</code>, <code>AppleEffaceableBlockDevice</code>, <code>DiskImages.FileBackingStore</code>) registraron, cada uno, exactamente una clase con lógica de apertura/inicialización estándar — nada que añadir ahí, aunque dejo anotado, sin forzarlo a candidato, que el tamaño de instancia de <code>AppleEffaceableBlockDevice</code> es el mayor del lote, coherente con que el almacenamiento borrable seguro necesite guardar más estado propio del que llegué a decompilar en esta pasada. Y los seis restantes me obligaron a corregir el conteo que había dado por bueno solo con strings: <code>AppleBerylliumDisplayPMU</code> resultó tener tres clases en jerarquía completa, no una; <code>IOSlaveProcessor</code>, cuatro clases registradas en una sola función de init. El hallazgo de arquitectura más limpio del lote fue cruzar <code>AppleT8002USB</code> contra su vecino <code>AppleS5L8960XUSB</code>: el puntero a la metaclase padre de <code>AppleT8002USBPhy</code> coincide byte a byte con la instancia real de <code>AppleS5L8960XUSBPhy</code> — el PHY USB del SoC T8002 de este Watch Series 2 extiende directamente el núcleo del S5L8960X, con una capa propia mínima encima. Nada que ver, insisto, con el histórico <code>AppleT8002USBEHCI</code> ya retirado que mencioné antes. Cierro el lote con <code>AppleUSBHostPacketFilter</code>, cuya función más grande de todo el grupo construye una tabla completa de reglas de filtrado sobre una lista enlazada, con la copia hacia el hardware acotada explícitamente a 16 KiB antes de tocar nada — control de límite presente, no candidato. Ninguno de los doce expone <code>IOUserClient</code> ni ningún mecanismo de dispatch hacia userspace: cero candidatos nuevos en esta ronda.</p>

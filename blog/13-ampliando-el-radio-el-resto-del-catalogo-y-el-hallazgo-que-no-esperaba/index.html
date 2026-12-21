@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ampliando-el-radio-el-resto-del-catalogo-y-el-hallazgo-que-no-esperaba" class="md-skip">
+        <a href="#barrido-del-catalogo-completo" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -4049,10 +4049,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#ampliando-el-radio-el-resto-del-catalogo-y-el-hallazgo-que-no-esperaba" class="md-nav__link">
+  <a href="#barrido-del-catalogo-completo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ampliando el radio: el resto del catálogo, y el hallazgo que no esperaba
+        Barrido del catálogo completo
       
     </span>
   </a>
@@ -4268,10 +4268,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#ampliando-el-radio-el-resto-del-catalogo-y-el-hallazgo-que-no-esperaba" class="md-nav__link">
+  <a href="#barrido-del-catalogo-completo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ampliando el radio: el resto del catálogo, y el hallazgo que no esperaba
+        Barrido del catálogo completo
       
     </span>
   </a>
@@ -4297,7 +4297,7 @@
 
   <h1>ampliando el radio: el resto del catálogo, y el hallazgo que no esperaba</h1>
 
-<h2 id="ampliando-el-radio-el-resto-del-catalogo-y-el-hallazgo-que-no-esperaba">ampliando el radio: el resto del catálogo, y el hallazgo que no esperaba<a class="headerlink" href="#ampliando-el-radio-el-resto-del-catalogo-y-el-hallazgo-que-no-esperaba" title="Permanent link">&para;</a></h2>
+<h2 id="barrido-del-catalogo-completo">Barrido del catálogo completo<a class="headerlink" href="#barrido-del-catalogo-completo" title="Permanent link">&para;</a></h2>
 <p>Antes de seguir, vale la pena decir por qué un sistema tan reducido como watchOS arrastra en el kernel decenas de drivers de buses internos —SPI, I2C, GPIO, DMA, USB interno— en vez de moverlos a espacio de usuario. No es una decisión específica de watchOS: esos buses son el tejido físico que conecta el SoC con sensores, PMU, pantalla y radios, necesitan acceso directo a MMIO y a interrupciones, y en IOKit —el framework de drivers de Darwin/XNU que watchOS hereda entero— no existe una capa segura para exponer eso a userspace. El mecanismo por el que cada uno de estos drivers se activa es siempre el mismo: en <code>__mod_init_func</code> llama a <code>OSMetaClass::OSMetaClass</code>, el constructor que registra en tiempo real una subclase de <code>IOService</code> con su nombre, su tamaño de instancia y su superclase, y en el arranque el kernel compara las propiedades del device tree de cada nodo de hardware contra las "personalities" que cada kext publica — solo arranca el driver cuyo personality coincide con el hardware físico presente en este SoC concreto. Lo que de verdad separa a estos drivers de los que sí me importaron antes es si exponen o no un <code>IOUserClient</code>: es la única puerta que un driver abre deliberadamente hacia un proceso sin privilegios de kernel, la que se invoca con <code>IOServiceOpen</code>/<code>IOConnectCallMethod</code>. La inmensa mayoría de lo que viene ahora habla solo hacia abajo, con el hardware, o hacia los lados, con otro kext — nunca directamente con un proceso de usuario, así que decompilarlo confirma la arquitectura de la plataforma, no abre una puerta nueva.</p>
 <p>Con los cuatro kexts centrales y los perimetrales ya cerrados, hice un triage sistemático de los 154 kexts restantes del catálogo completo de watchOS 6.3 (162 en total) para decidir dónde seguía mereciendo la pena mirar. Salieron ocho candidatos por tamaño y relevancia de seguridad. Fui por los más prometedores.</p>
 <p><strong>El acelerador criptográfico por hardware existe, pero es una fachada de clase base.</strong> <code>IOCryptoAcceleratorFamily</code> confirma cuatro motores — AES, SHA1, PRNG, clave pública — cada uno con su propio trío de clases. Pero el <code>IOKitPersonalities</code> del plist está vacío, y los propios strings de la clase base lo confirman sin ambigüedad: <code>"subclass is required to implement performAESQuantum"</code>. El código que de verdad toca el silicio vive en una subclase por SoC que no está en este binario. Lo que sí queda confirmado es que el cifrado de borrado seguro del dispositivo (<code>AppleEffaceableStorage</code>) depende de este framework.</p>

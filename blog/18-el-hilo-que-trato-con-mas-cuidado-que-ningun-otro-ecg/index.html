@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#el-hilo-que-trato-con-mas-cuidado-que-ningun-otro-ecg" class="md-skip">
+        <a href="#healthdaemonecg-entitlements-y-alcance" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -4189,10 +4189,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#el-hilo-que-trato-con-mas-cuidado-que-ningun-otro-ecg" class="md-nav__link">
+  <a href="#healthdaemonecg-entitlements-y-alcance" class="md-nav__link">
     <span class="md-ellipsis">
       
-        el hilo que trato con más cuidado que ningún otro: ECG
+        HealthDaemon/ECG: entitlements y alcance
       
     </span>
   </a>
@@ -4268,10 +4268,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#el-hilo-que-trato-con-mas-cuidado-que-ningun-otro-ecg" class="md-nav__link">
+  <a href="#healthdaemonecg-entitlements-y-alcance" class="md-nav__link">
     <span class="md-ellipsis">
       
-        el hilo que trato con más cuidado que ningún otro: ECG
+        HealthDaemon/ECG: entitlements y alcance
       
     </span>
   </a>
@@ -4297,7 +4297,7 @@
 
   <h1>el hilo que trato con más cuidado que ningún otro: ECG</h1>
 
-<h2 id="el-hilo-que-trato-con-mas-cuidado-que-ningun-otro-ecg">el hilo que trato con más cuidado que ningún otro: ECG<a class="headerlink" href="#el-hilo-que-trato-con-mas-cuidado-que-ningun-otro-ecg" title="Permanent link">&para;</a></h2>
+<h2 id="healthdaemonecg-entitlements-y-alcance"><code>HealthDaemon</code>/ECG: entitlements y alcance<a class="headerlink" href="#healthdaemonecg-entitlements-y-alcance" title="Permanent link">&para;</a></h2>
 <p>Quedaba un último hilo de esta sesión que traté de forma distinta a todos los demás, porque toca datos de salud reales y no es un driver más al que ponerle un veredicto rápido: <code>HealthDaemon</code> y <code>NanoHealthDaemon</code>. Ninguno de los dos existe como ejecutable independiente en este build — son frameworks dentro del dyld shared cache, sin firma de código propia (ninguna <code>LC_CODE_SIGNATURE</code>, confirmado con <code>codesign -d --entitlements -</code> devolviendo "code object is not signed at all" en los tres binarios que probé). Eso obliga a ser preciso con lo que digo que encontré: es un catálogo de strings y símbolos vistos en la caché compartida, no un mapeo de entitlements reales de un binario firmado — una distinción que corrijo aquí de forma explícita porque la había dejado borrosa en una ronda anterior.</p>
 <p>Decompilé las 33.180 funciones de <code>HealthDaemon</code> completo —el lado iPhone/relay, no el del reloj— y localicé las dos clases reales que gestionan sesiones de ECG: <code>HDElectrocardiogramSessionServer</code> y <code>HDElectrocardiogramQueryServer</code>. Ambas implementan <code>+requiredEntitlements</code>, parte del protocolo <code>HDTaskServer</code> — la arquitectura sí declara, por código, una lista de entitlements exigidos para abrir una sesión de ECG. Con el máximo rigor que me parece que esto merece, lo digo con la misma claridad con la que digo lo contrario en el resto de este texto: no pude localizar dónde se aplica esa lista contra el cliente XPC real. Decompilé toda la cadena de registro y despacho de conexión —<code>HDTaskServerRegistry</code>, <code>HDTaskServerEndpoint</code>— y ninguna de esas funciones referencia <code>requiredEntitlements</code>, <code>SecTask</code>, <code>audit_token</code> ni <code>HKEntitlements</code> en su pseudo-C real. El punto donde se comprueba esa lista probablemente vive aguas arriba, en un manejador de conexión XPC de nivel superior que no llegué a examinar, o dentro de <code>HKEntitlements</code>, una clase externa de <code>HealthKit.framework</code> que no está en este binario. Esto queda explícitamente inconcluso —ni vulnerabilidad ni validación confirmada— porque el rigor que le debo a datos de salud reales no me deja dar por bueno ninguno de los dos extremos sin la evidencia completa que me falta.</p>
 <p>Decompilé también <code>HDAWDSubmissionManager</code> entero, la clase que envía datos de fibrilación auricular y clasificaciones de ECG al pipeline interno de analítica de Apple ("AWD"). No vi lógica de anonimización, muestreo ni límite de tamaño en el tramo que decompilé — solo un booleano de autorización de envío y logging del ID numérico de la métrica, nunca del contenido. Los serializadores reales, que es donde viviría cualquier anonimización si existe, no los llegué a decompilar por presupuesto de tiempo, y lo dejo como trabajo pendiente explícito, no como ausencia confirmada de nada. Confirmé, de nuevo, que <code>NanoHealthDaemon</code> —el lado del propio reloj— no tiene ni una sola referencia a ECG, AWD ni entitlements: toda esa lógica vive solo del lado del iPhone.</p>

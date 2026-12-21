@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#amfi-y-sandbox-de-strings-sueltos-a-codigo-real" class="md-skip">
+        <a href="#amfi-y-sandbox-reversing-de-codigo" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -3881,15 +3881,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#amfi-y-sandbox-de-strings-sueltos-a-codigo-real" class="md-nav__link">
+  <a href="#amfi-y-sandbox-reversing-de-codigo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        AMFI y sandbox: de strings sueltos a código real
+        AMFI y sandbox: reversing de código
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="AMFI y sandbox: de strings sueltos a código real">
+    <nav class="md-nav" aria-label="AMFI y sandbox: reversing de código">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4296,15 +4296,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#amfi-y-sandbox-de-strings-sueltos-a-codigo-real" class="md-nav__link">
+  <a href="#amfi-y-sandbox-reversing-de-codigo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        AMFI y sandbox: de strings sueltos a código real
+        AMFI y sandbox: reversing de código
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="AMFI y sandbox: de strings sueltos a código real">
+    <nav class="md-nav" aria-label="AMFI y sandbox: reversing de código">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4353,7 +4353,7 @@
 
   <h1>AMFI y sandbox: de strings sueltos a código real</h1>
 
-<h2 id="amfi-y-sandbox-de-strings-sueltos-a-codigo-real">AMFI y sandbox: de strings sueltos a código real<a class="headerlink" href="#amfi-y-sandbox-de-strings-sueltos-a-codigo-real" title="Permanent link">&para;</a></h2>
+<h2 id="amfi-y-sandbox-reversing-de-codigo">AMFI y sandbox: reversing de código<a class="headerlink" href="#amfi-y-sandbox-reversing-de-codigo" title="Permanent link">&para;</a></h2>
 <p>Hasta aquí todo el reversing de verdad había sido sobre dos kexts. Quedaban otros dos de los que solo tenía la versión de código fuente extraída por string. Les di el mismo tratamiento.</p>
 <h3 id="amfi-el-parser-de-entitlements-confirmado-paso-a-paso">AMFI: el parser de entitlements, confirmado paso a paso<a class="headerlink" href="#amfi-el-parser-de-entitlements-confirmado-paso-a-paso" title="Permanent link">&para;</a></h3>
 <p><code>AppleMobileFileIntegrity-367.124.1</code> (watchOS 6.3) decompilado completo — 235 funciones, 110 con lógica real. La función que valida el blob de entitlements de un proceso (<code>0x806ad724</code>, 656 bytes) referencia directamente las strings de error ya conocidas, y el flujo es exactamente el que cabría esperar de un parser cuidadoso: primero dos límites de tamaño explícitos — mínimo 8 bytes, máximo poco más de 128KB — antes de tocar un solo byte del blob; después reserva memoria, copia, y null-termina a mano antes de pasarlo a un parser de plist/XML; si el resultado no es un diccionario, lo descarta con el mensaje de error exacto que ya tenía catalogado por string.</p>

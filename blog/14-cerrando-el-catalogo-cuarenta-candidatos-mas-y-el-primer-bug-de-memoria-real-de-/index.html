@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#cerrando-el-catalogo-cuarenta-candidatos-mas-y-el-primer-bug-de-memoria-real-de-toda-la-sesion" class="md-skip">
+        <a href="#cierre-del-catalogo-y-kdiurl-bug-de-memoria" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -4077,10 +4077,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#cerrando-el-catalogo-cuarenta-candidatos-mas-y-el-primer-bug-de-memoria-real-de-toda-la-sesion" class="md-nav__link">
+  <a href="#cierre-del-catalogo-y-kdiurl-bug-de-memoria" class="md-nav__link">
     <span class="md-ellipsis">
       
-        cerrando el catálogo: cuarenta candidatos más, y el primer bug de memoria real de toda la sesión
+        Cierre del catálogo y KDIURL (bug de memoria)
       
     </span>
   </a>
@@ -4268,10 +4268,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#cerrando-el-catalogo-cuarenta-candidatos-mas-y-el-primer-bug-de-memoria-real-de-toda-la-sesion" class="md-nav__link">
+  <a href="#cierre-del-catalogo-y-kdiurl-bug-de-memoria" class="md-nav__link">
     <span class="md-ellipsis">
       
-        cerrando el catálogo: cuarenta candidatos más, y el primer bug de memoria real de toda la sesión
+        Cierre del catálogo y KDIURL (bug de memoria)
       
     </span>
   </a>
@@ -4297,7 +4297,7 @@
 
   <h1>cerrando el catálogo: cuarenta candidatos más, y el primer bug de memoria real de toda la sesión</h1>
 
-<h2 id="cerrando-el-catalogo-cuarenta-candidatos-mas-y-el-primer-bug-de-memoria-real-de-toda-la-sesion">cerrando el catálogo: cuarenta candidatos más, y el primer bug de memoria real de toda la sesión<a class="headerlink" href="#cerrando-el-catalogo-cuarenta-candidatos-mas-y-el-primer-bug-de-memoria-real-de-toda-la-sesion" title="Permanent link">&para;</a></h2>
+<h2 id="cierre-del-catalogo-y-kdiurl-bug-de-memoria">Cierre del catálogo y <code>KDIURL</code> (bug de memoria)<a class="headerlink" href="#cierre-del-catalogo-y-kdiurl-bug-de-memoria" title="Permanent link">&para;</a></h2>
 <p>Seguí tirando de ese mismo hilo, ronda tras ronda, hasta agotarlo del todo. De una tanda de diez kexts más, el candidato que subió directo a lo alto de la lista fue <code>IOAcceleratorFamily2</code> — la contraparte de userspace de la GPU que ya había mirado por el lado del driver. Es, en cualquier otro dispositivo de Apple, el tipo exacto de superficie que ha dado corrupción de memoria real: parsing de comandos y fences de GPU que llegan desde fuera del kernel. Fui a por ella esperando encontrar algo.</p>
 <p>No lo encontré, y lo escribo con el mismo cuidado que uso para los hallazgos: el binario está stripped, sin tabla de símbolos, así que localicé las funciones por los literales C++ sin mangled que sobrevivieron en los strings, no por constructor. Decompilé la cadena completa, verificada byte a byte: <code>validateTokenSize</code> compara el tamaño del propio token contra un mínimo que exige quien llama; <code>processSidebandBuffer</code> hace dos bounds-checks reales contra el límite físico del buffer antes de tocar cualquier token, uno para la cabecera y otro para el payload según su propio tamaño declarado; y el dispatcher llama siempre a <code>validateTokenSize</code> antes de entregar el control a cualquier handler, con los mínimos exigidos cuadrando exactamente con lo que cada handler lee después. La cadena bounds-check→validación→handler es consistente en todo lo que pude observar, sin ningún bypass. No hay nada que reportar sobre esta capa concreta — y lo digo así de tajante porque, de toda esta tanda, era la que más esperaba que fallara.</p>
 <p>Me quedó una pregunta sin cerrar de esa pasada: a qué apuntan de verdad los selectores de "fence" dentro del handler, los que decidirían si hay un use-after-free si un fence se repite antes de completar. Volví sobre ella más tarde y encontré, no la respuesta completa, pero sí la mitad honesta de ella: una única función de registro de módulo que da de alta, por su nombre real, cinco clases de fence distintas —<code>IOAccelBlockFence</code>, <code>IOAccelBlockFencePort2</code>, <code>IOAccelEventFence</code>, <code>IOAccelSharedEventFence</code>, <code>IOAccelContextEventFence</code>— cada una con su propio constructor real de <code>OSMetaClass</code>. No son construcciones huérfanas ni vestigiales: son clases C++ reales, bien formadas, registradas como es debido. Esa mitad de la pregunta sí la cerré, al menos en parte, poco después: decompilé el propio handler. Hace un lookup primero, y antes de tocar lo que ese lookup devuelve, comprueba explícitamente que no sea nulo — si lo es, no llama a nada sobre ese puntero: registra un error real ("tried to set a block fence with no async...") y devuelve un código de fallo limpio. Es una comprobación real antes del uso, no un log puesto después de un desastre. Lo que esto no demuestra, y lo dejo tan claro como el resto de este texto, es si esa tabla de lookup podría devolver alguna vez un puntero que ya no sea nulo pero que ya esté liberado — eso es una pregunta sobre bloqueo y recuento de referencias, no sobre un simple chequeo de nulidad, y necesitaría auditar la función de lookup en sí, que no llegué a abrir.</p>
