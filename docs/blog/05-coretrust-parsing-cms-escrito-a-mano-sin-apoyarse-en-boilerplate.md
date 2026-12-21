@@ -93,7 +93,7 @@ El resto de la función, hasta el final, sigue la misma estructura de bloques, p
 80612d70  bl   #0x80614054         ; UNA LLAMADA POR ITERACION del bucle
 ```
 
-El stride (168 bytes) coincide exacto con lo que `FUN_80614054` reserva al entrar. No es coincidencia: la función de entrada reserva un slot de 168 bytes por cada certificado de un **conjunto**, y `FUN_80614054` parsea uno de ellos por invocación: el campo `certificates [0] IMPLICIT CertificateSet OPTIONAL` del `SignedData` de CMS (RFC 5652), no el `TBSCertificate` aislado que había asumido al documentarlo la primera vez. Lo corrijo aquí en vez de dejar la primera lectura como estaba.
+El stride (168 bytes) coincide exacto con lo que `FUN_80614054` reserva al entrar. No es coincidencia: la función de entrada reserva un slot de 168 bytes por cada certificado de un **conjunto**, y `FUN_80614054` parsea uno de ellos por invocación: el campo `certificates [0] IMPLICIT CertificateSet OPTIONAL` del `SignedData` de CMS (RFC 5652), no el `TBSCertificate` aislado que había asumido al principio.
 
 Interesante además: el mismo patrón de detección de overflow en una multiplicación (`smmul` + comparación de signo) que encontré por primera vez en el bucle de propiedades de `AppleImage4` reaparece aquí, en CoreTrust, protegiendo un cálculo de índice completamente distinto. No es un patrón de un kext: es un patrón del compilador o de una guía de estilo interna compartida entre ambos.
 
