@@ -1,0 +1,77 @@
+import re, json
+from pathlib import Path
+
+DOCS = Path("docs")
+all_md = list(DOCS.rglob("*.md"))
+
+def category(path):
+    rel = path.relative_to(DOCS)
+    parts = rel.parts
+    if parts[0] == "paper":
+        if len(parts) > 1 and parts[1] == "sec3":
+            return "sec3"
+        if len(parts) > 1 and parts[1] == "sec83":
+            return "sec83"
+        return "paper"
+    if parts[0] == "blog":
+        return "blog"
+    return "root"
+
+def get_title(text):
+    m = re.search(r'^#{1,4}\s+(.+)$', text, re.MULTILINE)
+    if m:
+        t = m.group(1).strip()
+        t = re.sub(r'`', '', t)
+        t = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', t)
+        if len(t) > 70:
+            t = t[:67] + "..."
+        return t
+    return path.stem
+
+nodes = {}
+id_for_path = {}
+nid = 0
+for f in all_md:
+    text = f.read_text(encoding="utf-8")
+    title = get_title(text)
+    rel = str(f.relative_to(DOCS))
+    cat = category(f)
+    nodes[rel] = {
+        "id": nid,
+        "label": title,
+        "group": cat,
+        "path": rel,
+        "connections": 0,
+    }
+    id_for_path[str(f.resolve())] = rel
+    nid += 1
+
+edges = []
+seen_edges = set()
+for f in all_md:
+    text = f.read_text(encoding="utf-8")
+    src_rel = str(f.relative_to(DOCS))
+    for m in re.finditer(r'§(\d+(?:\.\d+)*)\]\(([^)]+\.md)(#[^)]*)?\)', text):
+        link = m.group(2)
+        target = (f.parent / link).resolve()
+        tgt_rel = id_for_path.get(str(target))
+        if tgt_rel is None or tgt_rel == src_rel:
+            continue
+        key = tuple(sorted([src_rel, tgt_rel]))
+        if key in seen_edges:
+            continue
+        seen_edges.add(key)
+        edges.append({"from": nodes[src_rel]["id"], "to": nodes[tgt_rel]["id"]})
+        nodes[src_rel]["connections"] += 1
+        nodes[tgt_rel]["connections"] += 1
+
+node_list = list(nodes.values())
+# drop isolated nodes with 0 connections to keep the graph readable, except keep top-level hubs
+node_list_connected = [n for n in node_list if n["connections"] > 0]
+connected_ids = {n["id"] for n in node_list_connected}
+edges_filtered = [e for e in edges if e["from"] in connected_ids and e["to"] in connected_ids]
+
+out = {"nodes": node_list_connected, "edges": edges_filtered}
+Path("docs/assets/graph_data.json").parent.mkdir(parents=True, exist_ok=True)
+Path("docs/assets/graph_data.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+print(f"Nodes total: {len(node_list)}, connected: {len(node_list_connected)}, edges: {len(edges_filtered)}")

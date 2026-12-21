@@ -38,6 +38,7 @@ for entry in paper_nav:
 nav = [
     {"Inicio": "index.md"},
     {"Mapa de arquitectura": "architecture.md"},
+    {"Grafo de conceptos": "graph.md"},
     {"Whitepaper técnico": [{"Introducción": "paper-intro.md"}] + final_paper_nav},
     {"Narrativa (blog)": [{"Introducción": "blog-intro.md"}] + blog_entries},
 ]
@@ -81,6 +82,10 @@ config = {
         }},
         {"pymdownx.highlight": {"anchor_linenums": True}},
         {"toc": {"permalink": True}},
+    ],
+    "extra_javascript": [
+        "https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js",
+        "javascripts/graph.js",
     ],
     "nav": nav,
 }

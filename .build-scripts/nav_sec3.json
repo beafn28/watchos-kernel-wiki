@@ -109,7 +109,7 @@
   ],
   [
     "3.23 FairPlay/LSKD: tabla de dispatch real que resulta ser pura delegación",
-    "paper/sec3/sec3-027-3-23-fairplay-lskd-los-binarios-mas-silenciosos-de-toda-la-sesion-y-un.md"
+    "paper/sec3/sec3-027-3-23-fairplay-lskd-tabla-de-dispatch-real-que-resulta-ser-pura-delegac.md"
   ],
   [
     "3.24 La interfaz AP↔SEP: `AppleSEPManager`, `AppleSEPKeyStore`, `AppleCredentialManager`, y USB Restricted Mode confirmado en este dispositivo",
@@ -225,7 +225,7 @@
   ],
   [
     "3.51 `LSKDIOKit`: el único binario del catálogo analizado con ofuscación deliberada de flujo de control",
-    "paper/sec3/sec3-056-3-51-lskdiokit-el-unico-binario-de-toda-la-sesion-con-ofuscacion-delib.md"
+    "paper/sec3/sec3-056-3-51-lskdiokit-el-unico-binario-del-catalogo-analizado-con-ofuscacion.md"
   ],
   [
     "3.52 Verificación de calidad del descarte masivo del triage: un candidato recuperado",
