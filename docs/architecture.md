@@ -96,4 +96,4 @@ graph TD
     click APFS "/paper/sec3/sec3-031-3-27-apfs-kext-y-encryptedblockstorage-se-cierra-la-cadena-de-cifrado-.md"
 ```
 
-🟥 Candidato real sin cerrar en ninguna dirección · 🟧 Único bug de memoria confirmado, impacto bajo, alcanzabilidad sin confirmar · ninguno en verde porque, por diseño, este grafo solo lista lo que sigue abierto — ver el [whitepaper](paper-intro.md) para la lista completa de hallazgos ya cerrados como confirmados seguros.
+Rojo oscuro (`open`): candidato real sin cerrar en ninguna dirección. Ámbar (`mem`): único bug de memoria confirmado, impacto bajo, alcanzabilidad sin confirmar. Ninguno en verde porque, por diseño, este grafo solo lista lo que sigue abierto — ver el [whitepaper](paper-intro.md) para la lista completa de hallazgos ya cerrados como confirmados seguros.
