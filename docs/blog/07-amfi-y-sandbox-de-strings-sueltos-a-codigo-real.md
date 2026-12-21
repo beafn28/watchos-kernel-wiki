@@ -4,6 +4,8 @@ Hasta aquí todo el reversing de verdad había sido sobre dos kexts. Quedaban ot
 
 ### AMFI: el parser de entitlements, confirmado paso a paso
 
+*El detalle técnico completo está en [§3.15 del whitepaper](../paper/sec3/sec3-020-3-15-primer-reversing-de-codigo-real-de-amfi-y-sandbox-hasta-ahora-sol.md).*
+
 `AppleMobileFileIntegrity-367.124.1` (watchOS 6.3) decompilado completo: 235 funciones, 110 con lógica real. La función que valida el blob de entitlements de un proceso (`0x806ad724`, 656 bytes) referencia directamente las strings de error ya conocidas, y el flujo es exactamente el que cabría esperar de un parser cuidadoso: primero dos límites de tamaño explícitos (mínimo 8 bytes, máximo poco más de 128KB) antes de tocar un solo byte del blob; después reserva memoria, copia, y null-termina a mano antes de pasarlo a un parser de plist/XML; si el resultado no es un diccionario, lo descarta con el mensaje de error exacto que ya tenía catalogado por string.
 
 El dato que vale la pena anotar es un contraste, no un hallazgo aislado: **cero instancias** del patrón `trap-on-overflow` en todo el binario de AMFI. CoreTrust y AppleImage4 lo usan de forma sistemática: treinta y seis veces combinadas. AMFI, que recibe estructuras que esos dos kexts ya validaron antes de que le lleguen, no lo necesita con la misma intensidad. Es exactamente la diferencia que cabría esperar entre "parsear bytes de un formato binario no confiable desde cero" y "operar sobre algo que otro componente ya validó", y es agradable encontrar que el código se comporta como la arquitectura predice.

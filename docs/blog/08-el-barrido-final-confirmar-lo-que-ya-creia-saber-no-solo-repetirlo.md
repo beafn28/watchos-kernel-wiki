@@ -1,5 +1,7 @@
 ## Barrido final de verificación (núcleo original)
 
+*El detalle técnico completo está en [§3.16 del whitepaper](../paper/sec3/sec3-021-3-16-barrido-final-individual-sobre-amfi-sandbox-y-las-funciones-media.md).*
+
 Antes de dar esto por cerrado, volví sobre dos afirmaciones que había hecho sin la misma verificación cruda que el resto del texto: "AMFI no usa trap-on-overflow" y "sandbox tampoco" eran, hasta este punto, conclusiones por ausencia (no lo encontré en lo que miré), no resultados de una búsqueda exhaustiva de bytes sobre el binario entero.
 
 Lo hice bien esta vez: busqué el patrón de bytes exacto de la instrucción `UDF` en los binarios completos de ambos kexts. En los dos aparecieron un par de coincidencias. En los dos casos, al desensamblar el contexto real alrededor, resultaron ser relleno de alineación entre funciones, no código alcanzable desde ningún flujo de control. El resultado se mantiene, pero ahora es una comprobación, no una ausencia.

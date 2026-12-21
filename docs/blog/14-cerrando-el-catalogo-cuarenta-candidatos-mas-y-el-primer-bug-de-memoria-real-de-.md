@@ -1,5 +1,7 @@
 ## Cierre del catálogo y `KDIURL` (bug de memoria)
 
+*Versión técnica de referencia: [§3.52.5](../paper/sec83/sec83-005-3-52-5-ioacceleratorfamily2-cadena-de-validacion-de-tokens-gpu-confirm.md) (`IOAcceleratorFamily2`), [§3.52.6](../paper/sec83/sec83-006-3-52-6-iohidfamily-4-tablas-de-dispatch-localizadas-por-codigo-un-cand.md) (`IOHIDFamily`), [§3.52.7](../paper/sec83/sec83-007-3-52-7-applearmplatform-registro-de-userclient-gateado-por-propiedad-d.md) (`AppleARMPlatform`) y [§3.52.14](../paper/sec83/sec83-013-3-52-14-diskimages-kdiurl-confirmado-un-over-read-de-heap-de-1-byte-en.md) (`KDIURL`, el bug de memoria).*
+
 ### la GPU vista desde userspace: fences, y una clase mal nombrada
 
 Seguí tirando de ese mismo hilo, intento tras intento, hasta agotarlo del todo. De una tanda de diez kexts más, el candidato que subió directo a lo alto de la lista fue `IOAcceleratorFamily2`, la contraparte de userspace de la GPU que ya había mirado por el lado del driver. Es, en cualquier otro dispositivo de Apple, el tipo exacto de superficie que ha dado corrupción de memoria real: parsing de comandos y fences de GPU que llegan desde fuera del kernel. Fui a por ella esperando encontrar algo.

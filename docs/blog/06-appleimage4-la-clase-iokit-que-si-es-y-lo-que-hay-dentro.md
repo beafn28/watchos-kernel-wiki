@@ -1,5 +1,7 @@
 ## `AppleImage4`: parser IMG4 y UserClient
 
+*El detalle técnico completo de este capítulo está repartido entre [§3.6](../paper/sec3/sec3-009-3-6-ingenieria-inversa-de-codigo-real-dentro-de-appleimage4-kext-el-ha.md), [§3.7](../paper/sec3/sec3-010-3-7-reconstruccion-del-flujo-de-control-real-la-ruta-exacta-que-lee-el.md) y [§3.8](../paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md) del whitepaper.*
+
 ### dos clases C++ reales, confirmadas por el constructor, no por un string suelto
 
 A diferencia de CoreTrust, `AppleImage4` sí tiene `__mod_init_func`: dos punteros a constructores estáticos de C++. Los decompilé con Ghidra forzando el registro de contexto `TMode` (Thumb) manualmente, porque al crear la función directamente Ghidra la interpretó en modo ARM de 32 bits puro y el resultado era basura, y resultaron ser llamadas reales al constructor `OSMetaClass::OSMetaClass(this, className, superClass, classSize)`:

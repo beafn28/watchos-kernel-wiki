@@ -1,5 +1,7 @@
 ## `CoreTrust`: parser CMS/X.509
 
+*El detalle técnico completo de este capítulo está en [§3.5 del whitepaper](../paper/sec3/sec3-008-3-5-ingenieria-inversa-de-codigo-real-dentro-de-coretrust-kext-watchos.md).*
+
 Primera cosa que confirma el propio binario: CoreTrust no tiene sección `__mod_init_func`. No es una clase C++/IOKit: es código de kernel en C plano, sin registro en el sistema de metaclases. Es la primera asimetría arquitectónica real frente a `AppleImage4`, que sí lo es, y vuelve más adelante.
 
 ### la función de entrada y el patrón que se repite nueve veces
