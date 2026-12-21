@@ -74,7 +74,7 @@ No se afirma que `0x80614054` sea exactamente `X509CertificateParseImplicit` sin
 
 **Hallazgo 9: dos OIDs de Apple no documentados públicamente, extraídos y decodificados de la segunda función más grande del binario (`0x80613204`, 1938 bytes):** esta función recorre en bucle las extensiones X.509 del certificado (`SEQUENCE OF Extension`), extrayendo el OID de cada una (longitud exactamente 9 bytes) y comparándolo contra 5 constantes hardcodeadas vía el mismo comparador tipo `memcmp` ya identificado (`thunk_EXT_FUN_800ea7e8`).
 
-Se resolvieron a mano las direcciones reales de esas constantes (mismo método de [§3.5](sec3-008-3-5-ingenieria-inversa-de-codigo-real-dentro-de-coretrust-kext-watchos.md): `ldr [pc,#imm]` + `add pc`, verificado instrucción a instrucción porque Ghidra calculó mal la aritmética PIC aquí igual que en otros puntos de este trabajo) y se decodificaron los bytes DER como object identifier. Dos de los cinco se decodificaron limpiamente:
+Se resolvieron a mano las direcciones reales de esas constantes (mismo método ya usado más arriba en esta misma sección: `ldr [pc,#imm]` + `add pc`, verificado instrucción a instrucción porque Ghidra calculó mal la aritmética PIC aquí igual que en otros puntos de este trabajo) y se decodificaron los bytes DER como object identifier. Dos de los cinco se decodificaron limpiamente:
 
 - `1.2.840.113635.100.9.1`
 - `1.2.840.113635.100.9.2`

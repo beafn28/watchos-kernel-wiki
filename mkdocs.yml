@@ -61,7 +61,7 @@ nav:
   - '2. Hallazgos: cadena de arranque': paper/05-2-hallazgos-cadena-de-arranque.md
   - 3. Hallazgo central (índice de kexts, 59 subsecciones):
     - '3. Hallazgo central: evolución de componentes de seguridad del kernel (2017 → 2020)': paper/sec3/sec3-00-index.md
-    - '3.0 Resolución temporal de tres puntos (actualización: se añadió un punto intermedio)': paper/sec3/sec3-001-3-0-resolucion-temporal-de-tres-puntos-actualizacion-se-anadio-un-punt.md
+    - 3.0 Resolución temporal con tres puntos de referencia: paper/sec3/sec3-001-3-0-resolucion-temporal-de-tres-puntos-actualizacion-se-anadio-un-punt.md
     - ? '3.0.1 Cuarto punto temporal: watchOS 4.0 (sept. 2017, build 15R372, SHA-256 `32da4813838d178bbdbfd214f75050ba3f60b274612d19ca9cbd7c83f6a04589`)'
       : paper/sec3/sec3-002-3-0-1-cuarto-punto-temporal-watchos-4-0-sept-2017-build-15r372-sha-256.md
     - ? '3.0.2 Quinto punto temporal: watchOS 4.3 (marzo 2018, build 15T212, SHA-256 `6ba82616f90bb3a972c2d249e32a0312ed0ffb485d3333a4a46e983ae1dab627`)'
