@@ -75,9 +75,9 @@ Ninguno confirmado como vulnerabilidad explotable. Todos pendientes de dispositi
 ```mermaid
 graph TD
     direction LR
-    classDef open fill:#7f1d1d,color:#fff,stroke:#f87171;
-    classDef closed fill:#14532d,color:#fff,stroke:#4ade80;
-    classDef mem fill:#78350f,color:#fff,stroke:#fbbf24;
+    classDef open fill:#fecaca,color:#450a0a,stroke:#b91c1c,stroke-width:2px;
+    classDef closed fill:#bbf7d0,color:#052e16,stroke:#15803d,stroke-width:2px;
+    classDef mem fill:#fde68a,color:#451a03,stroke:#b45309,stroke-width:2px;
 
     AUTH["AppleAuthCP<br/>bcopy sin clamp"]:::open
     MUX["usbmux<br/>asimetría handleMuxTCPInput"]:::open

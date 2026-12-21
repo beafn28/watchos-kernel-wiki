@@ -1,4 +1,4 @@
-### 3.8 Los certificados raíz reales embebidos en `AppleImage4` — incluida una CA de test en un build de release
+### 3.8 Los certificados raíz reales embebidos en `AppleImage4`, incluida una CA de test en un build de release
 
 #### Los cuatro certificados reales
 
