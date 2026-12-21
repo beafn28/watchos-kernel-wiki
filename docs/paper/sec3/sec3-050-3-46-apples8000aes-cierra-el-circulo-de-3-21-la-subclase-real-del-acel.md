@@ -1,4 +1,4 @@
-### 3.46 `AppleS8000AES`: la subclase real del acelerador AES de [§3.21](sec3-025-3-21-iocryptoacceleratorfamily-aceleracion-criptografica-por-hardware-.md)
+### 3.46 `AppleS8000AES`: la subclase real del acelerador AES de §3.21
 
 `AppleS8000AES` (versión real `AppleS8000-106`, confirmada por path de build) confirma `AppleS8000AESAccelerator` con `virtual IOReturn AppleS8000AESAccelerator::performAESQuantum(IOAESAcceleratorCommand *)` — **exactamente el override que `IOCryptoAcceleratorFamily` ([§3.21](sec3-025-3-21-iocryptoacceleratorfamily-aceleracion-criptografica-por-hardware-.md)) exigía a una subclase concreta, nunca localizada hasta ahora**. Es implementación de hardware real, no glue: mapea memoria de dispositivo física/virtual, configura DMA con bounce buffers de IV, maneja interrupciones vía `IOCommandGate`, y tiene lógica real de selección/validación de claves (`_keySelectionForHandle`, `_isKeyDisabled`, políticas "wrapped key"/"LegacySKG"/"descrambler"). Numerosos `REQUIRE` cubren casi cada paso del camino de DMA y claves. Sin `UserClient` ni entitlement propio — solo alcanzable vía el framework base ya documentado.
 

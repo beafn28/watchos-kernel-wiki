@@ -1,4 +1,4 @@
-### 3.7.1 Actualización importante: Ghidra confirma todo el análisis manual de [§3.7](sec3-010-3-7-reconstruccion-del-flujo-de-control-real-la-ruta-exacta-que-lee-el.md), y añade detalles nuevos
+### 3.7.1 Actualización importante: Ghidra confirma todo el análisis manual de §3.7, y añade detalles nuevos
 
 Antes de dar por cerrada esta pista (ver intento de localizar la vtable más abajo), se instaló y usó **Ghidra 11.4.2 en modo headless** (`analyzeHeadless`, ya disponible vía Homebrew en esta máquina) para decompilar la función de entrada completa (`0x80dfdf14`) con su decompilador real — una herramienta con soporte nativo de ABI de C++, a diferencia del desensamblado manual usado hasta ahora. El resultado fue pseudo-C limpio que **confirma punto por punto** todo lo que se había reconstruido a mano en [§3.7](sec3-010-3-7-reconstruccion-del-flujo-de-control-real-la-ruta-exacta-que-lee-el.md), y añade tres detalles concretos nuevos que el desensamblado manual no había podido resolver:
 

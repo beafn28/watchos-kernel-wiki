@@ -69,8 +69,7 @@ nav:
     - '3.6 Ingeniería inversa de código real: dentro de `AppleImage4.kext`': paper/sec3/sec3-009-3-6-ingenieria-inversa-de-codigo-real-dentro-de-appleimage4-kext-el-ha.md
     - '3.7 Reconstrucción del flujo de control real: la ruta exacta que lee el ApNonce': paper/sec3/sec3-010-3-7-reconstruccion-del-flujo-de-control-real-la-ruta-exacta-que-lee-el.md
     - 3.8 Los certificados raíz reales embebidos en `AppleImage4` — incluida una CA de test en un build de release: paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md
-    - ? '3.7.1 Actualización importante: Ghidra confirma todo el análisis manual de [§3.7](sec3-010-3-7-reconstruccion-del-flujo-de-control-real-la-ruta-exacta-que-lee-el.md), y añade detalles nuevos'
-      : paper/sec3/sec3-012-3-7-1-actualizacion-importante-ghidra-confirma-todo-el-analisis-manual.md
+    - '3.7.1 Actualización importante: Ghidra confirma todo el análisis manual de §3.7, y añade detalles nuevos': paper/sec3/sec3-012-3-7-1-actualizacion-importante-ghidra-confirma-todo-el-analisis-manual.md
     - '3.7.2 Intento de localizar la vtable real del despacho `+0x88` — resultado: no concluyente': paper/sec3/sec3-013-3-7-2-intento-de-localizar-la-vtable-real-del-despacho-0x88-resultado-.md
     - '3.9 AMFI y sandbox (watchOS 6.3): versiones exactas de código fuente confirmadas por string, mismo método': paper/sec3/sec3-014-3-9-amfi-y-sandbox-watchos-6-3-versiones-exactas-de-codigo-fuente-conf.md
     - 3.10 Clasificación formal de los hallazgos del núcleo original (4 kexts): paper/sec3/sec3-015-3-10-clasificacion-formal-de-los-hallazgos-del-nucleo-original-4-kexts.md
@@ -115,8 +114,7 @@ nav:
       : paper/sec3/sec3-047-3-43-ioavdisplaymemoryuserclient-tabla-de-dispatch-de-16-entradas-4-se.md
     - '3.44 `AGXGX2` (GPU): validación real confirmada en la ruta de comandos, con un dispatch indirecto sin resolver': paper/sec3/sec3-048-3-44-agxgx2-gpu-validacion-real-confirmada-en-la-ruta-de-comandos-con-.md
     - '3.45 Triage final exhaustivo del catálogo completo: 10 candidatos priorizados sobre los ~100 kexts restantes': paper/sec3/sec3-049-3-45-triage-final-exhaustivo-del-catalogo-completo-10-candidatos-prior.md
-    - ? '3.46 `AppleS8000AES`: la subclase real del acelerador AES de [§3.21](sec3-025-3-21-iocryptoacceleratorfamily-aceleracion-criptografica-por-hardware-.md)'
-      : paper/sec3/sec3-050-3-46-apples8000aes-cierra-el-circulo-de-3-21-la-subclase-real-del-acel.md
+    - '3.46 `AppleS8000AES`: la subclase real del acelerador AES de §3.21': paper/sec3/sec3-050-3-46-apples8000aes-cierra-el-circulo-de-3-21-la-subclase-real-del-acel.md
     - ? '3.47 `AppleTriStar`: el controlador físico del conector, activo y no vestigial — pero sin conexión directa con la autenticación MFi'
       : paper/sec3/sec3-051-3-47-appletristar-el-controlador-fisico-del-conector-activo-y-no-vesti.md
     - '3.48 `AppleM68Buttons`: quinto y último intento de la Digital Crown — conclusión consolidada': paper/sec3/sec3-052-3-48-applem68buttons-quinto-y-ultimo-intento-de-la-digital-crown-concl.md
@@ -133,13 +131,11 @@ nav:
   - 6.1 Catálogo de entitlements privados relacionados con salud/sensores/Bluetooth (watchOS 6.3): paper/10-6-1-catalogo-de-entitlements-privados-relacionados-con-salud-sensores-bluetooth-.md
   - 6.2 Los kexts de hardware detrás de esos entitlements: paper/11-6-2-los-kexts-de-hardware-detras-de-esos-entitlements-por-primera-vez-con-eviden.md
   - 7. Cultura interna (sin impacto de seguridad): paper/12-7-curiosidades-de-cultura-interna-sin-impacto-de-seguridad-valor-narrativo.md
-  - 8. Trabajo pendiente real (no resuelto en esta sesión): paper/13-8-trabajo-pendiente-real-no-resuelto-en-esta-sesion.md
+  - 8. Trabajo pendiente real (no resuelto en este análisis): paper/13-8-trabajo-pendiente-real-no-resuelto-en-esta-sesion.md
   - 8.1 CVE-2020-27951 (sin writeup público): paper/14-8-1-pista-de-investigacion-novedosa-cve-2020-27951-sin-writeup-publico.md
   - '8.2 Resultado del diff 6.2.9 vs 6.3: localización negativa': paper/15-8-2-resultado-del-diff-6-2-9-vs-6-3-localizacion-negativa-pero-informativa.md
   - 8.3 Trabajo pendiente de la fase de catálogo (27 subsecciones):
-    - ? 8.3 Trabajo pendiente de la fase de catálogo ([§3.18](../sec3/sec3-023-3-18-com-apple-kec-corecrypto-analizado-directamente-por-primera-vez-n.md) en adelante) — consolidado, para no repetirlo más
-        adelante
-      : paper/sec83/sec83-00-index.md
+    - 8.3 Trabajo pendiente de la fase de catálogo (§3.18 en adelante) — consolidado, para no repetirlo más adelante: paper/sec83/sec83-00-index.md
     - '3.52.1.1 `IOSurfaceRootUserClient`: tabla de 44 selectores localizada, validación real confirmada en los de mayor riesgo': paper/sec83/sec83-001-3-52-1-1-iosurfacerootuserclient-tabla-de-44-selectores-localizada-val.md
     - ? '3.52.2 `AppleJPEGDriver`: las strings de overflow son logging a posteriori, no un check preventivo — candidato sin confirmar'
       : paper/sec83/sec83-002-3-52-2-applejpegdriver-las-strings-de-overflow-son-logging-a-posterior.md
@@ -150,7 +146,7 @@ nav:
     - '3.52.6 `IOHIDFamily`: 4 tablas de dispatch localizadas por código, un candidato de tamaño de asignación sin tope visible': paper/sec83/sec83-006-3-52-6-iohidfamily-4-tablas-de-dispatch-localizadas-por-codigo-un-cand.md
     - ? '3.52.7 `AppleARMPlatform`: registro de UserClient gateado por propiedad de depuración, y un candidato de mapeo de memoria física sin validación de rango visible'
       : paper/sec83/sec83-007-3-52-7-applearmplatform-registro-de-userclient-gateado-por-propiedad-d.md
-    - ? '3.52.9 `CoreAnalyticsFamily`, `IOCECFamily`, `IOReportFamily`: reversing real sobre los tres candidatos recuperados en [§3.52.1](../sec3/sec3-058-3-52-1-segunda-ronda-de-verificacion-de-calidad-la-subestimacion-es-si.md)'
+    - ? '3.52.9 `CoreAnalyticsFamily`, `IOCECFamily`, `IOReportFamily`: reversing real sobre los tres candidatos recuperados en §3.52.1'
       : paper/sec83/sec83-008-3-52-9-coreanalyticsfamily-iocecfamily-ioreportfamily-reversing-real-s.md
     - '3.52.10 `LightweightVolumeManager` e `IOUSBDeviceFamily`: validación real confirmada, una hipótesis corregida': paper/sec83/sec83-009-3-52-10-lightweightvolumemanager-e-iousbdevicefamily-validacion-real-c.md
     - '3.52.11 `IOAudioCodecs`/`IOAudio2Family`: parser de bitstream validado, una ventana de 8 bytes sin confirmar': paper/sec83/sec83-010-3-52-11-ioaudiocodecs-ioaudio2family-parser-de-bitstream-validado-una-.md
@@ -180,8 +176,7 @@ nav:
       : paper/sec83/sec83-023-3-52-24-com-apple-filesystems-hfs-kext-y-com-apple-driver-usb-networki.md
     - ? '3.52.25 Auditoría de cobertura real: 35 kexts tenían solo verificación por strings o ninguna mención — primer tercio decompilado función por función'
       : paper/sec83/sec83-024-3-52-25-auditoria-de-cobertura-real-35-kexts-tenian-solo-verificacion-.md
-    - ? 3.52.28 Índice de "cómo funciona" individual del resto del catálogo (consolidado desde [§3.52.18](sec83-017-3-52-18-barrido-de-profundidad-total-del-catalogo-segundo-lote-de-10-k.md)-27, sin investigación
-        nueva)
+    - ? 3.52.28 Índice de "cómo funciona" individual del resto del catálogo (consolidado desde §3.52.18-27, sin investigación nueva)
       : paper/sec83/sec83-025-3-52-28-indice-de-como-funciona-individual-del-resto-del-catalogo-cons.md
     - '3.52.29 Cierre de cobertura: los 9 kexts del catálogo sin "Cómo funciona internamente" dedicado': paper/sec83/sec83-026-3-52-29-cierre-de-cobertura-los-9-kexts-del-catalogo-sin-como-funciona.md
   - 9. Referencias verificadas (related work): paper/17-9-referencias-verificadas-related-work.md

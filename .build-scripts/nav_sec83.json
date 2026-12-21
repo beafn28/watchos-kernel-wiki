@@ -1,6 +1,6 @@
 [
   [
-    "8.3 Trabajo pendiente de la fase de catálogo ([§3.18](../sec3/sec3-023-3-18-com-apple-kec-corecrypto-analizado-directamente-por-primera-vez-n.md) en adelante) — consolidado, para no repetirlo más adelante",
+    "8.3 Trabajo pendiente de la fase de catálogo (§3.18 en adelante) — consolidado, para no repetirlo más adelante",
     "paper/sec83/sec83-00-index.md"
   ],
   [
@@ -32,7 +32,7 @@
     "paper/sec83/sec83-007-3-52-7-applearmplatform-registro-de-userclient-gateado-por-propiedad-d.md"
   ],
   [
-    "3.52.9 `CoreAnalyticsFamily`, `IOCECFamily`, `IOReportFamily`: reversing real sobre los tres candidatos recuperados en [§3.52.1](../sec3/sec3-058-3-52-1-segunda-ronda-de-verificacion-de-calidad-la-subestimacion-es-si.md)",
+    "3.52.9 `CoreAnalyticsFamily`, `IOCECFamily`, `IOReportFamily`: reversing real sobre los tres candidatos recuperados en §3.52.1",
     "paper/sec83/sec83-008-3-52-9-coreanalyticsfamily-iocecfamily-ioreportfamily-reversing-real-s.md"
   ],
   [
@@ -100,7 +100,7 @@
     "paper/sec83/sec83-024-3-52-25-auditoria-de-cobertura-real-35-kexts-tenian-solo-verificacion-.md"
   ],
   [
-    "3.52.28 Índice de \"cómo funciona\" individual del resto del catálogo (consolidado desde [§3.52.18](sec83-017-3-52-18-barrido-de-profundidad-total-del-catalogo-segundo-lote-de-10-k.md)-27, sin investigación nueva)",
+    "3.52.28 Índice de \"cómo funciona\" individual del resto del catálogo (consolidado desde §3.52.18-27, sin investigación nueva)",
     "paper/sec83/sec83-025-3-52-28-indice-de-como-funciona-individual-del-resto-del-catalogo-cons.md"
   ],
   [

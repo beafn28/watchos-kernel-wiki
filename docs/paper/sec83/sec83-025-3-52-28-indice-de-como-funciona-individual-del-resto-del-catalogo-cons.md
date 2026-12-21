@@ -1,4 +1,4 @@
-### 3.52.28 Índice de "cómo funciona" individual del resto del catálogo (consolidado desde [§3.52.18](sec83-017-3-52-18-barrido-de-profundidad-total-del-catalogo-segundo-lote-de-10-k.md)-27, sin investigación nueva)
+### 3.52.28 Índice de "cómo funciona" individual del resto del catálogo (consolidado desde §3.52.18-27, sin investigación nueva)
 
 Esta subsección no aporta reversing nuevo: reformatea en mini-párrafos individuales, uno por kext, la prosa por tandas ya escrita en [§3.52.18](sec83-017-3-52-18-barrido-de-profundidad-total-del-catalogo-segundo-lote-de-10-k.md)-25 (incluidos los dos grupos que el propio texto referencia internamente como §3.52.26 y §3.52.27), de modo que cada uno de los ~114 kexts restantes del catálogo de 162 tenga su propio rótulo "Cómo funciona internamente" trazable, igual que los ~48 componentes mayores ya cubiertos antes en el documento.
 

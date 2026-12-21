@@ -48,7 +48,7 @@
     "paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md"
   ],
   [
-    "3.7.1 Actualización importante: Ghidra confirma todo el análisis manual de [§3.7](sec3-010-3-7-reconstruccion-del-flujo-de-control-real-la-ruta-exacta-que-lee-el.md), y añade detalles nuevos",
+    "3.7.1 Actualización importante: Ghidra confirma todo el análisis manual de §3.7, y añade detalles nuevos",
     "paper/sec3/sec3-012-3-7-1-actualizacion-importante-ghidra-confirma-todo-el-analisis-manual.md"
   ],
   [
@@ -200,7 +200,7 @@
     "paper/sec3/sec3-049-3-45-triage-final-exhaustivo-del-catalogo-completo-10-candidatos-prior.md"
   ],
   [
-    "3.46 `AppleS8000AES`: la subclase real del acelerador AES de [§3.21](sec3-025-3-21-iocryptoacceleratorfamily-aceleracion-criptografica-por-hardware-.md)",
+    "3.46 `AppleS8000AES`: la subclase real del acelerador AES de §3.21",
     "paper/sec3/sec3-050-3-46-apples8000aes-cierra-el-circulo-de-3-21-la-subclase-real-del-acel.md"
   ],
   [

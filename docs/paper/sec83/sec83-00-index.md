@@ -1,4 +1,4 @@
-## 8.3 Trabajo pendiente de la fase de catálogo ([§3.18](../sec3/sec3-023-3-18-com-apple-kec-corecrypto-analizado-directamente-por-primera-vez-n.md) en adelante) — consolidado, para no repetirlo más adelante
+## 8.3 Trabajo pendiente de la fase de catálogo (§3.18 en adelante) — consolidado, para no repetirlo más adelante
 
 *Ver también: [Mapa de arquitectura](../../architecture.md) — el grafo "Estado de los candidatos de seguridad abiertos" resume visualmente buena parte de lo que se detalla subsección por subsección aquí.*
 
