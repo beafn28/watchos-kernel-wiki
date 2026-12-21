@@ -195,7 +195,7 @@ nav:
   - Bluetooth, sensores y `corecrypto`: blog/09-lo-que-hay-fuera-de-los-cuatro-kexts-principales-bluetooth-sensores-y-por-fin-co.md
   - Notas adicionales sin impacto de seguridad: blog/10-cosas-que-me-han-parecido-interesantes-sin-mas-pretension.md
   - Capturas de Ghidra (grupo 1): blog/11-capturas-reales.md
-  - Capturas de Ghidra (grupo 2) — catálogo ampliado: blog/12-segunda-tanda-de-capturas-el-catalogo-ampliado-lwvm-healthdaemon-y-el-nucleo-del.md
+  - 'Capturas de Ghidra (grupo 2): catálogo ampliado': blog/12-segunda-tanda-de-capturas-el-catalogo-ampliado-lwvm-healthdaemon-y-el-nucleo-del.md
   - Barrido del catálogo completo: blog/13-ampliando-el-radio-el-resto-del-catalogo-y-el-hallazgo-que-no-esperaba.md
   - Cierre del catálogo y `KDIURL` (bug de memoria): blog/14-cerrando-el-catalogo-cuarenta-candidatos-mas-y-el-primer-bug-de-memoria-real-de-.md
   - Correcciones y cierres pendientes: blog/15-cerrando-los-hilos-que-quedaron-sueltos.md

@@ -1,4 +1,4 @@
-## Capturas de Ghidra (grupo 2) — catálogo ampliado
+## Capturas de Ghidra (grupo 2): catálogo ampliado
 
 Las cuarenta y una imágenes de este bloque corresponden a los hallazgos descritos en el resto de este texto, a partir de aquí. Igual que las anteriores, son capturas reales de pantalla sobre Ghidra con cada binario importado y analizado. Tres de ellas (LwVM, HealthDaemon/NanoHealthDaemon y el propio kernelcache para `_IOMalloc`/`_kalloc`) requirieron re-extraer el binario correspondiente directamente del kernelcache o del dyld shared cache, porque el `.bin` aislado que había usado en el análisis original ya no existía en disco.
 
@@ -102,25 +102,25 @@ Esa tarde dejé pendiente, por tiempo, encontrar la tabla de despacho real del c
 
 Lo que hay detrás de esas dos capturas: `AppleJPEGDriver` expone el bloque de hardware dedicado a codificar/decodificar JPEG, despachado por el convenio antiguo de IOKit hacia los métodos públicos de arrancar/parar decodificación y codificación. Antes de tocar DMA, funciones de preparación validan en software la alineación y el tamaño de los buffers que entrega el cliente; la operación física la ejecuta otra clase vía una llamada resuelta por vtable que vive fuera de este kext, en el mecanismo genérico del kernel.
 
-**`IOAVDisplayMemoryUserClient`: la tabla de dispatch de dieciséis entradas:**
+**`IOAVDisplayMemoryUserClient`: la tabla de dispatch de dieciséis entradas:** cubierta en [§3.43](../paper/sec3/sec3-047-3-43-ioavdisplaymemoryuserclient-tabla-de-dispatch-de-16-entradas-4-se.md), con 4 selectores de validación real confirmada y el resto delegando al framework.
 
 ![la tabla `IOExternalMethodDispatch` real, con sus punteros de función ya resueltos a direcciones de código](../assets/img/ghidra_real_ioavfamily_dispatch_table.png)
 
-**El patrón de resolución PC-relativa, visto en `IOHIDFamily`:**
+**El patrón de resolución PC-relativa, visto en `IOHIDFamily`:** mismo kext de [§3.52.6](../paper/sec83/sec83-006-3-52-6-iohidfamily-4-tablas-de-dispatch-localizadas-por-codigo-un-cand.md), con 4 tablas de dispatch localizadas por código.
 
 ![`ldr r1,[literal]` + `add r1,pc` resolviendo una dirección real de `__DATA`, el mismo patrón usado en todo este trabajo para desofuscar accesos PIC](../assets/img/ghidra_real_iohidfamily_pcrelative_literal.png)
 
-**El último hilo abierto de `LightweightVolumeManager`, recuperado del kernelcache:**
+**El último hilo abierto de `LightweightVolumeManager`, recuperado del kernelcache:** validación real confirmada en [§3.52.10](../paper/sec83/sec83-009-3-52-10-lightweightvolumemanager-e-iousbdevicefamily-validacion-real-c.md); el chequeo de límite de partición ocurre antes de escribir cualquier offset.
 
 ![las nueve clases reales de LwVM, con sus strings de nombre y el string `"com.apple.private.storage.revoke-access"`](../assets/img/ghidra_real_lwvm_class_strings_table.png)
 
 ![la función real `"crosses partition boundary"`, con el clamp-antes-de-escribir confirmado por decompilación](../assets/img/ghidra_real_lwvm_partition_boundary_check.png)
 
-**`AppleFirmwareUpdateKext`: el boot-arg que salta la validación completa de firmware:**
+**`AppleFirmwareUpdateKext`: el boot-arg que salta la validación completa de firmware:** candidato gateado documentado en [§3.49.1](../paper/sec3/sec3-055-3-49-1-applefirmwareupdatekext-un-bypass-real-de-validacion-de-firmwar.md), sin confirmar en producción.
 
 ![la función real que comprueba `skipFWValidation` y retorna éxito sin validar nada si el boot-arg está presente](../assets/img/ghidra_real_firmwareupdatekext_skipfwvalidation.png)
 
-**El núcleo del kernel (`kernelcache` completo): `_IOMalloc` y `_kalloc` comparten el mismo allocator, y el panic de overflow es real:**
+**El núcleo del kernel (`kernelcache` completo): `_IOMalloc` y `_kalloc` comparten el mismo allocator, y el panic de overflow es real:** esto es lo que acota un tamaño cercano al máximo de 32 bits a denegación de servicio por diseño, no a corrupción de memoria, cada vez que un selector de este catálogo pasa un tamaño sin validar al allocator genérico del kernel.
 
 ![`_IOMalloc`, función real y exportada, llamando a la función estática compartida del allocator](../assets/img/ghidra_real_kernelbase_iomalloc_real.png)
 
@@ -128,11 +128,11 @@ Lo que hay detrás de esas dos capturas: `AppleJPEGDriver` expone el bloque de h
 
 ![el núcleo del allocator compartido, con 413 referencias cruzadas reales y el `panic("overflow detec...")` explícito antes de cualquier redondeo a página](../assets/img/ghidra_real_kernelbase_shared_allocator_core.png)
 
-**`LwVMUserClient` y la clase hermana del driver táctil, el vtable del superclass confirmado byte a byte:**
+**`LwVMUserClient` y la clase hermana del driver táctil, el vtable del superclass confirmado byte a byte:** confirma, dentro del mismo [§3.52.10](../paper/sec83/sec83-009-3-52-10-lightweightvolumemanager-e-iousbdevicefamily-validacion-real-c.md), que `AppleLisaHIDEventDriver` extiende `IOHIDEventDriver` tal y como ya se había deducido por nombre.
 
 ![los bytes crudos `b8 cc 6e 80` del slot de superclase, LE = `0x806eccb8`, el puntero real a `IOHIDEventDriver`](../assets/img/ghidra_real_lisahideventdriver_vtable_superclass.png)
 
-**ECG, el hilo tratado con más cuidado que ningún otro:**
+**ECG, el hilo tratado con más cuidado que ningún otro:** el relato completo de por qué este hallazgo se trató con un cuidado distinto al resto, al tocar datos de salud reales, está en el capítulo siguiente, [«El hilo que traté con más cuidado que ningún otro»](18-el-hilo-que-trato-con-mas-cuidado-que-ningun-otro-ecg.md).
 
 ![`+[HDElectrocardiogramSessionServer_requiredEntitlements]`, función real en la dirección exacta documentada](../assets/img/ghidra_real_healthdaemon_ecg_requiredentitlements.png)
 
