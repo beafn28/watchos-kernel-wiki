@@ -8,7 +8,7 @@
 
 ![el chequeo real `0x44 < uVar25-1` del motor SBPL, justo antes del `switch` de los 69 `filter_id`](../../assets/img/ghidra_real_sandbox_filter_dispatcher_boundscheck.png)
 
-![el switch principal del motor SBPL (7.250 bytes, la función más grande de toda la sesión), con los sub-dispatches anidados sobre los opcodes compuestos](../../assets/img/ghidra_real_sbpl_engine.png)
+![el switch principal del motor SBPL (7.250 bytes, la función más grande de todo este análisis), con los sub-dispatches anidados sobre los opcodes compuestos](../../assets/img/ghidra_real_sbpl_engine.png)
 
 **Comportamiento confirmado de los primeros 9-10 opcodes (de ~69 totales, sin enumerar el resto):** cada uno comprueba primero un campo "tipo de sujeto" en el contexto de evaluación (`param_4+0x7c`, valores vistos: 1, 2, 3, 7) antes de actuar. El motor valida que el operador se aplique al tipo correcto de objeto evaluado antes de ejecutar nada, y si no coincide, vuelve al despacho exterior sin modificar estado.
 

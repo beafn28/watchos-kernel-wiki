@@ -18,11 +18,11 @@ Decompilada completa la cadena de `admissionCheckOfValue` (un wrapper corto que 
 
 Ambos huecos de desensamblado se resolvieron con `otool -tV` y resolución manual del patrón PIC Thumb (ni capstone en frío ni Ghidra lograban desensamblarlos porque no son jumptables irrecuperables, sino código real intercalado con literal-pools que rompen un barrido lineal ingenuo). El primer hueco resultó ser una cadena de funciones diminutas de accesor/constructor, no el cuerpo del dispatcher; esto corrige la hipótesis inicial. El segundo hueco sí contiene la función real de `externalMethod`, que lee los campos del struct de argumentos y delega vía llamada virtual al mecanismo genérico de `IOExternalMethodDispatch` del framework (localizada una entrada real de tabla en `__DATA,__const`, con otras candidatas contiguas mezcladas con direcciones de otro kext, tabla completa no reconstruida, límite honesto). **Conclusión: sí hay validación de tamaño por selector, pero es la genérica del framework IOKit, no un chequeo manual potencialmente vulnerable.**
 
+![la función real que emite `"%s::%s() selector=..."` en `AppleDialogPMU`, localizada tras forzar el desensamblado Thumb sobre el hueco](../../assets/img/ghidra_real_dialogpmu_externalmethod_logging.png)
+
 #### `AppleEmbeddedGPS`: buffer circular validado, dispatcher sin localizar
 
 `UserClient` real confirmado; su función de inserción de datos de interrupción GPS (buffer circular) decompilada completa, con clamp explícito de tamaño antes del `memcpy`, **sin overflow, correcto**. Su dispatcher `externalMethod` no se localizó (sin ese string en el binario, sugiere otro mecanismo de IPC, posiblemente memoria compartida), no explorado hasta aquí.
-
-![la función real que emite `"%s::%s() selector=..."` en `AppleDialogPMU`, localizada tras forzar el desensamblado Thumb sobre el hueco](../../assets/img/ghidra_real_dialogpmu_externalmethod_logging.png)
 
 #### Cómo funciona internamente
 

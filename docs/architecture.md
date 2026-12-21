@@ -21,7 +21,7 @@ graph LR
     click E "../paper/sec3/sec3-021-3-16-barrido-final-individual-sobre-amfi-sandbox-y-las-funciones-media/"
 ```
 
-**Estado**: los cuatro nodos reales (A-D) están decompilados a fondo, con el hallazgo más fuerte de toda la sesión siendo la CA `"img4 test secp256r1 Root Certificate Authority"` embebida en un kext `RELEASE` (ver [§3.8](paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md)). Si esa CA es aceptada en producción real (nodo punteado F) es la pregunta abierta de mayor valor de toda la investigación, sin resolver.
+**Estado**: los cuatro nodos reales (A-D) están decompilados a fondo, con el hallazgo más fuerte de toda la investigación siendo la CA `"img4 test secp256r1 Root Certificate Authority"` embebida en un kext `RELEASE` (ver [§3.8](paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md)). Si esa CA es aceptada en producción real (nodo punteado F) es la pregunta abierta de mayor valor de toda la investigación, sin resolver.
 
 ## 2. Cadena de cifrado de almacenamiento en reposo
 

@@ -29,7 +29,15 @@ Si el boot-arg `skipFWValidation` está presente, la función devuelve éxito si
 
 #### Cierre del pendiente de §3.49: tabla de `AppleMultitouchDeviceUserClient` y cierre de `AppleMultitouchTimestampSyncUC`
 
-**Tabla real de 12 entradas localizada** en `0x8153e434`–`0x8153e554` (dirección base corregida a `0x8153e430`: el valor original tenía 4 bytes de desfase por el campo "target selector" inicial de cada entrada; no cambia ningún análisis de selector ya hecho, ambas lecturas indexan correctamente), stride de 24 bytes (como `FairPlayIOKitUserClient`). De 6 handlers decompilados: selector 1 copia 520 bytes entre buffers tras validar explícitamente que ambos punteros sean no nulos (coincide con `structIn`/`structOut` de la tabla); selector 2, misma forma con un puntero; selectores 0 y 3 son setters simples de estado interno; selectores 5-6 son getters triviales de constante (mismo patrón de "flags de capacidad" de `AppleImage4UserClient`, [§3.12](sec3-018-3-12-segunda-tanda-resolucion-del-oid-pendiente-los-14-llamadores-de-l.md)). **Selector 4 es un sub-dispatcher interno con 10 casos** delegando a offsets de vtable distintos. **El caso 0x11** es un toggle de habilitación/deshabilitación del parser de eventos táctiles: lee un único byte booleano de la entrada y despacha a una de dos llamadas de vtable fijas (`+0x64`/`+0x80`) según el valor, con logging real (`"[AppleMultitouchDeviceUserClient::issueDriverRequest] %s Parser"`). Sin chequeo de bounds porque no hace falta: no indexa array ni copia buffer. Caso cerrado, sin vulnerabilidad.
+**Tabla real de 12 entradas localizada** en `0x8153e434`–`0x8153e554` (dirección base corregida a `0x8153e430`: el valor original tenía 4 bytes de desfase por el campo "target selector" inicial de cada entrada; no cambia ningún análisis de selector ya hecho, ambas lecturas indexan correctamente), stride de 24 bytes (como `FairPlayIOKitUserClient`). De los 12 selectores, 6 handlers decompilados:
+
+- **Selector 0 y 3**: setters simples de estado interno.
+- **Selector 1**: copia 520 bytes entre buffers tras validar explícitamente que ambos punteros sean no nulos (coincide con `structIn`/`structOut` de la tabla).
+- **Selector 2**: misma forma que el 1, con un único puntero.
+- **Selector 4**: sub-dispatcher interno con 10 casos propios, delegando a offsets de vtable distintos. El caso `0x11` es un toggle de habilitación/deshabilitación del parser de eventos táctiles: lee un único byte booleano de la entrada y despacha a una de dos llamadas de vtable fijas (`+0x64`/`+0x80`) según el valor, con logging real (`"[AppleMultitouchDeviceUserClient::issueDriverRequest] %s Parser"`). Sin chequeo de bounds porque no hace falta: no indexa array ni copia buffer.
+- **Selectores 5 y 6**: getters triviales de constante (mismo patrón de "flags de capacidad" de `AppleImage4UserClient`, [§3.12](sec3-018-3-12-segunda-tanda-resolucion-del-oid-pendiente-los-14-llamadores-de-l.md)).
+
+Los 6 decompilados: caso cerrado, sin vulnerabilidad.
 
 **`AMDTimestampSyncMgr` no es un selector de esta tabla**: es una clase `UserClient` separada (`AppleMultitouchTimestampSyncUC`), con su propia tabla de dispatch no localizada en el análisis inicial. Sin hallazgo de vulnerabilidad confirmada en lo auditado.
 
