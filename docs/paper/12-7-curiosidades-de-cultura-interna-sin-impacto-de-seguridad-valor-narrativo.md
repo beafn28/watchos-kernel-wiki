@@ -1,4 +1,4 @@
-## 7. Curiosidades de cultura interna (sin impacto de seguridad, valor narrativo)
+## 7. Cultura interna (sin impacto de seguridad)
 
 - `eightball.apple.com/luna/...`: mensaje de debug interno filtrado a producción, referencia al codename histórico **"Purple"** (proyecto iPhone original) seguía usándose para el subsistema WiFi en 2017, y nombre de wiki interna **"Luna"**.
 - `pdb699.apple.com`: sello de build estándar (`root@hostname...fecha`), confirma convención de nombres de máquinas de build internas.
@@ -9,4 +9,4 @@
 - El catálogo de entitlements privados de watchOS 6.3 incluye entitlements completos de HomeKit y Siri (`com.apple.private.homekit.cameraclips`, `com.apple.private.homekit.siri-audio-connection`, `com.apple.private.alloy.siri.phrasespotter`, entre otros) — funciones que no están expuestas en la UI del Apple Watch de esta época. Consistente con que el framework de declaración de entitlements es compartido entre iOS y watchOS a nivel de build, no con que la función esté necesariamente activa en el reloj; no se verificó si hay código real que los consuma en este análisis.
 - `albert.apple.com/absinthe/session` y `/absinthe/validation` — endpoints internos reales de activación de Apple en el dyld shared cache de watchOS 6.3. "Absinthe" coincide por nombre con una herramienta de jailbreak histórica de iOS 5 (2012) — coincidencia de nombre confirmada, sin relación funcional entre ambas cosas; se anota explícitamente para que no se malinterprete.
 - `artifactory.siri.apple.com/libs-release-local/com/apple/csl/morphun/` — codename interno "morphun" para un componente de la librería Siri (CSL), sin más contexto sobre qué hace.
-- No se encontraron nombres propios de ingenieros identificables en ninguna de las búsquedas de esta sesión, ni fechas/versiones que contradigan la cronología ya establecida en el documento.
+- No se encontraron nombres propios de ingenieros identificables en ninguna de las búsquedas de esta investigación, ni fechas/versiones que contradigan la cronología ya establecida en el documento.

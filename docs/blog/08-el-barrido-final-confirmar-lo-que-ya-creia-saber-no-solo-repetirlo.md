@@ -1,4 +1,4 @@
-## el barrido final: confirmar lo que ya creía saber, no solo repetirlo
+## Barrido final de verificación (núcleo original)
 
 Antes de dar esto por cerrado, volví sobre dos afirmaciones que había hecho sin la misma verificación cruda que el resto del texto — "AMFI no usa trap-on-overflow" y "sandbox tampoco" eran, hasta este punto, conclusiones por ausencia (no lo encontré en lo que miré), no resultados de una búsqueda exhaustiva de bytes sobre el binario entero.
 

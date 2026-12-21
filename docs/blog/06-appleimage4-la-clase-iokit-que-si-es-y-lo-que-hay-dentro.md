@@ -1,4 +1,4 @@
-## AppleImage4: la clase IOKit que sí es, y lo que hay dentro
+## `AppleImage4`: parser IMG4 y UserClient
 
 ### dos clases C++ reales, confirmadas por el constructor, no por un string suelto
 
@@ -242,7 +242,7 @@ Las dos llamadas virtuales del cuerpo del bucle:
 80dfe35a  blx     r2                ; (*fp->+0x4c)(fp, &buffer)
 ```
 
-Y aquí hay algo que no cuadra con lo que diseccioné a mano más arriba, y lo dejo escrito tal cual en vez de forzar que encaje: en el volcado del descriptor de 96 bytes de [§3.8](/paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md), los offsets `+0x44` y `+0x4c` **no eran punteros a función** — `+0x44` era un entero puesto a cero y `+0x4c` apuntaba al descriptor de tipo ("uint32"). Aquí el código los trata como punteros a función reales y los invoca. Las dos lecturas no pueden ser ciertas del mismo struct a la vez. La explicación más consistente que tengo, sin confirmar del todo: `fp` en este bucle no apunta al mismo struct de 96 bytes que diseccioné antes — apunta a una estructura distinta, con ese descriptor embebido o referenciado en otro punto, cuyo layout completo no mapeé. Prefiero dejar la contradicción visible a ajustar uno de los dos análisis para que parezcan coherentes sin estar seguro.
+Y aquí hay algo que no cuadra con lo que diseccioné a mano más arriba, y lo dejo escrito tal cual en vez de forzar que encaje: en el volcado del descriptor de 96 bytes de [§3.8](../paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md), los offsets `+0x44` y `+0x4c` **no eran punteros a función** — `+0x44` era un entero puesto a cero y `+0x4c` apuntaba al descriptor de tipo ("uint32"). Aquí el código los trata como punteros a función reales y los invoca. Las dos lecturas no pueden ser ciertas del mismo struct a la vez. La explicación más consistente que tengo, sin confirmar del todo: `fp` en este bucle no apunta al mismo struct de 96 bytes que diseccioné antes — apunta a una estructura distinta, con ese descriptor embebido o referenciado en otro punto, cuyo layout completo no mapeé. Prefiero dejar la contradicción visible a ajustar uno de los dos análisis para que parezcan coherentes sin estar seguro.
 
 Una de las comparaciones especiales contra un puntero fijo, resuelta:
 
@@ -278,7 +278,7 @@ notAfter=Aug 24 04:19:40 2025 GMT
 
 Autofirmada, nombrada literalmente "test", con diez años de validez, embebida en un binario marcado `RELEASE` — no `DEBUG`, no `DEVELOPMENT` — que se compiló en agosto de 2018 y se distribuyó a dispositivos de usuarios finales reales desde entonces. En el momento de compilación todavía le quedaban siete años de validez por delante.
 
-Hasta ahí, era una curiosidad sin confirmar si el código la usaba de verdad o si era un artefacto muerto del linker. Localicé la estructura interna de la tabla de certificados — son pares `{puntero_inicio, puntero_fin}`, no `{puntero, longitud}` — verificándolo restando ambas direcciones para los cuatro certificados y comparando contra el tamaño real del DER validado por `openssl`: coincide en los cuatro casos con un margen de uno o dos bytes, consistente con padding de alineación. Y después, en una ronda posterior con Ghidra decompilando otra función (`0x80e0165c`, 672 bytes), encontré el código que resuelve ese par exacto de punteros — coincide byte a byte con el par `{inicio, fin}` del certificado "Secure Boot Root CA" — y opera sobre él. No es dato muerto. Se lee.
+Hasta ahí, era una curiosidad sin confirmar si el código la usaba de verdad o si era un artefacto muerto del linker. Localicé la estructura interna de la tabla de certificados — son pares `{puntero_inicio, puntero_fin}`, no `{puntero, longitud}` — verificándolo restando ambas direcciones para los cuatro certificados y comparando contra el tamaño real del DER validado por `openssl`: coincide en los cuatro casos con un margen de uno o dos bytes, consistente con padding de alineación. Y después, al decompilar más tarde con Ghidra otra función (`0x80e0165c`, 672 bytes), encontré el código que resuelve ese par exacto de punteros — coincide byte a byte con el par `{inicio, fin}` del certificado "Secure Boot Root CA" — y opera sobre él. No es dato muerto. Se lee.
 
 Instrucción a instrucción, la resolución es esta:
 
@@ -315,7 +315,7 @@ Todo lo anterior es análisis estático — lectura de bytes, desensamblado, dec
 
 Lo que sí es ejecutable sin el dispositivo físico es el código máquina que ya tengo extraído, de verdad, instrucción por instrucción, en un emulador. Monté un entorno con `unicorn-engine`: mapeo en memoria emulada el `__TEXT` y el `__DATA` reales de `image4_50.bin` en sus direcciones verdaderas, inicializo pila y registros, y dejo correr el Thumb-2 real con hooks en dos direcciones concretas para observar hasta dónde llega la ejecución.
 
-El objetivo fue cerrar una pregunta que había quedado abierta en el análisis estático de [§3.8](/paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md): los dos valores "comodín" (`0xff00` y `0xfe`) de las funciones comparadoras `0x80dfd7f4`/`0x80dfd844` — ¿de verdad hacen que la comparación se dé por buena sin tocar nada más, o solo lo parecía leyendo el salto condicional? Ejecutando el código real con distintos valores de entrada:
+El objetivo fue cerrar una pregunta que había quedado abierta en el análisis estático de [§3.8](../paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md): los dos valores "comodín" (`0xff00` y `0xfe`) de las funciones comparadoras `0x80dfd7f4`/`0x80dfd844` — ¿de verdad hacen que la comparación se dé por buena sin tocar nada más, o solo lo parecía leyendo el salto condicional? Ejecutando el código real con distintos valores de entrada:
 
 ```
 === 0x80dfd7f4 (comodin esperado: 0xff00) ===

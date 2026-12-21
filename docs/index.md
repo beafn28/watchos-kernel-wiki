@@ -3,7 +3,7 @@
 Ingeniería inversa del kernel (XNU) y sus kexts en **watchOS 6.3**, sobre un **Apple Watch Series 2 de 38mm, modelo `Watch2,3`** (chip `S1P`/`T8002`, ARMv7k) propiedad del investigador. Investigación de seguridad autorizada, sin jailbreak, sin dispositivo comprometido — todo el análisis es estático, sobre el kernelcache y los kexts extraídos del firmware público de Apple.
 
 !!! warning "Alcance exacto — léelo antes de citar nada de aquí"
-    Todo lo documentado en esta wiki corresponde a **watchOS 6.3 (build 17U208) en el modelo `Watch2,3`**, salvo que una página diga explícitamente otra build. El catálogo de kexts **no es el mismo** en builds anteriores (158 en watchOS 5.0, menos en 3.2.3/4.0 — ver [§3.2](/paper/sec3/sec3-005-3-2-poda-de-superficie-de-ataque-drivers-eliminados.md)) y **nada de esto se ha verificado en otro modelo** de Apple Watch (Series 1, 3, 4...). Tratar esto como válido para "el Apple Watch" en general, sin matizar versión y modelo, sería inexacto.
+    Todo lo documentado en esta wiki corresponde a **watchOS 6.3 (build 17U208) en el modelo `Watch2,3`**, salvo que una página diga explícitamente otra build. El catálogo de kexts **no es el mismo** en builds anteriores (158 en watchOS 5.0, menos en 3.2.3/4.0 — ver [§3.2](paper/sec3/sec3-005-3-2-poda-de-superficie-de-ataque-drivers-eliminados.md)) y **nada de esto se ha verificado en otro modelo** de Apple Watch (Series 1, 3, 4...). Tratar esto como válido para "el Apple Watch" en general, sin matizar versión y modelo, sería inexacto.
 
 ## Qué hay aquí
 
@@ -19,4 +19,4 @@ Ingeniería inversa del kernel (XNU) y sus kexts en **watchOS 6.3**, sobre un **
 
 ## Ética de la investigación
 
-Ningún hallazgo de esta wiki se presenta como vulnerabilidad confirmada salvo que se diga explícitamente (hay exactamente uno: un over-read de 1 byte de bajo impacto en `KDIURL`, sin alcanzabilidad confirmada desde userspace). Cualquier candidato que llegara a confirmarse como explotable en producción iría primero a Apple Security Bounty — nunca se publicaría aquí como exploit funcional. Ver el detalle completo en [§0](/paper/03-0-etica-de-investigacion-responsible-research.md).
+Ningún hallazgo de esta wiki se presenta como vulnerabilidad confirmada salvo que se diga explícitamente (hay exactamente uno: un over-read de 1 byte de bajo impacto en `KDIURL`, sin alcanzabilidad confirmada desde userspace). Cualquier candidato que llegara a confirmarse como explotable en producción iría primero a Apple Security Bounty — nunca se publicaría aquí como exploit funcional. Ver el detalle completo en [§0](paper/03-0-etica-de-investigacion-responsible-research.md).

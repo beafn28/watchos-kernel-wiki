@@ -1,4 +1,4 @@
-## la ventana de seis meses
+## Cronología: introducción de CoreTrust/AppleImage4 (2017-2018)
 
 Diffeando el catálogo de kexts prelinked entre builds consecutivos — parser propio en Python, porque el XML del `__PRELINK_INFO` usa atributos `ID`/`IDREF` para deduplicar enteros repetidos, y una regex de ventana ingenua da resultados que cambian entre ejecuciones del mismo script sobre el mismo fichero. Lo descubrí porque el mismo script me dio dos versiones distintas de AMFI (`2.0.0` y `1.0.5`) en dos corridas separadas. Reescribí el parser para trackear profundidad de `<dict>`/`</dict>` y verificarlo contra grep manual byte a byte antes de confiar en el resultado.
 

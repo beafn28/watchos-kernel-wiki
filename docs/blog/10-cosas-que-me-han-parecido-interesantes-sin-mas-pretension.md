@@ -1,4 +1,4 @@
-## cosas que me han parecido interesantes, sin más pretensión
+## Notas adicionales sin impacto de seguridad
 
 Esto no tiene impacto de seguridad. Es lo que se encuentra al leer strings durante horas y que vale la pena anotar aunque no vaya a ningún sitio.
 

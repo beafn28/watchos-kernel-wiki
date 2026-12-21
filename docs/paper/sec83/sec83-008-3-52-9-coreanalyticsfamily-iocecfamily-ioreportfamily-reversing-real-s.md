@@ -1,8 +1,8 @@
-### 3.52.9 `CoreAnalyticsFamily`, `IOCECFamily`, `IOReportFamily`: reversing real sobre los tres candidatos recuperados en [§3.52.1](/paper/sec3/sec3-058-3-52-1-segunda-ronda-de-verificacion-de-calidad-la-subestimacion-es-si.md)
+### 3.52.9 `CoreAnalyticsFamily`, `IOCECFamily`, `IOReportFamily`: reversing real sobre los tres candidatos recuperados en [§3.52.1](../sec3/sec3-058-3-52-1-segunda-ronda-de-verificacion-de-calidad-la-subestimacion-es-si.md)
 
 **`CoreAnalyticsUserClient::checkEntitlement`** (entitlement real: `com.apple.iokit.CoreAnalytics.user`) **confirmado como gate duro a nivel de instrucción, no logging decorativo**: devuelve un booleano real, y `initWithTask` nunca llama al constructor de la superclase si falla — retorno inmediato de `false`. `sendDataToUser` (el canal de salida hacia userspace) no se pudo localizar en el grafo de llamadas de este binario pese a decompilar las 32 funciones reales de 77 símbolos totales — la string de su firma tiene cero xrefs de código, posible identical-code-folding del enlazador o código no alcanzado estáticamente; queda explícitamente sin confirmar, no se afirma nada sobre validación de tamaño ahí. Sí se confirmó algo adyacente: la cola interna reserva capacidad fija (16 KB, no derivada de input de userspace) y el método de encolado valida el conteo contra el máximo correctamente.
 
-![la función real que exige `com.apple.iokit.CoreAnalytics.user` antes de construir la clase](/assets/img/ghidra_real_coreanalytics_checkentitlement.png)
+![la función real que exige `com.apple.iokit.CoreAnalytics.user` antes de construir la clase](../../assets/img/ghidra_real_coreanalytics_checkentitlement.png)
 
 **`IOCECUserClient`**: el overflow de cola (`"overflow - queue is full, frame dropped!"`) confirmado como **drop correcto a nivel de instrucción** en ambas funciones de recepción — el log solo se ejecuta cuando el encolado devuelve fallo, y tras loguear cae directo al retorno sin ningún camino alternativo de escritura. El frame fallido vive solo en pila local y se descarta. **Sin hallazgo de vulnerabilidad.**
 

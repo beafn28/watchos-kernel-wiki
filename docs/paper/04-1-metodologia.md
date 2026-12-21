@@ -6,7 +6,7 @@
 | watchOS 4.0 | 15R372 | 2017-09-19 | CDN Apple (secure-appldnld.apple.com) | `32da4813838d178bbdbfd214f75050ba3f60b274612d19ca9cbd7c83f6a04589` |
 | watchOS 4.3 | 15T212 | 2018-03-29 | CDN Apple (secure-appldnld.apple.com) | `6ba82616f90bb3a972c2d249e32a0312ed0ffb485d3333a4a46e983ae1dab627` |
 | watchOS 5.0 | 16R364 | 2018-09-17 | CDN Apple (updates.cdn-apple.com) | `7e8fa49a843dd78b7fb9af8adecf58358a7fe64b3a2d97e01c3888a583afbc0d` |
-| watchOS 5.3.9 *(descartado, ver [§8.1](/paper/14-8-1-pista-de-investigacion-novedosa-cve-2020-27951-sin-writeup-publico.md))* | 16U693 | 2020-11-05 | CDN Apple (updates.cdn-apple.com) | `e73761ef9051cb9d341a6b6af2ccf2161f11c2a418b666f814f760414c6e296d` |
+| watchOS 5.3.9 *(descartado, ver [§8.1](14-8-1-pista-de-investigacion-novedosa-cve-2020-27951-sin-writeup-publico.md))* | 16U693 | 2020-11-05 | CDN Apple (updates.cdn-apple.com) | `e73761ef9051cb9d341a6b6af2ccf2161f11c2a418b666f814f760414c6e296d` |
 | watchOS 6.2.9 | 17U203 | 2020-11-05 | CDN Apple (updates.cdn-apple.com) | `efecad6e0f878aa266a6b2281bd6d0ce34220e085adce40a761d45fd80d44843` |
 | watchOS 6.3 | 17U208 | 2020-12-14 | archive.org (mirror, Apple ya no lo aloja) | `550fc9e9e9105c23f76d3b35b17b509679a12ae766794b8effcc99f11786b9a0` — coincide exacto con appledb.dev |
 

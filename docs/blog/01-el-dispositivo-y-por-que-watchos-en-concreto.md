@@ -1,4 +1,4 @@
-## el dispositivo y por qué watchOS en concreto
+## Alcance: dispositivo, modelo y motivación
 
 `Watch2,3`, Apple Watch Series 2, 38mm, sin celular. Chip S2. La arquitectura del kernelcache de este dispositivo es ARMv7k — 32-bit, Thumb-2 — y usa el formato de prelink monolítico anterior a `MH_FILESET` que llegó con arm64e. Es, en la práctica, el kernelcache más antiguo que queda vivo en cualquier plataforma Apple todavía soportada en 2020, lo cual significa dos cosas: que casi nadie lo ha mirado en comparación con iOS, y que el tooling moderno no siempre lo soporta bien.
 

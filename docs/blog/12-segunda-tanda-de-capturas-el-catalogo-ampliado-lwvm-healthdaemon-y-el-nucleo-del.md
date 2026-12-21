@@ -1,102 +1,102 @@
-## segunda tanda de capturas: el catálogo ampliado, LwVM, HealthDaemon y el núcleo del kernel
+## Capturas de Ghidra (grupo 2) — catálogo ampliado
 
 Las cuarenta y una imágenes de este bloque corresponden a los hallazgos descritos en el resto de este texto, a partir de aquí. Igual que las anteriores, son capturas reales de pantalla sobre Ghidra con cada binario importado y analizado — tres de ellas (LwVM, HealthDaemon/NanoHealthDaemon y el propio kernelcache para `_IOMalloc`/`_kalloc`) requirieron re-extraer el binario correspondiente directamente del kernelcache o del dyld shared cache, porque el `.bin` aislado que había usado en el análisis original ya no existía en disco.
 
 **`IOAcceleratorFamily2`: validación real y la identidad del singleton de la GPU:**
 
-![`validateTokenSize`, función real decompilada, comparando el tamaño del token contra el mínimo exigido por el llamador](/assets/img/ghidra_real_ioaccel2_validatetokensize.png)
+![`validateTokenSize`, función real decompilada, comparando el tamaño del token contra el mínimo exigido por el llamador](../assets/img/ghidra_real_ioaccel2_validatetokensize.png)
 
-![el GOT slot real de AGXGX2 (`0x8140d368`) resolviendo a `0x813be35c`, dentro de `IOAcceleratorFamily2`](/assets/img/ghidra_real_agxgx2_got_slot_ioaccelfamily2.png)
+![el GOT slot real de AGXGX2 (`0x8140d368`) resolviendo a `0x813be35c`, dentro de `IOAcceleratorFamily2`](../assets/img/ghidra_real_agxgx2_got_slot_ioaccelfamily2.png)
 
-![offset-to-top en cero de la vtable real de `IOAcceleratorFamily2`, confirmando el layout C++ Itanium ABI](/assets/img/ghidra_real_ioaccelfamily2_vtable_rtti.png)
+![offset-to-top en cero de la vtable real de `IOAcceleratorFamily2`, confirmando el layout C++ Itanium ABI](../assets/img/ghidra_real_ioaccelfamily2_vtable_rtti.png)
 
-![la entrada 244 de esa misma vtable (`+0x3d0`) resuelta a un puntero Thumb real dentro del propio binario](/assets/img/ghidra_real_ioaccelfamily2_vtable_entry244.png)
+![la entrada 244 de esa misma vtable (`+0x3d0`) resuelta a un puntero Thumb real dentro del propio binario](../assets/img/ghidra_real_ioaccelfamily2_vtable_entry244.png)
 
 **El dispatcher real de `AppleSEPUserClient`, encontrado tras cuatro intentos:**
 
-![`externalMethod` real de `AppleSEPUserClient`, con el salto final hacia el slot GOT sin mapear](/assets/img/ghidra_real_sepuserclient_externalmethod.png)
+![`externalMethod` real de `AppleSEPUserClient`, con el salto final hacia el slot GOT sin mapear](../assets/img/ghidra_real_sepuserclient_externalmethod.png)
 
-![la tabla `sMethods` real, con sus catorce punteros resueltos a direcciones de código reales](/assets/img/ghidra_real_sepuserclient_smethods_table.png)
+![la tabla `sMethods` real, con sus catorce punteros resueltos a direcciones de código reales](../assets/img/ghidra_real_sepuserclient_smethods_table.png)
 
-![el stub de assert-abort de `externalMethod`, con la ruta de fuente real de Apple (`SEPUserClient.cpp`) y el string `REQUIRE fail`](/assets/img/ghidra_real_sepuserclient_assert_abort.png)
+![el stub de assert-abort de `externalMethod`, con la ruta de fuente real de Apple (`SEPUserClient.cpp`) y el string `REQUIRE fail`](../assets/img/ghidra_real_sepuserclient_assert_abort.png)
 
 **`AppleImage4`: la corrección del vtable slot, dos veces reverificada:**
 
-![el GOT slot real de `AppleImage4` (`0x80e05120`) resolviendo a `__ZTV12IOUserClient`, confirmado contra el kernelcache del build correcto](/assets/img/ghidra_real_appleimage4_vtable_slot.png)
+![el GOT slot real de `AppleImage4` (`0x80e05120`) resolviendo a `__ZTV12IOUserClient`, confirmado contra el kernelcache del build correcto](../assets/img/ghidra_real_appleimage4_vtable_slot.png)
 
 **`ApplePPMUserClient::setBudget`, sin validación, y la función de admisión a la que se propaga:**
 
-![`setBudget` real decompilado: el valor llega de userland y se escribe sin mínimo, máximo ni chequeo de privilegio](/assets/img/ghidra_real_appleppm_setbudget_function.png)
+![`setBudget` real decompilado: el valor llega de userland y se escribe sin mínimo, máximo ni chequeo de privilegio](../assets/img/ghidra_real_appleppm_setbudget_function.png)
 
-![la lógica de decisión de presupuesto de `ApplePPM`, con las ramas `"No activ..."`/`"YES: Adm..."` reales](/assets/img/ghidra_real_appleppm_setbudget_logic.png)
+![la lógica de decisión de presupuesto de `ApplePPM`, con las ramas `"No activ..."`/`"YES: Adm..."` reales](../assets/img/ghidra_real_appleppm_setbudget_logic.png)
 
-![la función de admisión de energía a la que se propaga el valor sin validar, confirmando que solo alimenta una comparación aritmética](/assets/img/ghidra_real_appleppm_admission_function.png)
+![la función de admisión de energía a la que se propaga el valor sin validar, confirmando que solo alimenta una comparación aritmética](../assets/img/ghidra_real_appleppm_admission_function.png)
 
 **`AppleARMPlatform`: la corrección del método PIC y el nombre real de la propiedad gateadora:**
 
-![la resolución PIC corregida: `ldr r1,[literal]` + `add r1,pc` resolviendo al string real `"reg"`, no una propiedad de depuración](/assets/img/ghidra_real_armiic_pic_property_resolution.png)
+![la resolución PIC corregida: `ldr r1,[literal]` + `add r1,pc` resolviendo al string real `"reg"`, no una propiedad de depuración](../assets/img/ghidra_real_armiic_pic_property_resolution.png)
 
-![el dispatcher de selectores de `AppleARMFabricTrace`, con manejo seguro del caso `default` y su string de error real](/assets/img/ghidra_real_armplatform_selector_dispatch.png)
+![el dispatcher de selectores de `AppleARMFabricTrace`, con manejo seguro del caso `default` y su string de error real](../assets/img/ghidra_real_armplatform_selector_dispatch.png)
 
 **`pairedunlockd`: las dos funciones nuevas, el candidato más fuerte encontrado para el parche de CVE-2020-27951 — sin confirmar del todo, como se cuenta más abajo:**
 
-![`_SSEGetEntangledAuthorizationRandom`, función real y nueva en el build 6.3, ausente en 6.2.9](/assets/img/ghidra_real_pairedunlockd_entangled_auth.png)
+![`_SSEGetEntangledAuthorizationRandom`, función real y nueva en el build 6.3, ausente en 6.2.9](../assets/img/ghidra_real_pairedunlockd_entangled_auth.png)
 
-![`_SSEUseEntangledAuthorizationRandom`, la función hermana, con el magic `'SSEc'` y la llamada a `IOConnectCallStructMethod`](/assets/img/ghidra_real_pairedunlockd_use_entangled_auth.png)
+![`_SSEUseEntangledAuthorizationRandom`, la función hermana, con el magic `'SSEc'` y la llamada a `IOConnectCallStructMethod`](../assets/img/ghidra_real_pairedunlockd_use_entangled_auth.png)
 
 **`LSKDIOKit`: la segunda capa de ofuscación, encontrada al desofuscar la primera:**
 
-![la aritmética ofuscada real de un segundo dispatcher (`FUN_80f4298c`), con las mismas constantes mágicas de 32 bits](/assets/img/ghidra_real_lskdiokit_obfuscated_dispatch_v2.png)
+![la aritmética ofuscada real de un segundo dispatcher (`FUN_80f4298c`), con las mismas constantes mágicas de 32 bits](../assets/img/ghidra_real_lskdiokit_obfuscated_dispatch_v2.png)
 
-![la llamada indirecta anidada de ese mismo dispatcher, saltando a una segunda tabla también calculada por aritmética ofuscada](/assets/img/ghidra_real_lskdiokit_nested_dispatcher2.png)
+![la llamada indirecta anidada de ese mismo dispatcher, saltando a una segunda tabla también calculada por aritmética ofuscada](../assets/img/ghidra_real_lskdiokit_nested_dispatcher2.png)
 
 **`IOSurfaceRootUserClient`, selector 30: la sospecha de fuga de KASLR, refutada por código:**
 
-![la función real detrás del selector 30, escribiendo `structureVariableOutputData` — no un puntero crudo de kernel — en el campo de salida](/assets/img/ghidra_real_iosurface_sel30_refuted.png)
+![la función real detrás del selector 30, escribiendo `structureVariableOutputData` — no un puntero crudo de kernel — en el campo de salida](../assets/img/ghidra_real_iosurface_sel30_refuted.png)
 
 **El motor de sandbox, el bounds-check real del dispatcher de filtros:**
 
-![el chequeo `0x44 < uVar25-1` real del motor SBPL, justo antes del `switch` de los 69 `filter_id`](/assets/img/ghidra_real_sandbox_filter_dispatcher_boundscheck.png)
+![el chequeo `0x44 < uVar25-1` real del motor SBPL, justo antes del `switch` de los 69 `filter_id`](../assets/img/ghidra_real_sandbox_filter_dispatcher_boundscheck.png)
 
 **`AppleEffaceableStorageUserClient`: los tres gates reales, en cascada:**
 
-![el dispatcher real (`externalMethod`), con el gate 1 de root incondicional antes de cualquier selector](/assets/img/ghidra_real_effaceablestorage_dispatcher_gates.png)
+![el dispatcher real (`externalMethod`), con el gate 1 de root incondicional antes de cualquier selector](../assets/img/ghidra_real_effaceablestorage_dispatcher_gates.png)
 
-![el `switch` de los doce selectores reales, con el caso 4 (`format`) gateado por el flag `SecureRoot`](/assets/img/ghidra_real_effaceablestorage_switch_cases.png)
+![el `switch` de los doce selectores reales, con el caso 4 (`format`) gateado por el flag `SecureRoot`](../assets/img/ghidra_real_effaceablestorage_switch_cases.png)
 
-Lo que este kext gestiona es una región reservada del almacenamiento flash pensada para guardar material criptográfico —claves y nonces de protección de datos— que debe poder borrarse de forma segura e irreversible sin borrar todo el disco entero; es la contraparte funcional del borrado de fábrica o de invalidar una clase de protección de datos completa. A diferencia de casi todos los demás `UserClient` de esta sesión, no usa una tabla de dispatch por struct: es un único `switch` manual de doce casos, cada uno identificado por su propio string de validación, protegido por tres comprobaciones en cascada antes de llegar a cualquier handler — privilegio de root, un flag de estado seguro que falla cerrado si la consulta misma falla, y un tercer gate específico que además re-protege por dentro la operación más destructiva, el borrado completo.
+Lo que este kext gestiona es una región reservada del almacenamiento flash pensada para guardar material criptográfico —claves y nonces de protección de datos— que debe poder borrarse de forma segura e irreversible sin borrar todo el disco entero; es la contraparte funcional del borrado de fábrica o de invalidar una clase de protección de datos completa. A diferencia de casi todos los demás `UserClient` vistos hasta ahora, no usa una tabla de dispatch por struct: es un único `switch` manual de doce casos, cada uno identificado por su propio string de validación, protegido por tres comprobaciones en cascada antes de llegar a cualquier handler — privilegio de root, un flag de estado seguro que falla cerrado si la consulta misma falla, y un tercer gate específico que además re-protege por dentro la operación más destructiva, el borrado completo.
 
 **`CoreAnalyticsUserClient::checkEntitlement`, un gate duro de verdad:**
 
-![la función real que exige `com.apple.iokit.CoreAnalytics.user` antes de construir la clase](/assets/img/ghidra_real_coreanalytics_checkentitlement.png)
+![la función real que exige `com.apple.iokit.CoreAnalytics.user` antes de construir la clase](../assets/img/ghidra_real_coreanalytics_checkentitlement.png)
 
 **`AppleDialogPMU`: el string de logging de selector que resolvía el hueco del dispatcher:**
 
-![la función real que emite `"%s::%s() selector=..."`, localizada tras forzar el desensamblado Thumb sobre el hueco](/assets/img/ghidra_real_dialogpmu_externalmethod_logging.png)
+![la función real que emite `"%s::%s() selector=..."`, localizada tras forzar el desensamblado Thumb sobre el hueco](../assets/img/ghidra_real_dialogpmu_externalmethod_logging.png)
 
 **`DiskImages`/`KDIURL`: el trampolín de asignación y el caller real del bug de `strchr`:**
 
-![el trampolín `KDIURL::alloc()` real, con `movs r0,#0x68` confirmando el tamaño exacto del objeto](/assets/img/ghidra_real_diskimages_kdiurl_alloc.png)
+![el trampolín `KDIURL::alloc()` real, con `movs r0,#0x68` confirmando el tamaño exacto del objeto](../assets/img/ghidra_real_diskimages_kdiurl_alloc.png)
 
-![la función de 2.378 bytes que construye el objeto `IOStreamFamily`/URL, completamente decompilada](/assets/img/ghidra_real_diskimages_iostream_url_function.png)
+![la función de 2.378 bytes que construye el objeto `IOStreamFamily`/URL, completamente decompilada](../assets/img/ghidra_real_diskimages_iostream_url_function.png)
 
 **El bus HDQ del chip de medición de batería, recuperado tras el bug de alineación PIC-Thumb:**
 
-![la primitiva real de transferencia bit-a-bit del bus HDQ, con sus reintentos y fallback a modo "collate"](/assets/img/ghidra_real_hdqgasgauge_bitbang_primitive.png)
+![la primitiva real de transferencia bit-a-bit del bus HDQ, con sus reintentos y fallback a modo "collate"](../assets/img/ghidra_real_hdqgasgauge_bitbang_primitive.png)
 
 **El driver táctil, la clase hermana con su propio constructor:**
 
-![el constructor real de `AppleMultitouchTimestampSyncUC`, con el string de la clase y la llamada a `OSMetaClass::OSMetaClass`](/assets/img/ghidra_real_multitouch_timestampsync_ctor.png)
+![el constructor real de `AppleMultitouchTimestampSyncUC`, con el string de la clase y la llamada a `OSMetaClass::OSMetaClass`](../assets/img/ghidra_real_multitouch_timestampsync_ctor.png)
 
 **El companion SPI del driver táctil, el check de longitud real:**
 
-![las ramas de error reales ("ERROR: overrun"/"underrun") que cortan la función antes de construir el buffer de salida](/assets/img/ghidra_real_multitouchspi_length_bounds_check.png)
+![las ramas de error reales ("ERROR: overrun"/"underrun") que cortan la función antes de construir el buffer de salida](../assets/img/ghidra_real_multitouchspi_length_bounds_check.png)
 
 **El driver de JPEG, confirmado como subclase real de `IOUserClient`:**
 
-![el constructor real de `AppleJPEGDriverUserClient`, con `movs r3,#0x98` y el puntero a la metaclase de `IOUserClient`](/assets/img/ghidra_real_jpegdriveruserclient_ctor.png)
+![el constructor real de `AppleJPEGDriverUserClient`, con `movs r3,#0x98` y el puntero a la metaclase de `IOUserClient`](../assets/img/ghidra_real_jpegdriveruserclient_ctor.png)
 
-![el slot de vtable real que resuelve `AppleJPEGHal::executeOperation_gated`](/assets/img/ghidra_real_applejpeghal_vtable_executeop.png)
+![el slot de vtable real que resuelve `AppleJPEGHal::executeOperation_gated`](../assets/img/ghidra_real_applejpeghal_vtable_executeop.png)
 
 Esa tarde dejé pendiente, por tiempo, encontrar la tabla de despacho real del cliente de JPEG — sabía que usaba el mecanismo antiguo (`getTargetAndMethodForIndex`, sin las strings modernas de `IOExternalMethodDispatch`), pero localizar una tabla de ese formato antiguo a ciegas en un binario sin símbolos no es trivial: el struct tiene campos mezclados, enteros y punteros, y mi primer barrido asumía el tamaño de struct equivocado. Volví con el tamaño correcto y apareció enseguida: siete entradas reales, separadas exactamente 24 bytes cada una, en `0x81647a08`. Mejor todavía, encontré la propia función que las indexa — el `getTargetAndMethodForIndex` real — y la desensamblé instrucción a instrucción: compara el selector contra 6 y rechaza cualquier valor mayor antes de tocar nada, comprueba que un puntero de contexto no sea nulo, decide a qué objeto despachar según el selector, y calcula la dirección de la entrada multiplicando el selector por 24 exactos — el mismo número que ya había medido a mano en los datos crudos. De los siete selectores, cinco llevan tamaños de buffer reales y plausibles (88 bytes para una estructura de control pequeña, una página entera de 4096 bytes para los otros dos) que encajan con los nombres de método ya conocidos por los strings de logging. No digo qué selector es cuál nombre exacto —eso sería inventar una correspondencia que no verifiqué—, pero la tabla ya no es un hueco en el documento: existe, tiene la forma correcta, y su bounds-check es real.
 
@@ -104,36 +104,36 @@ Lo que hay detrás de esas dos capturas: `AppleJPEGDriver` expone el bloque de h
 
 **`IOAVDisplayMemoryUserClient`: la tabla de dispatch de dieciséis entradas:**
 
-![la tabla `IOExternalMethodDispatch` real, con sus punteros de función ya resueltos a direcciones de código](/assets/img/ghidra_real_ioavfamily_dispatch_table.png)
+![la tabla `IOExternalMethodDispatch` real, con sus punteros de función ya resueltos a direcciones de código](../assets/img/ghidra_real_ioavfamily_dispatch_table.png)
 
 **El patrón de resolución PC-relativa, visto en `IOHIDFamily`:**
 
-![`ldr r1,[literal]` + `add r1,pc` resolviendo una dirección real de `__DATA`, el mismo patrón usado en toda la sesión para desofuscar accesos PIC](/assets/img/ghidra_real_iohidfamily_pcrelative_literal.png)
+![`ldr r1,[literal]` + `add r1,pc` resolviendo una dirección real de `__DATA`, el mismo patrón usado en todo este trabajo para desofuscar accesos PIC](../assets/img/ghidra_real_iohidfamily_pcrelative_literal.png)
 
 **El último hilo abierto de `LightweightVolumeManager`, recuperado del kernelcache:**
 
-![las nueve clases reales de LwVM, con sus strings de nombre y el string `"com.apple.private.storage.revoke-access"`](/assets/img/ghidra_real_lwvm_class_strings_table.png)
+![las nueve clases reales de LwVM, con sus strings de nombre y el string `"com.apple.private.storage.revoke-access"`](../assets/img/ghidra_real_lwvm_class_strings_table.png)
 
-![la función real `"crosses partition boundary"`, con el clamp-antes-de-escribir confirmado por decompilación](/assets/img/ghidra_real_lwvm_partition_boundary_check.png)
+![la función real `"crosses partition boundary"`, con el clamp-antes-de-escribir confirmado por decompilación](../assets/img/ghidra_real_lwvm_partition_boundary_check.png)
 
 **`AppleFirmwareUpdateKext`: el boot-arg que salta la validación completa de firmware:**
 
-![la función real que comprueba `skipFWValidation` y retorna éxito sin validar nada si el boot-arg está presente](/assets/img/ghidra_real_firmwareupdatekext_skipfwvalidation.png)
+![la función real que comprueba `skipFWValidation` y retorna éxito sin validar nada si el boot-arg está presente](../assets/img/ghidra_real_firmwareupdatekext_skipfwvalidation.png)
 
 **El núcleo del kernel (`kernelcache` completo): `_IOMalloc` y `_kalloc` comparten el mismo allocator, y el panic de overflow es real:**
 
-![`_IOMalloc`, función real y exportada, llamando a la función estática compartida del allocator](/assets/img/ghidra_real_kernelbase_iomalloc_real.png)
+![`_IOMalloc`, función real y exportada, llamando a la función estática compartida del allocator](../assets/img/ghidra_real_kernelbase_iomalloc_real.png)
 
-![`_kalloc`, llamando literalmente a la misma función estática que `_IOMalloc`](/assets/img/ghidra_real_kernelbase_kalloc_shared_allocator.png)
+![`_kalloc`, llamando literalmente a la misma función estática que `_IOMalloc`](../assets/img/ghidra_real_kernelbase_kalloc_shared_allocator.png)
 
-![el núcleo del allocator compartido, con 413 referencias cruzadas reales y el `panic("overflow detec...")` explícito antes de cualquier redondeo a página](/assets/img/ghidra_real_kernelbase_shared_allocator_core.png)
+![el núcleo del allocator compartido, con 413 referencias cruzadas reales y el `panic("overflow detec...")` explícito antes de cualquier redondeo a página](../assets/img/ghidra_real_kernelbase_shared_allocator_core.png)
 
 **`LwVMUserClient` y la clase hermana del driver táctil, el vtable del superclass confirmado byte a byte:**
 
-![los bytes crudos `b8 cc 6e 80` del slot de superclase, LE = `0x806eccb8`, el puntero real a `IOHIDEventDriver`](/assets/img/ghidra_real_lisahideventdriver_vtable_superclass.png)
+![los bytes crudos `b8 cc 6e 80` del slot de superclase, LE = `0x806eccb8`, el puntero real a `IOHIDEventDriver`](../assets/img/ghidra_real_lisahideventdriver_vtable_superclass.png)
 
 **ECG, el hilo tratado con más cuidado que ningún otro:**
 
-![`+[HDElectrocardiogramSessionServer_requiredEntitlements]`, función real en la dirección exacta documentada](/assets/img/ghidra_real_healthdaemon_ecg_requiredentitlements.png)
+![`+[HDElectrocardiogramSessionServer_requiredEntitlements]`, función real en la dirección exacta documentada](../assets/img/ghidra_real_healthdaemon_ecg_requiredentitlements.png)
 
-![`+[HDElectrocardiogramSessionServer_validateConfiguration:client:error:]`, función real adyacente](/assets/img/ghidra_real_healthdaemon_ecg_validateconfig.png)
+![`+[HDElectrocardiogramSessionServer_validateConfiguration:client:error:]`, función real adyacente](../assets/img/ghidra_real_healthdaemon_ecg_validateconfig.png)

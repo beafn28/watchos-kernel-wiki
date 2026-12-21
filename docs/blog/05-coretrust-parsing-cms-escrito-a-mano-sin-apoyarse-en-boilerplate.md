@@ -1,4 +1,4 @@
-## CoreTrust: parsing CMS escrito a mano, sin apoyarse en boilerplate
+## `CoreTrust`: parser CMS/X.509
 
 Primera cosa que confirma el propio binario: CoreTrust no tiene sección `__mod_init_func`. No es una clase C++/IOKit — es código de kernel en C plano, sin registro en el sistema de metaclases. Es la primera asimetría arquitectónica real frente a `AppleImage4`, que sí lo es, y vuelve más adelante.
 

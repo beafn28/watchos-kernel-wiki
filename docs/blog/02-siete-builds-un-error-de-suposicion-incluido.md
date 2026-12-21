@@ -1,4 +1,4 @@
-## siete builds, un error de suposición incluido
+## Builds de firmware analizadas (7)
 
 | build | versión | fecha | rol |
 |---|---|---|---|
