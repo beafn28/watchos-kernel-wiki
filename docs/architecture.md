@@ -75,9 +75,9 @@ Ninguno confirmado como vulnerabilidad explotable. Todos pendientes de dispositi
 ```mermaid
 graph TD
     direction LR
-    classDef open fill:#fecaca,color:#450a0a,stroke:#b91c1c,stroke-width:2px;
-    classDef closed fill:#bbf7d0,color:#052e16,stroke:#15803d,stroke-width:2px;
-    classDef mem fill:#fde68a,color:#451a03,stroke:#b45309,stroke-width:2px;
+    classDef open stroke:#b91c1c,stroke-width:3px;
+    classDef closed stroke:#15803d,stroke-width:3px;
+    classDef mem stroke:#b45309,stroke-width:3px;
 
     AUTH["AppleAuthCP<br/>bcopy sin clamp"]:::open
     MUX["usbmux<br/>asimetría handleMuxTCPInput"]:::open
@@ -96,4 +96,4 @@ graph TD
     click APFS "../paper/sec3/sec3-031-3-27-apfs-kext-y-encryptedblockstorage-se-cierra-la-cadena-de-cifrado-/"
 ```
 
-Rojo claro (`open`): candidato real sin cerrar en ninguna dirección. Ámbar (`mem`): único bug de memoria confirmado, impacto bajo, alcanzabilidad sin confirmar. Ninguno en verde porque, por diseño, este grafo solo lista lo que sigue abierto: ver el [whitepaper](paper-intro.md) para la lista completa de hallazgos ya cerrados como confirmados seguros.
+Borde rojo (`open`): candidato real sin cerrar en ninguna dirección. Borde ámbar (`mem`): único bug de memoria confirmado, impacto bajo, alcanzabilidad sin confirmar. Ninguno con borde verde porque, por diseño, este grafo solo lista lo que sigue abierto: ver el [whitepaper](paper-intro.md) para la lista completa de hallazgos ya cerrados como confirmados seguros.
