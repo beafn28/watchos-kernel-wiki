@@ -1,0 +1,70 @@
+[
+  [
+    "Resumen ejecutivo",
+    "paper/01-resumen-ejecutivo.md"
+  ],
+  [
+    "Glosario rápido",
+    "paper/02-glosario-rapido.md"
+  ],
+  [
+    "0. Ética de investigación (Responsible Research)",
+    "paper/03-0-etica-de-investigacion-responsible-research.md"
+  ],
+  [
+    "1. Metodología",
+    "paper/04-1-metodologia.md"
+  ],
+  [
+    "2. Hallazgos: cadena de arranque",
+    "paper/05-2-hallazgos-cadena-de-arranque.md"
+  ],
+  [
+    "3. Hallazgo central: evolución de componentes de seguridad del kernel (2017 → 2020)",
+    "paper/06-3-hallazgo-central-evolucion-de-componentes-de-seguridad-del-kernel-2017-2020.md"
+  ],
+  [
+    "4. Hallazgo nuevo: arquitectura de entornos de arranque alternativos (añadida entre 2017 y 2020)",
+    "paper/07-4-hallazgo-nuevo-arquitectura-de-entornos-de-arranque-alternativos-anadida-entre.md"
+  ],
+  [
+    "5. Hallazgos de infraestructura: anti-downgrade",
+    "paper/08-5-hallazgos-de-infraestructura-anti-downgrade.md"
+  ],
+  [
+    "6. Catálogo de daemons de espacio de usuario (string-level, limitación reconocida en §1)",
+    "paper/09-6-catalogo-de-daemons-de-espacio-de-usuario-string-level-limitacion-reconocida-e.md"
+  ],
+  [
+    "6.1 Catálogo de entitlements privados relacionados con salud/sensores/Bluetooth (watchOS 6.3)",
+    "paper/10-6-1-catalogo-de-entitlements-privados-relacionados-con-salud-sensores-bluetooth-.md"
+  ],
+  [
+    "6.2 Los kexts de hardware detrás de esos entitlements, por primera vez con evidencia de código",
+    "paper/11-6-2-los-kexts-de-hardware-detras-de-esos-entitlements-por-primera-vez-con-eviden.md"
+  ],
+  [
+    "7. Curiosidades de cultura interna (sin impacto de seguridad, valor narrativo)",
+    "paper/12-7-curiosidades-de-cultura-interna-sin-impacto-de-seguridad-valor-narrativo.md"
+  ],
+  [
+    "8. Trabajo pendiente real (no resuelto en esta sesión)",
+    "paper/13-8-trabajo-pendiente-real-no-resuelto-en-esta-sesion.md"
+  ],
+  [
+    "8.1 Pista de investigación novedosa: CVE-2020-27951 (sin writeup público)",
+    "paper/14-8-1-pista-de-investigacion-novedosa-cve-2020-27951-sin-writeup-publico.md"
+  ],
+  [
+    "8.2 Resultado del diff 6.2.9 vs 6.3: localización negativa, pero informativa",
+    "paper/15-8-2-resultado-del-diff-6-2-9-vs-6-3-localizacion-negativa-pero-informativa.md"
+  ],
+  [
+    "8.3 Trabajo pendiente de la fase de catálogo (§3.18 en adelante) — consolidado, para no repetirlo en una sesión futura",
+    "paper/16-8-3-trabajo-pendiente-de-la-fase-de-catalogo-3-18-en-adelante-consolidado-para-n.md"
+  ],
+  [
+    "9. Referencias verificadas (related work)",
+    "paper/17-9-referencias-verificadas-related-work.md"
+  ]
+]

@@ -1,0 +1,110 @@
+[
+  [
+    "Índice / resumen",
+    "paper/sec83/sec83-00-index.md"
+  ],
+  [
+    "3.52.1.1 `IOSurfaceRootUserClient`: tabla de 44 selectores localizada, validación real confirmada en los de mayor riesgo",
+    "paper/sec83/sec83-001-3-52-1-1-iosurfacerootuserclient-tabla-de-44-selectores-localizada-val.md"
+  ],
+  [
+    "3.52.2 `AppleJPEGDriver`: las strings de overflow son logging a posteriori, no un check preventivo — candidato sin confirmar",
+    "paper/sec83/sec83-002-3-52-2-applejpegdriver-las-strings-de-overflow-son-logging-a-posterior.md"
+  ],
+  [
+    "3.52.3 `AppleEffaceableStorage`: dispatcher real localizado, triple gate fail-closed confirmado en las operaciones destructivas",
+    "paper/sec83/sec83-003-3-52-3-appleeffaceablestorage-dispatcher-real-localizado-triple-gate-f.md"
+  ],
+  [
+    "3.52.4 Lista maestra real del catálogo: número exacto, no estimación — 110 de 162 tocados, 52 sin ningún tipo de atención",
+    "paper/sec83/sec83-004-3-52-4-lista-maestra-real-del-catalogo-numero-exacto-no-estimacion-110.md"
+  ],
+  [
+    "3.52.5 `IOAcceleratorFamily2`: cadena de validación de tokens GPU confirmada consistente — sin bypass encontrado",
+    "paper/sec83/sec83-005-3-52-5-ioacceleratorfamily2-cadena-de-validacion-de-tokens-gpu-confirm.md"
+  ],
+  [
+    "3.52.6 `IOHIDFamily`: 4 tablas de dispatch localizadas por código, un candidato de tamaño de asignación sin tope visible",
+    "paper/sec83/sec83-006-3-52-6-iohidfamily-4-tablas-de-dispatch-localizadas-por-codigo-un-cand.md"
+  ],
+  [
+    "3.52.7 `AppleARMPlatform`: registro de UserClient gateado por propiedad de depuración, y un candidato de mapeo de memoria física sin validación de rango visible",
+    "paper/sec83/sec83-007-3-52-7-applearmplatform-registro-de-userclient-gateado-por-propiedad-d.md"
+  ],
+  [
+    "3.52.9 `CoreAnalyticsFamily`, `IOCECFamily`, `IOReportFamily`: reversing real sobre los tres candidatos recuperados en §3.52.1",
+    "paper/sec83/sec83-008-3-52-9-coreanalyticsfamily-iocecfamily-ioreportfamily-reversing-real-s.md"
+  ],
+  [
+    "3.52.10 `LightweightVolumeManager` e `IOUSBDeviceFamily`: validación real confirmada, una hipótesis corregida",
+    "paper/sec83/sec83-009-3-52-10-lightweightvolumemanager-e-iousbdevicefamily-validacion-real-c.md"
+  ],
+  [
+    "3.52.11 `IOAudioCodecs`/`IOAudio2Family`: parser de bitstream validado, una ventana de 8 bytes sin confirmar",
+    "paper/sec83/sec83-010-3-52-11-ioaudiocodecs-ioaudio2family-parser-de-bitstream-validado-una-.md"
+  ],
+  [
+    "3.52.12 `ApplePPM`: `setBudget` escribe un valor de userland sin validar, sin entitlement visible — candidato real, explotabilidad sin confirmar",
+    "paper/sec83/sec83-011-3-52-12-appleppm-setbudget-escribe-un-valor-de-userland-sin-validar-si.md"
+  ],
+  [
+    "3.52.13 `IOStreamFamily`: candidato de buffer compartido confirmado por código, dispatcher no cerrado — y una nota de infraestructura importante",
+    "paper/sec83/sec83-012-3-52-13-iostreamfamily-candidato-de-buffer-compartido-confirmado-por-c.md"
+  ],
+  [
+    "3.52.14 `DiskImages`/`KDIURL`: confirmado un over-read de heap de 1 byte en el parser de URL — primer bug de memoria real de toda la investigación, de severidad menor y alcanzabilidad sin confirmar (el título de esta sección usaba inicialmente `IOHDIXController`, hipótesis refutada más abajo en esta misma sección — `KDIURL` es la clase real)",
+    "paper/sec83/sec83-013-3-52-14-diskimages-kdiurl-confirmado-un-over-read-de-heap-de-1-byte-en.md"
+  ],
+  [
+    "3.52.15 `AppleHDQGasGaugeControl`: primitivas de bus decompiladas, candidato de tamaño fijo sin confirmar — límite de herramienta documentado honestamente",
+    "paper/sec83/sec83-014-3-52-15-applehdqgasgaugecontrol-primitivas-de-bus-decompiladas-candida.md"
+  ],
+  [
+    "3.52.16 `AppleMultitouchSPI`/`AppleInputDeviceSupport`: check de longitud confirmado correcto, un assert resultó código muerto de release",
+    "paper/sec83/sec83-015-3-52-16-applemultitouchspi-appleinputdevicesupport-check-de-longitud-c.md"
+  ],
+  [
+    "3.52.17 `LSKDIOKitMSE`: variante de capacidad reducida, sin la ofuscación del original — cierra los ~20 candidatos recuperados por strings",
+    "paper/sec83/sec83-016-3-52-17-lskdiokitmse-variante-de-capacidad-reducida-sin-la-ofuscacion-.md"
+  ],
+  [
+    "3.52.18 Barrido de profundidad total del catálogo: segundo lote de 10 kexts \"genéricos\" decompilados función por función",
+    "paper/sec83/sec83-017-3-52-18-barrido-de-profundidad-total-del-catalogo-segundo-lote-de-10-k.md"
+  ],
+  [
+    "3.52.19 Tercer lote de 10 kexts \"genéricos\" decompilados función por función: SPI/I2C/GPIO/DMA/USB interno",
+    "paper/sec83/sec83-018-3-52-19-tercer-lote-de-10-kexts-genericos-decompilados-funcion-por-fun.md"
+  ],
+  [
+    "3.52.20 Cuarto lote de 11 kexts \"genéricos\" decompilados función por función: clocking/serial/watchdog/PWM/DiskImages internos",
+    "paper/sec83/sec83-019-3-52-20-cuarto-lote-de-11-kexts-genericos-decompilados-funcion-por-fun.md"
+  ],
+  [
+    "3.52.21 Quinto lote de 10 kexts \"genéricos\": 8 confirman el descarte, pero `AppleT8002CLPC` resulta ser el motor completo de power/perf management del SoC",
+    "paper/sec83/sec83-020-3-52-21-quinto-lote-de-10-kexts-genericos-8-confirman-el-descarte-pero.md"
+  ],
+  [
+    "3.52.22 Corrección importante: 3 de los 6 kexts de audio/video/display marcados \"sin superficie de userspace\" sí tienen `UserClient` real — la pasada por strings se equivocó",
+    "paper/sec83/sec83-021-3-52-22-correccion-importante-3-de-los-6-kexts-de-audio-video-display-.md"
+  ],
+  [
+    "3.52.23 `AppleSMC`: tabla de dispatch localizada, gating por entitlement confirmado por código — y `OpticalMultisensor` reconfirmado limpio",
+    "paper/sec83/sec83-022-3-52-23-applesmc-tabla-de-dispatch-localizada-gating-por-entitlement-c.md"
+  ],
+  [
+    "3.52.24 `com.apple.filesystems.hfs.kext` y `com.apple.driver.usb.networking`: los 2 kexts que quedaron fuera del \"162/162\" — corrección de catalogación y reversing real",
+    "paper/sec83/sec83-023-3-52-24-com-apple-filesystems-hfs-kext-y-com-apple-driver-usb-networki.md"
+  ],
+  [
+    "3.52.25 Auditoría de cobertura real: 35 kexts tenían solo verificación por strings o ninguna mención — primer tercio decompilado función por función",
+    "paper/sec83/sec83-024-3-52-25-auditoria-de-cobertura-real-35-kexts-tenian-solo-verificacion-.md"
+  ],
+  [
+    "3.52.28 Índice de \"cómo funciona\" individual del resto del catálogo (consolidado desde §3.52.18-27, sin investigación nueva)",
+    "paper/sec83/sec83-025-3-52-28-indice-de-como-funciona-individual-del-resto-del-catalogo-cons.md"
+  ],
+  [
+    "3.52.29 Cierre de cobertura: los 9 kexts del catálogo sin \"Cómo funciona internamente\" dedicado",
+    "paper/sec83/sec83-026-3-52-29-cierre-de-cobertura-los-9-kexts-del-catalogo-sin-como-funciona.md"
+  ]
+]

@@ -1,0 +1,78 @@
+[
+  [
+    "el dispositivo y por qué watchOS en concreto",
+    "blog/01-el-dispositivo-y-por-que-watchos-en-concreto.md"
+  ],
+  [
+    "siete builds, un error de suposición incluido",
+    "blog/02-siete-builds-un-error-de-suposicion-incluido.md"
+  ],
+  [
+    "la ventana de seis meses",
+    "blog/03-la-ventana-de-seis-meses.md"
+  ],
+  [
+    "entornos de arranque que no existían en 2017",
+    "blog/04-entornos-de-arranque-que-no-existian-en-2017.md"
+  ],
+  [
+    "CoreTrust: parsing CMS escrito a mano, sin apoyarse en boilerplate",
+    "blog/05-coretrust-parsing-cms-escrito-a-mano-sin-apoyarse-en-boilerplate.md"
+  ],
+  [
+    "AppleImage4: la clase IOKit que sí es, y lo que hay dentro",
+    "blog/06-appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro.md"
+  ],
+  [
+    "AMFI y sandbox: de strings sueltos a código real",
+    "blog/07-amfi-y-sandbox-de-strings-sueltos-a-codigo-real.md"
+  ],
+  [
+    "el barrido final: confirmar lo que ya creía saber, no solo repetirlo",
+    "blog/08-el-barrido-final-confirmar-lo-que-ya-creia-saber-no-solo-repetirlo.md"
+  ],
+  [
+    "lo que hay fuera de los cuatro kexts principales: Bluetooth, sensores, y por fin `corecrypto` en sí mismo",
+    "blog/09-lo-que-hay-fuera-de-los-cuatro-kexts-principales-bluetooth-sensores-y-por-fin-co.md"
+  ],
+  [
+    "cosas que me han parecido interesantes, sin más pretensión",
+    "blog/10-cosas-que-me-han-parecido-interesantes-sin-mas-pretension.md"
+  ],
+  [
+    "capturas reales",
+    "blog/11-capturas-reales.md"
+  ],
+  [
+    "segunda tanda de capturas: el catálogo ampliado, LwVM, HealthDaemon y el núcleo del kernel",
+    "blog/12-segunda-tanda-de-capturas-el-catalogo-ampliado-lwvm-healthdaemon-y-el-nucleo-del.md"
+  ],
+  [
+    "ampliando el radio: el resto del catálogo, y el hallazgo que no esperaba",
+    "blog/13-ampliando-el-radio-el-resto-del-catalogo-y-el-hallazgo-que-no-esperaba.md"
+  ],
+  [
+    "cerrando el catálogo: cuarenta candidatos más, y el primer bug de memoria real de toda la sesión",
+    "blog/14-cerrando-el-catalogo-cuarenta-candidatos-mas-y-el-primer-bug-de-memoria-real-de-.md"
+  ],
+  [
+    "cerrando los hilos que quedaron sueltos",
+    "blog/15-cerrando-los-hilos-que-quedaron-sueltos.md"
+  ],
+  [
+    "el 162 de 162 de verdad: la auditoría que encontró el hueco real",
+    "blog/16-el-162-de-162-de-verdad-la-auditoria-que-encontro-el-hueco-real.md"
+  ],
+  [
+    "ocho meses detrás de una CVE sin nombre público",
+    "blog/17-ocho-meses-detras-de-una-cve-sin-nombre-publico.md"
+  ],
+  [
+    "el hilo que trato con más cuidado que ningún otro: ECG",
+    "blog/18-el-hilo-que-trato-con-mas-cuidado-que-ningun-otro-ecg.md"
+  ],
+  [
+    "balance final",
+    "blog/19-balance-final.md"
+  ]
+]
