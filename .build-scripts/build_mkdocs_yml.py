@@ -29,48 +29,62 @@ def B(suffix):
             return entry
     raise KeyError(suffix)
 
-# Single unified, logically-ordered nav: whitepaper reference sections and
-# blog narrative chapters interleaved by topic, instead of two separate
-# top-level groups. No file content changes — purely a nav/presentation
-# reorganization.
+# Single unified nav, but grouped into named subsections instead of one
+# flat list of 30+ items: whitepaper reference sections and blog narrative
+# chapters stay interleaved by topic within each group. No file content
+# changes — purely a nav/presentation reorganization.
 investigacion_nav = [
     {"Introducción": "paper-intro.md"},
-    P("01-resumen-ejecutivo.md"),
-    P("02-glosario-rapido.md"),
-    P("03-0-etica-de-investigacion-responsible-research.md"),
-    B("01-el-dispositivo-y-por-que-watchos-en-concreto.md"),
-    P("04-1-metodologia.md"),
-    B("02-siete-builds-un-error-de-suposicion-incluido.md"),
-    P("05-2-hallazgos-cadena-de-arranque.md"),
-    B("03-la-ventana-de-seis-meses.md"),
-    B("04-entornos-de-arranque-que-no-existian-en-2017.md"),
-    P("07-4-hallazgo-nuevo-arquitectura-de-entornos-de-arranque-alternativos-anadida-entre.md"),
-    B("05-coretrust-parsing-cms-escrito-a-mano-sin-apoyarse-en-boilerplate.md"),
-    B("06-appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro.md"),
-    B("07-amfi-y-sandbox-de-strings-sueltos-a-codigo-real.md"),
-    B("08-el-barrido-final-confirmar-lo-que-ya-creia-saber-no-solo-repetirlo.md"),
+    {"Punto de partida": [
+        P("01-resumen-ejecutivo.md"),
+        P("02-glosario-rapido.md"),
+        P("03-0-etica-de-investigacion-responsible-research.md"),
+        B("01-el-dispositivo-y-por-que-watchos-en-concreto.md"),
+        P("04-1-metodologia.md"),
+        B("02-siete-builds-un-error-de-suposicion-incluido.md"),
+    ]},
+    {"Cadena de arranque y entornos alternativos": [
+        P("05-2-hallazgos-cadena-de-arranque.md"),
+        B("03-la-ventana-de-seis-meses.md"),
+        B("04-entornos-de-arranque-que-no-existian-en-2017.md"),
+        P("07-4-hallazgo-nuevo-arquitectura-de-entornos-de-arranque-alternativos-anadida-entre.md"),
+    ]},
+    {"El núcleo: CoreTrust, AppleImage4, AMFI": [
+        B("05-coretrust-parsing-cms-escrito-a-mano-sin-apoyarse-en-boilerplate.md"),
+        B("06-appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro.md"),
+        B("07-amfi-y-sandbox-de-strings-sueltos-a-codigo-real.md"),
+        B("08-el-barrido-final-confirmar-lo-que-ya-creia-saber-no-solo-repetirlo.md"),
+    ]},
     {"3. Hallazgo central (índice de kexts, 59 subsecciones)": sec3_entries},
-    B("09-lo-que-hay-fuera-de-los-cuatro-kexts-principales-bluetooth-sensores-y-por-fin-co.md"),
-    B("10-cosas-que-me-han-parecido-interesantes-sin-mas-pretension.md"),
-    B("11-capturas-reales.md"),
-    B("12-segunda-tanda-de-capturas-el-catalogo-ampliado-lwvm-healthdaemon-y-el-nucleo-del.md"),
-    B("13-ampliando-el-radio-el-resto-del-catalogo-y-el-hallazgo-que-no-esperaba.md"),
-    B("14-cerrando-el-catalogo-cuarenta-candidatos-mas-y-el-primer-bug-de-memoria-real-de-.md"),
-    B("15-cerrando-los-hilos-que-quedaron-sueltos.md"),
-    B("16-el-162-de-162-de-verdad-la-auditoria-que-encontro-el-hueco-real.md"),
-    P("08-5-hallazgos-de-infraestructura-anti-downgrade.md"),
-    P("09-6-catalogo-de-daemons-de-espacio-de-usuario-string-level-limitacion-reconocida-e.md"),
-    P("10-6-1-catalogo-de-entitlements-privados-relacionados-con-salud-sensores-bluetooth-.md"),
-    P("11-6-2-los-kexts-de-hardware-detras-de-esos-entitlements-por-primera-vez-con-eviden.md"),
-    P("12-7-curiosidades-de-cultura-interna-sin-impacto-de-seguridad-valor-narrativo.md"),
-    P("13-8-trabajo-pendiente-real-no-resuelto-en-este-analisis.md"),
-    P("14-8-1-pista-de-investigacion-novedosa-cve-2020-27951-sin-writeup-publico.md"),
-    P("15-8-2-resultado-del-diff-6-2-9-vs-6-3-localizacion-negativa-pero-informativa.md"),
-    B("17-ocho-meses-detras-de-una-cve-sin-nombre-publico.md"),
+    {"El resto del catálogo, kext a kext": [
+        B("09-lo-que-hay-fuera-de-los-cuatro-kexts-principales-bluetooth-sensores-y-por-fin-co.md"),
+        B("10-cosas-que-me-han-parecido-interesantes-sin-mas-pretension.md"),
+        B("11-capturas-reales.md"),
+        B("12-segunda-tanda-de-capturas-el-catalogo-ampliado-lwvm-healthdaemon-y-el-nucleo-del.md"),
+        B("13-ampliando-el-radio-el-resto-del-catalogo-y-el-hallazgo-que-no-esperaba.md"),
+        B("14-cerrando-el-catalogo-cuarenta-candidatos-mas-y-el-primer-bug-de-memoria-real-de-.md"),
+        B("15-cerrando-los-hilos-que-quedaron-sueltos.md"),
+        B("16-el-162-de-162-de-verdad-la-auditoria-que-encontro-el-hueco-real.md"),
+    ]},
+    {"Infraestructura y espacio de usuario": [
+        P("08-5-hallazgos-de-infraestructura-anti-downgrade.md"),
+        P("09-6-catalogo-de-daemons-de-espacio-de-usuario-string-level-limitacion-reconocida-e.md"),
+        P("10-6-1-catalogo-de-entitlements-privados-relacionados-con-salud-sensores-bluetooth-.md"),
+        P("11-6-2-los-kexts-de-hardware-detras-de-esos-entitlements-por-primera-vez-con-eviden.md"),
+        P("12-7-curiosidades-de-cultura-interna-sin-impacto-de-seguridad-valor-narrativo.md"),
+    ]},
+    {"Trabajo pendiente y el CVE": [
+        P("13-8-trabajo-pendiente-real-no-resuelto-en-este-analisis.md"),
+        P("14-8-1-pista-de-investigacion-novedosa-cve-2020-27951-sin-writeup-publico.md"),
+        P("15-8-2-resultado-del-diff-6-2-9-vs-6-3-localizacion-negativa-pero-informativa.md"),
+        B("17-ocho-meses-detras-de-una-cve-sin-nombre-publico.md"),
+    ]},
     {"8.3 Trabajo pendiente de la fase de catálogo (27 subsecciones)": sec83_entries},
-    B("18-el-hilo-que-trato-con-mas-cuidado-que-ningun-otro-ecg.md"),
-    P("17-9-referencias-verificadas-related-work.md"),
-    B("19-balance-final.md"),
+    {"Cierre": [
+        B("18-el-hilo-que-trato-con-mas-cuidado-que-ningun-otro-ecg.md"),
+        P("17-9-referencias-verificadas-related-work.md"),
+        B("19-balance-final.md"),
+    ]},
 ]
 
 nav = [
