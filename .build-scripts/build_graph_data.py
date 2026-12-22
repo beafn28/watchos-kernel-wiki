@@ -19,21 +19,35 @@ def category(path):
 
 def get_title(text):
     m = re.search(r'^#{1,4}\s+(.+)$', text, re.MULTILINE)
-    if m:
-        t = m.group(1).strip()
-        t = re.sub(r'`', '', t)
-        t = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', t)
-        if len(t) > 70:
-            t = t[:67] + "..."
-        return t
-    return path.stem
+    if not m:
+        return None
+    raw = m.group(1).strip()
+    raw = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', raw)
+
+    num_m = re.match(r'^(\d+(?:\.\d+)*)\.?\s+(.*)$', raw)
+    section = num_m.group(1) if num_m else None
+    rest = num_m.group(2) if num_m else raw
+
+    code_m = re.search(r'`([^`]+)`', rest)
+    if code_m:
+        short = code_m.group(1)
+    else:
+        plain = re.sub(r'`', '', rest)
+        words = plain.split()
+        short = " ".join(words[:5])
+        if len(words) > 5:
+            short += "..."
+
+    if section:
+        return f"§{section} {short}"
+    return short
 
 nodes = {}
 id_for_path = {}
 nid = 0
 for f in all_md:
     text = f.read_text(encoding="utf-8")
-    title = get_title(text)
+    title = get_title(text) or f.stem
     rel = str(f.relative_to(DOCS))
     cat = category(f)
     nodes[rel] = {
