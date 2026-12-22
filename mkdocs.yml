@@ -52,13 +52,23 @@ nav:
 - Inicio: index.md
 - Mapa de arquitectura: architecture.md
 - Grafo de conceptos: graph.md
-- Whitepaper técnico:
+- Investigación:
   - Introducción: paper-intro.md
   - Resumen ejecutivo: paper/01-resumen-ejecutivo.md
   - Glosario rápido: paper/02-glosario-rapido.md
   - 0. Ética de investigación (Responsible Research): paper/03-0-etica-de-investigacion-responsible-research.md
+  - Introducción (narrativa): blog-intro.md
+  - 'Alcance: dispositivo, modelo y motivación': blog/01-el-dispositivo-y-por-que-watchos-en-concreto.md
   - 1. Metodología: paper/04-1-metodologia.md
+  - Builds de firmware analizadas (7): blog/02-siete-builds-un-error-de-suposicion-incluido.md
   - '2. Hallazgos: cadena de arranque': paper/05-2-hallazgos-cadena-de-arranque.md
+  - 'Cronología: introducción de CoreTrust/AppleImage4 (2017-2018)': blog/03-la-ventana-de-seis-meses.md
+  - Entornos de arranque alternativos (`osenvironments`): blog/04-entornos-de-arranque-que-no-existian-en-2017.md
+  - 4. Arquitectura de entornos de arranque alternativos (añadida entre 2017 y 2020): paper/07-4-hallazgo-nuevo-arquitectura-de-entornos-de-arranque-alternativos-anadida-entre.md
+  - '`CoreTrust`: parser CMS/X.509': blog/05-coretrust-parsing-cms-escrito-a-mano-sin-apoyarse-en-boilerplate.md
+  - '`AppleImage4`: parser IMG4 y UserClient': blog/06-appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro.md
+  - 'AMFI y sandbox: reversing de código': blog/07-amfi-y-sandbox-de-strings-sueltos-a-codigo-real.md
+  - Barrido final de verificación (núcleo original): blog/08-el-barrido-final-confirmar-lo-que-ya-creia-saber-no-solo-repetirlo.md
   - 3. Hallazgo central (índice de kexts, 59 subsecciones):
     - '3. Hallazgo central: evolución de componentes de seguridad del kernel (2017 → 2020)': paper/sec3/sec3-00-index.md
     - 3.0 Resolución temporal con tres puntos de referencia: paper/sec3/sec3-001-3-0-resolucion-temporal-de-tres-puntos-actualizacion-se-anadio-un-punt.md
@@ -129,7 +139,14 @@ nav:
     - '3.51 `LSKDIOKit`: el único binario del catálogo analizado con ofuscación deliberada de flujo de control': paper/sec3/sec3-056-3-51-lskdiokit-el-unico-binario-del-catalogo-analizado-con-ofuscacion.md
     - '3.52 Verificación de calidad del descarte masivo del triage: un candidato recuperado': paper/sec3/sec3-057-3-52-verificacion-de-calidad-del-descarte-masivo-del-triage-un-candida.md
     - '3.52.1 Segunda tanda de verificación de calidad: la subestimación es sistemática, no un caso aislado': paper/sec3/sec3-058-3-52-1-segunda-ronda-de-verificacion-de-calidad-la-subestimacion-es-si.md
-  - 4. Arquitectura de entornos de arranque alternativos (añadida entre 2017 y 2020): paper/07-4-hallazgo-nuevo-arquitectura-de-entornos-de-arranque-alternativos-anadida-entre.md
+  - Bluetooth, sensores y `corecrypto`: blog/09-lo-que-hay-fuera-de-los-cuatro-kexts-principales-bluetooth-sensores-y-por-fin-co.md
+  - Notas adicionales sin impacto de seguridad: blog/10-cosas-que-me-han-parecido-interesantes-sin-mas-pretension.md
+  - Capturas de Ghidra (grupo 1): blog/11-capturas-reales.md
+  - 'Capturas de Ghidra (grupo 2): catálogo ampliado': blog/12-segunda-tanda-de-capturas-el-catalogo-ampliado-lwvm-healthdaemon-y-el-nucleo-del.md
+  - Barrido del catálogo completo: blog/13-ampliando-el-radio-el-resto-del-catalogo-y-el-hallazgo-que-no-esperaba.md
+  - Cierre del catálogo y `KDIURL` (bug de memoria): blog/14-cerrando-el-catalogo-cuarenta-candidatos-mas-y-el-primer-bug-de-memoria-real-de-.md
+  - Correcciones y cierres pendientes: blog/15-cerrando-los-hilos-que-quedaron-sueltos.md
+  - 'Auditoría de cobertura: 162/162 kexts': blog/16-el-162-de-162-de-verdad-la-auditoria-que-encontro-el-hueco-real.md
   - '5. Hallazgos de infraestructura: anti-downgrade': paper/08-5-hallazgos-de-infraestructura-anti-downgrade.md
   - 6. Catálogo de daemons de espacio de usuario (string-level, limitación reconocida en §1): paper/09-6-catalogo-de-daemons-de-espacio-de-usuario-string-level-limitacion-reconocida-e.md
   - 6.1 Catálogo de entitlements privados relacionados con salud/sensores/Bluetooth (watchOS 6.3): paper/10-6-1-catalogo-de-entitlements-privados-relacionados-con-salud-sensores-bluetooth-.md
@@ -138,6 +155,7 @@ nav:
   - 8. Trabajo pendiente real (no resuelto en este análisis): paper/13-8-trabajo-pendiente-real-no-resuelto-en-este-analisis.md
   - 8.1 CVE-2020-27951 (sin writeup público): paper/14-8-1-pista-de-investigacion-novedosa-cve-2020-27951-sin-writeup-publico.md
   - '8.2 Resultado del diff 6.2.9 vs 6.3: localización negativa': paper/15-8-2-resultado-del-diff-6-2-9-vs-6-3-localizacion-negativa-pero-informativa.md
+  - 'CVE-2020-27951: investigación de localización': blog/17-ocho-meses-detras-de-una-cve-sin-nombre-publico.md
   - 8.3 Trabajo pendiente de la fase de catálogo (27 subsecciones):
     - '8.3 Trabajo pendiente de la fase de catálogo (§3.18 en adelante): consolidado, para no repetirlo más adelante': paper/sec83/sec83-00-index.md
     - '3.52.1.1 `IOSurfaceRootUserClient`: tabla de 44 selectores localizada, validación real confirmada en los de mayor riesgo': paper/sec83/sec83-001-3-52-1-1-iosurfacerootuserclient-tabla-de-44-selectores-localizada-val.md
@@ -181,25 +199,6 @@ nav:
     - ? 3.52.28 Índice de "cómo funciona" individual del resto del catálogo (consolidado desde §3.52.18-27, sin investigación nueva)
       : paper/sec83/sec83-025-3-52-28-indice-de-como-funciona-individual-del-resto-del-catalogo-cons.md
     - '3.52.29 Cierre de cobertura: los 9 kexts del catálogo sin "Cómo funciona internamente" dedicado': paper/sec83/sec83-026-3-52-29-cierre-de-cobertura-los-9-kexts-del-catalogo-sin-como-funciona.md
-  - 9. Referencias verificadas (related work): paper/17-9-referencias-verificadas-related-work.md
-- Narrativa (blog):
-  - Introducción: blog-intro.md
-  - 'Alcance: dispositivo, modelo y motivación': blog/01-el-dispositivo-y-por-que-watchos-en-concreto.md
-  - Builds de firmware analizadas (7): blog/02-siete-builds-un-error-de-suposicion-incluido.md
-  - 'Cronología: introducción de CoreTrust/AppleImage4 (2017-2018)': blog/03-la-ventana-de-seis-meses.md
-  - Entornos de arranque alternativos (`osenvironments`): blog/04-entornos-de-arranque-que-no-existian-en-2017.md
-  - '`CoreTrust`: parser CMS/X.509': blog/05-coretrust-parsing-cms-escrito-a-mano-sin-apoyarse-en-boilerplate.md
-  - '`AppleImage4`: parser IMG4 y UserClient': blog/06-appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro.md
-  - 'AMFI y sandbox: reversing de código': blog/07-amfi-y-sandbox-de-strings-sueltos-a-codigo-real.md
-  - Barrido final de verificación (núcleo original): blog/08-el-barrido-final-confirmar-lo-que-ya-creia-saber-no-solo-repetirlo.md
-  - Bluetooth, sensores y `corecrypto`: blog/09-lo-que-hay-fuera-de-los-cuatro-kexts-principales-bluetooth-sensores-y-por-fin-co.md
-  - Notas adicionales sin impacto de seguridad: blog/10-cosas-que-me-han-parecido-interesantes-sin-mas-pretension.md
-  - Capturas de Ghidra (grupo 1): blog/11-capturas-reales.md
-  - 'Capturas de Ghidra (grupo 2): catálogo ampliado': blog/12-segunda-tanda-de-capturas-el-catalogo-ampliado-lwvm-healthdaemon-y-el-nucleo-del.md
-  - Barrido del catálogo completo: blog/13-ampliando-el-radio-el-resto-del-catalogo-y-el-hallazgo-que-no-esperaba.md
-  - Cierre del catálogo y `KDIURL` (bug de memoria): blog/14-cerrando-el-catalogo-cuarenta-candidatos-mas-y-el-primer-bug-de-memoria-real-de-.md
-  - Correcciones y cierres pendientes: blog/15-cerrando-los-hilos-que-quedaron-sueltos.md
-  - 'Auditoría de cobertura: 162/162 kexts': blog/16-el-162-de-162-de-verdad-la-auditoria-que-encontro-el-hueco-real.md
-  - 'CVE-2020-27951: investigación de localización': blog/17-ocho-meses-detras-de-una-cve-sin-nombre-publico.md
   - '`HealthDaemon`/ECG: entitlements y alcance': blog/18-el-hilo-que-trato-con-mas-cuidado-que-ningun-otro-ecg.md
+  - 9. Referencias verificadas (related work): paper/17-9-referencias-verificadas-related-work.md
   - Resumen de resultados: blog/19-balance-final.md

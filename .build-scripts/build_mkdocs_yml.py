@@ -12,35 +12,73 @@ nav_sec3 = json.loads((WIKI / ".build-scripts" / "nav_sec3.json").read_text())
 nav_sec83 = json.loads((WIKI / ".build-scripts" / "nav_sec83.json").read_text())
 nav_blog = json.loads((WIKI / ".build-scripts" / "nav_blog.json").read_text())
 
-paper_nav = []
-for title, path in nav_paper:
-    if path.startswith("paper/06-") or "hallazgo-central" in path:
-        # replaced by the sec3 group, skip (file was deleted)
-        continue
-    if "8-3-trabajo-pendiente-de-la-fase" in path:
-        continue
-    paper_nav.append({title: path})
-
+paper_by_path = {p: {t: p} for t, p in nav_paper}
 sec3_entries = [{t: p} for t, p in nav_sec3]
 sec83_entries = [{t: p} for t, p in nav_sec83]
-blog_entries = [{t: p} for t, p in nav_blog]
+blog_by_path = {p: {t: p} for t, p in nav_blog}
 
-# insert the §3 group right after "2. Hallazgos: cadena de arranque"
-final_paper_nav = []
-for entry in paper_nav:
-    final_paper_nav.append(entry)
-    title = list(entry.keys())[0]
-    if title.startswith("2. Hallazgos"):
-        final_paper_nav.append({"3. Hallazgo central (índice de kexts, 59 subsecciones)": sec3_entries})
-    if title.startswith("8.2 Resultado del diff"):
-        final_paper_nav.append({"8.3 Trabajo pendiente de la fase de catálogo (27 subsecciones)": sec83_entries})
+def P(suffix):
+    for p, entry in paper_by_path.items():
+        if p.endswith(suffix):
+            return entry
+    raise KeyError(suffix)
+
+def B(suffix):
+    for p, entry in blog_by_path.items():
+        if p.endswith(suffix):
+            return entry
+    raise KeyError(suffix)
+
+# Single unified, logically-ordered nav: whitepaper reference sections and
+# blog narrative chapters interleaved by topic, instead of two separate
+# top-level groups. No file content changes — purely a nav/presentation
+# reorganization.
+investigacion_nav = [
+    {"Introducción": "paper-intro.md"},
+    P("01-resumen-ejecutivo.md"),
+    P("02-glosario-rapido.md"),
+    P("03-0-etica-de-investigacion-responsible-research.md"),
+    {"Introducción (narrativa)": "blog-intro.md"},
+    B("01-el-dispositivo-y-por-que-watchos-en-concreto.md"),
+    P("04-1-metodologia.md"),
+    B("02-siete-builds-un-error-de-suposicion-incluido.md"),
+    P("05-2-hallazgos-cadena-de-arranque.md"),
+    B("03-la-ventana-de-seis-meses.md"),
+    B("04-entornos-de-arranque-que-no-existian-en-2017.md"),
+    P("07-4-hallazgo-nuevo-arquitectura-de-entornos-de-arranque-alternativos-anadida-entre.md"),
+    B("05-coretrust-parsing-cms-escrito-a-mano-sin-apoyarse-en-boilerplate.md"),
+    B("06-appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro.md"),
+    B("07-amfi-y-sandbox-de-strings-sueltos-a-codigo-real.md"),
+    B("08-el-barrido-final-confirmar-lo-que-ya-creia-saber-no-solo-repetirlo.md"),
+    {"3. Hallazgo central (índice de kexts, 59 subsecciones)": sec3_entries},
+    B("09-lo-que-hay-fuera-de-los-cuatro-kexts-principales-bluetooth-sensores-y-por-fin-co.md"),
+    B("10-cosas-que-me-han-parecido-interesantes-sin-mas-pretension.md"),
+    B("11-capturas-reales.md"),
+    B("12-segunda-tanda-de-capturas-el-catalogo-ampliado-lwvm-healthdaemon-y-el-nucleo-del.md"),
+    B("13-ampliando-el-radio-el-resto-del-catalogo-y-el-hallazgo-que-no-esperaba.md"),
+    B("14-cerrando-el-catalogo-cuarenta-candidatos-mas-y-el-primer-bug-de-memoria-real-de-.md"),
+    B("15-cerrando-los-hilos-que-quedaron-sueltos.md"),
+    B("16-el-162-de-162-de-verdad-la-auditoria-que-encontro-el-hueco-real.md"),
+    P("08-5-hallazgos-de-infraestructura-anti-downgrade.md"),
+    P("09-6-catalogo-de-daemons-de-espacio-de-usuario-string-level-limitacion-reconocida-e.md"),
+    P("10-6-1-catalogo-de-entitlements-privados-relacionados-con-salud-sensores-bluetooth-.md"),
+    P("11-6-2-los-kexts-de-hardware-detras-de-esos-entitlements-por-primera-vez-con-eviden.md"),
+    P("12-7-curiosidades-de-cultura-interna-sin-impacto-de-seguridad-valor-narrativo.md"),
+    P("13-8-trabajo-pendiente-real-no-resuelto-en-este-analisis.md"),
+    P("14-8-1-pista-de-investigacion-novedosa-cve-2020-27951-sin-writeup-publico.md"),
+    P("15-8-2-resultado-del-diff-6-2-9-vs-6-3-localizacion-negativa-pero-informativa.md"),
+    B("17-ocho-meses-detras-de-una-cve-sin-nombre-publico.md"),
+    {"8.3 Trabajo pendiente de la fase de catálogo (27 subsecciones)": sec83_entries},
+    B("18-el-hilo-que-trato-con-mas-cuidado-que-ningun-otro-ecg.md"),
+    P("17-9-referencias-verificadas-related-work.md"),
+    B("19-balance-final.md"),
+]
 
 nav = [
     {"Inicio": "index.md"},
     {"Mapa de arquitectura": "architecture.md"},
     {"Grafo de conceptos": "graph.md"},
-    {"Whitepaper técnico": [{"Introducción": "paper-intro.md"}] + final_paper_nav},
-    {"Narrativa (blog)": [{"Introducción": "blog-intro.md"}] + blog_entries},
+    {"Investigación": investigacion_nav},
 ]
 
 config = {

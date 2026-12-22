@@ -8,8 +8,8 @@ Ingeniería inversa del kernel (XNU) y sus kexts en **watchOS 6.3**, sobre un **
 ## Qué hay aquí
 
 - **[Mapa de arquitectura](architecture.md)**: cómo encajan entre sí los componentes del kernel: cadena de confianza de arranque, cifrado de almacenamiento, el patrón de coprocesador físico, y el estado de los candidatos de seguridad abiertos.
-- **[Whitepaper técnico](paper-intro.md)**: el documento de referencia, estilo académico-defensivo. 102 secciones, cobertura de los **162/162 kexts del catálogo** a nivel de clases `OSMetaClass` y superficie IPC, con el estado honesto de cada candidato de seguridad (confirmado seguro / candidato real sin explotar / sin resolver).
-- **[Narrativa (blog)](blog-intro.md)**: la misma investigación contada en primera persona, con el proceso real de reversing (incluidos los errores propios, los callejones sin salida, y cómo se corrigieron), más 60 capturas reales de Ghidra.
+- **[Grafo de conceptos](graph.md)**: vista de grafo de cómo se citan entre sí las páginas de la investigación.
+- **[Investigación](paper-intro.md)**: un único recorrido que intercala el relato en primera persona del proceso real (errores propios incluidos, más 60 capturas reales de Ghidra) con el documento de referencia técnico: 102 secciones, cobertura de los **162/162 kexts del catálogo** a nivel de clases `OSMetaClass` y superficie IPC, con el estado honesto de cada candidato de seguridad (confirmado seguro / candidato real sin explotar / sin resolver).
 
 ## Qué NO cubre (todavía)
 
