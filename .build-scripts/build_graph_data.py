@@ -34,9 +34,20 @@ def get_title(text):
         return code_m.group(1), full
     if section:
         return f"§{section}", full
-    plain = re.sub(r'`', '', rest)
+
+    plain = re.sub(r'`', '', rest).strip()
+    colon_m = re.match(r'^([^:]{3,30}):', plain)
+    if colon_m:
+        return colon_m.group(1).strip(), full
+    if len(plain) <= 24:
+        return plain, full
     words = plain.split()
-    return " ".join(words[:2]), full
+    short = words[0]
+    for w in words[1:]:
+        if len(short) + 1 + len(w) > 24:
+            break
+        short += " " + w
+    return short, full
 
 nodes = {}
 id_for_path = {}
