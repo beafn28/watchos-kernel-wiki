@@ -31,7 +31,7 @@ Nada de lo anterior cierra el trabajo del todo. Queda fuera, por ahora:
 
 - Firmware de coprocesadores físicos (SEP, chip WiFi Broadcom, BT/NFC): solo se analizó el *driver* del kernel que habla con ellos, no su propio código interno.
 - iBoot / bootloader.
-- Auditoría selector-a-selector completa de todos los `UserClient`: quedan ~9 candidatos reales documentados pero sin cerrar, todos dependientes de dispositivo físico o de símbolos de kernel-proper no disponibles en este corpus.
+- Auditoría selector-a-selector completa de todos los `UserClient`: quedan 9 candidatos reales documentados, uno por uno, en el [mapa de arquitectura](architecture.md#4-estado-de-los-candidatos-de-seguridad-abiertos), sin cerrar porque cada uno depende de dispositivo físico o de símbolos de kernel-proper no disponibles en este corpus.
 
 ## Ética de la investigación
 
