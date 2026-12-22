@@ -32,8 +32,6 @@ def get_title(text):
     code_m = re.search(r'`([^`]+)`', rest)
     if code_m:
         return code_m.group(1), full
-    if section:
-        return f"§{section}", full
 
     plain = re.sub(r'`', '', rest).strip()
     colon_m = re.match(r'^([^:]{3,30}):', plain)
@@ -46,7 +44,15 @@ def get_title(text):
     for w in words[1:]:
         if len(short) + 1 + len(w) > 24:
             break
+        if w.startswith("(") or w.startswith("["):
+            break
         short += " " + w
+
+    STOPWORDS = {"de", "del", "y", "el", "la", "los", "las", "en", "con", "a", "un", "una"}
+    short_words = short.split()
+    while len(short_words) > 1 and short_words[-1].lower() in STOPWORDS:
+        short_words.pop()
+    short = " ".join(short_words)
     return short, full
 
 nodes = {}
