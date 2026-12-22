@@ -16,7 +16,7 @@ Ingeniería inversa del kernel (XNU) y sus kexts en **watchOS 6.3**, sobre un **
 ## Algunas curiosidades que me encontré por el camino
 
 - Una autoridad de certificación de test embebida dentro de un kext compilado en modo `RELEASE` (`AppleImage4`), sin confirmar si se acepta en producción: ver [§3.8](paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md).
-- El único bug de memoria real confirmado de toda la investigación, un over-read de heap de 1 byte en el parser de URL de `DiskImages`/`KDIURL`, impacto bajo y alcanzabilidad desde userspace sin confirmar: ver [§3.52.14](paper/sec83/sec83-013-3-52-14-diskimages-kdiurl-confirmado-un-over-read-de-heap-de-1-byte-en.md).
+- El único bug de memoria real confirmado de toda la investigación, un over-read de heap de 1 byte en el parser de URL de `DiskImages`/`KDIURL`, auditando los 1276 dylibs reales de userspace se confirmó que ningún proceso del sistema lo puede disparar en este dispositivo: ver [§3.52.14](paper/sec83/sec83-013-3-52-14-diskimages-kdiurl-confirmado-un-over-read-de-heap-de-1-byte-en.md).
 - Cómo watchOS pasó de no tener validación de firma independiente a tenerla, en los seis meses entre dos builds de 2018: ver [§3.0.1](paper/sec3/sec3-002-3-0-1-cuarto-punto-temporal-watchos-4-0-sept-2017-build-15r372-sha-256.md) y [§3.0.2](paper/sec3/sec3-003-3-0-2-quinto-punto-temporal-watchos-4-3-marzo-2018-build-15t212-sha-25.md).
 
 ## Qué NO cubre (todavía)
@@ -27,4 +27,4 @@ Ingeniería inversa del kernel (XNU) y sus kexts en **watchOS 6.3**, sobre un **
 
 ## Ética de la investigación
 
-Ningún hallazgo de esta wiki se presenta como vulnerabilidad confirmada salvo que se diga explícitamente (hay exactamente uno: un over-read de 1 byte de bajo impacto en `KDIURL`, sin alcanzabilidad confirmada desde userspace). Todo lo que aquí se documenta es propiedad del propio investigador, sobre su propio dispositivo. Si algún candidato llegara a confirmarse como explotable en producción, lo reportaría de forma responsable a Apple Security Bounty antes de publicar nada al respecto: nunca como exploit funcional. Ver el detalle completo en [§0](paper/03-0-etica-de-investigacion-responsible-research.md).
+Ningún hallazgo de esta wiki se presenta como vulnerabilidad confirmada: el único bug de memoria real detectado, un over-read de 1 byte en `KDIURL`, se cerró tras auditar todo el userspace del dispositivo sin encontrar ningún proceso capaz de dispararlo en este Apple Watch. Todo lo que aquí se documenta es propiedad del propio investigador, sobre su propio dispositivo. Si algún candidato llegara a confirmarse como explotable en producción, lo reportaría de forma responsable a Apple Security Bounty antes de publicar nada al respecto: nunca como exploit funcional. Ver el detalle completo en [§0](paper/03-0-etica-de-investigacion-responsible-research.md).

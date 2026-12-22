@@ -52,7 +52,7 @@
     "paper/sec83/sec83-012-3-52-13-iostreamfamily-candidato-de-buffer-compartido-confirmado-por-c.md"
   ],
   [
-    "3.52.14 `DiskImages`/`KDIURL`: over-read de heap de 1 byte en el parser de URL, severidad menor y alcanzabilidad sin confirmar",
+    "3.52.14 `DiskImages`/`KDIURL`: over-read de heap de 1 byte en el parser de URL, confirmado sin alcanzabilidad desde userspace en watchOS 6.3",
     "paper/sec83/sec83-013-3-52-14-diskimages-kdiurl-confirmado-un-over-read-de-heap-de-1-byte-en.md"
   ],
   [

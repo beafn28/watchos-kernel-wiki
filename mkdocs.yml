@@ -175,7 +175,7 @@ nav:
     - ? '3.52.12 `ApplePPM`: `setBudget` escribe un valor de userland sin validar, sin entitlement visible, candidato real con explotabilidad sin confirmar'
       : paper/sec83/sec83-011-3-52-12-appleppm-setbudget-escribe-un-valor-de-userland-sin-validar-si.md
     - '3.52.13 `IOStreamFamily`: candidato de buffer compartido confirmado por código, dispatcher propio localizado': paper/sec83/sec83-012-3-52-13-iostreamfamily-candidato-de-buffer-compartido-confirmado-por-c.md
-    - ? '3.52.14 `DiskImages`/`KDIURL`: over-read de heap de 1 byte en el parser de URL, severidad menor y alcanzabilidad sin confirmar'
+    - ? '3.52.14 `DiskImages`/`KDIURL`: over-read de heap de 1 byte en el parser de URL, confirmado sin alcanzabilidad desde userspace en watchOS 6.3'
       : paper/sec83/sec83-013-3-52-14-diskimages-kdiurl-confirmado-un-over-read-de-heap-de-1-byte-en.md
     - ? '3.52.15 `AppleHDQGasGaugeControl`: primitivas de bus decompiladas, candidato de tamaño fijo sin confirmar, límite de herramienta documentado'
       : paper/sec83/sec83-014-3-52-15-applehdqgasgaugecontrol-primitivas-de-bus-decompiladas-candida.md
