@@ -54,7 +54,7 @@ nav:
 - Grafo de conceptos: graph.md
 - Investigación:
   - Introducción: paper-intro.md
-  - Punto de partida:
+  - Alcance y metodología:
     - Resumen ejecutivo: paper/01-resumen-ejecutivo.md
     - Glosario rápido: paper/02-glosario-rapido.md
     - 0. Ética de investigación (Responsible Research): paper/03-0-etica-de-investigacion-responsible-research.md
@@ -141,7 +141,7 @@ nav:
     - '3.51 `LSKDIOKit`: el único binario del catálogo analizado con ofuscación deliberada de flujo de control': paper/sec3/sec3-056-3-51-lskdiokit-el-unico-binario-del-catalogo-analizado-con-ofuscacion.md
     - '3.52 Verificación de calidad del descarte masivo del triage: un candidato recuperado': paper/sec3/sec3-057-3-52-verificacion-de-calidad-del-descarte-masivo-del-triage-un-candida.md
     - '3.52.1 Segunda tanda de verificación de calidad: la subestimación es sistemática, no un caso aislado': paper/sec3/sec3-058-3-52-1-segunda-ronda-de-verificacion-de-calidad-la-subestimacion-es-si.md
-  - El resto del catálogo, kext a kext:
+  - Resto del catálogo de kexts:
     - Bluetooth, sensores y `corecrypto`: blog/09-lo-que-hay-fuera-de-los-cuatro-kexts-principales-bluetooth-sensores-y-por-fin-co.md
     - Notas adicionales sin impacto de seguridad: blog/10-cosas-que-me-han-parecido-interesantes-sin-mas-pretension.md
     - Capturas de Ghidra (grupo 1): blog/11-capturas-reales.md
@@ -204,7 +204,7 @@ nav:
     - ? 3.52.28 Índice de "cómo funciona" individual del resto del catálogo (consolidado desde §3.52.18-27, sin investigación nueva)
       : paper/sec83/sec83-025-3-52-28-indice-de-como-funciona-individual-del-resto-del-catalogo-cons.md
     - '3.52.29 Cierre de cobertura: los 9 kexts del catálogo sin "Cómo funciona internamente" dedicado': paper/sec83/sec83-026-3-52-29-cierre-de-cobertura-los-9-kexts-del-catalogo-sin-como-funciona.md
-  - Cierre:
+  - Cierre y referencias:
     - '`HealthDaemon`/ECG: entitlements y alcance': blog/18-el-hilo-que-trato-con-mas-cuidado-que-ningun-otro-ecg.md
     - 9. Referencias verificadas (related work): paper/17-9-referencias-verificadas-related-work.md
     - Resumen de resultados: blog/19-balance-final.md

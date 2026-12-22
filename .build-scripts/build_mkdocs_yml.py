@@ -35,7 +35,7 @@ def B(suffix):
 # changes — purely a nav/presentation reorganization.
 investigacion_nav = [
     {"Introducción": "paper-intro.md"},
-    {"Punto de partida": [
+    {"Alcance y metodología": [
         P("01-resumen-ejecutivo.md"),
         P("02-glosario-rapido.md"),
         P("03-0-etica-de-investigacion-responsible-research.md"),
@@ -56,7 +56,7 @@ investigacion_nav = [
         B("08-el-barrido-final-confirmar-lo-que-ya-creia-saber-no-solo-repetirlo.md"),
     ]},
     {"Catálogo de kexts: índice completo": sec3_entries},
-    {"El resto del catálogo, kext a kext": [
+    {"Resto del catálogo de kexts": [
         B("09-lo-que-hay-fuera-de-los-cuatro-kexts-principales-bluetooth-sensores-y-por-fin-co.md"),
         B("10-cosas-que-me-han-parecido-interesantes-sin-mas-pretension.md"),
         B("11-capturas-reales.md"),
@@ -80,7 +80,7 @@ investigacion_nav = [
         B("17-ocho-meses-detras-de-una-cve-sin-nombre-publico.md"),
     ]},
     {"Verificación final del catálogo": sec83_entries},
-    {"Cierre": [
+    {"Cierre y referencias": [
         B("18-el-hilo-que-trato-con-mas-cuidado-que-ningun-otro-ecg.md"),
         P("17-9-referencias-verificadas-related-work.md"),
         B("19-balance-final.md"),
