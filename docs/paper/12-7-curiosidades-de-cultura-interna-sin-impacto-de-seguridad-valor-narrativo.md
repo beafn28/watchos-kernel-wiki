@@ -1,6 +1,6 @@
 ## 7. Cultura interna (sin impacto de seguridad)
 
-- `eightball.apple.com/luna/...`: mensaje de debug interno filtrado a producción, referencia al codename histórico **"Purple"** (proyecto iPhone original) seguía usándose para el subsistema WiFi en 2017, y nombre de wiki interna **"Luna"**.
+- `eightball.apple.com/luna/...`: mensaje de debug interno filtrado a producción, referencia al codename histórico **"Purple"** (proyecto iPhone original), que seguía usándose para el subsistema WiFi en 2017, y nombre de wiki interna **"Luna"**.
 - `pdb699.apple.com`: sello de build estándar (`root@hostname...fecha`), confirma convención de nombres de máquinas de build internas.
 - `panic.apple.com`: string oficial de cara al usuario, no es hallazgo de seguridad.
 - Codenames de hardware interno confirmados en kexts: `IOBorealisOwl`, `AppleOsmiumHIDEventService`, `ApplePlatinumDevice`, `AppleBerylliumDisplayPMU`.

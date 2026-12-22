@@ -16,7 +16,7 @@ cmp  r0, r3          ; si el resultado es MENOR que un operando, hubo overflow
 blo.w 0x80612e36     ; salta si hubo overflow
 ```
 
-y en `0x80612e36` hay, literalmente, una instrucción `trap` (Thumb `UDF`). No un manejador de error, no un código de retorno: un abort inmediato de instrucción indefinida. Decompilado con Ghidra, el decompilador nombra esa instrucción como la pseudo-función `software_udf(codigo, direccion)`, confirmación independiente, por el propio desensamblador y no solo por el opcode crudo en bruto, de que es exactamente eso.
+y en `0x80612e36` hay, literalmente, una instrucción `trap` (Thumb `UDF`). No un manejador de error, no un código de retorno: un abort inmediato de instrucción indefinida. Decompilado con Ghidra, el decompilador nombra esa instrucción como la pseudo-función `software_udf(codigo, direccion)`, confirmación independiente, por el propio desensamblador y no solo por el opcode en bruto, de que es exactamente eso.
 
 Este patrón aparece **nueve veces** solo dentro de CoreTrust, revisado función por función hasta cubrir las 54 que tiene el binario (26 de ellas son trampolines triviales de 16 bytes, ya catalogados; de las 28 funciones con lógica real, prácticamente todas las que tocan bytes de entrada no confiable llevan este chequeo). Sumado a las 27 que tiene `AppleImage4`, da 36 sitios de fail-fast entre los dos kexts. Con solo estos dos kexts no puedo decir que sea "el estilo de Apple" en general (eso sería generalizar de dos casos a todo un ecosistema), pero sí puedo decir que no es casualidad dentro de estos dos: es un patrón consistente, repetido docenas de veces, compartido por dos binarios compilados y enlazados por separado.
 
