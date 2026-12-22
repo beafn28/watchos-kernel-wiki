@@ -1,6 +1,6 @@
 # watchOS Kernel Wiki: Apple Watch Series 2 (`Watch2,3`)
 
-Esta wiki nace de una carencia concreta: apenas existe documentación técnica pública sobre el kernel de watchOS, a diferencia de iOS y macOS. Empecé mirando el único Apple Watch que tenía a mano, el mío, por curiosidad, sin un objetivo fijado de antemano, y de ahí salió esta investigación.
+Esta wiki nace de una carencia concreta: apenas existe documentación técnica pública sobre el kernel de watchOS, a diferencia de iOS y macOS. Es una desproporción curiosa: el Apple Watch es, con diferencia, el smartwatch más comprado y más usado del mercado (en torno al 23% de la cuota global de smartwatches según Counterpoint Research), y aun así recibe muy poca atención de investigadores de seguridad en comparación con el resto del ecosistema Apple. Empecé mirando el único Apple Watch que tenía a mano, el mío, por curiosidad, sin un objetivo fijado de antemano, y de ahí salió esta investigación.
 
 Ingeniería inversa del kernel (XNU) y sus kexts en **watchOS 6.3**, sobre un **Apple Watch Series 2 de 38mm, modelo `Watch2,3`** (chip `S1P`/`T8002`, ARMv7k) propiedad del investigador. Investigación de seguridad autorizada, sin jailbreak y sin dispositivo comprometido: todo el análisis es estático, sobre el kernelcache y los kexts extraídos del firmware público de Apple.
 
