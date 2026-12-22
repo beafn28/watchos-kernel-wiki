@@ -26,7 +26,7 @@ function initConceptGraph() {
             group: n.group,
             value: 1 + n.connections,
             color: groupColors[n.group] || "#7a7a7a",
-            font: { color: "#ffffff", size: 12 },
+            font: { color: "#1a1a1a", size: 12, strokeWidth: 3, strokeColor: "#ffffff" },
             path: n.path,
           };
         })
