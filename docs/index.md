@@ -1,5 +1,7 @@
 # watchOS Kernel Wiki: Apple Watch Series 2 (`Watch2,3`)
 
+Esta wiki nace de una carencia concreta: apenas existe documentación técnica pública sobre el kernel de watchOS, a diferencia de iOS y macOS. Empecé mirando el único Apple Watch que tenía a mano, el mío, por curiosidad, sin un objetivo fijado de antemano, y de ahí salió esta investigación.
+
 Ingeniería inversa del kernel (XNU) y sus kexts en **watchOS 6.3**, sobre un **Apple Watch Series 2 de 38mm, modelo `Watch2,3`** (chip `S1P`/`T8002`, ARMv7k) propiedad del investigador. Investigación de seguridad autorizada, sin jailbreak y sin dispositivo comprometido: todo el análisis es estático, sobre el kernelcache y los kexts extraídos del firmware público de Apple.
 
 !!! warning "Alcance exacto: léelo antes de citar nada de aquí"
@@ -10,6 +12,12 @@ Ingeniería inversa del kernel (XNU) y sus kexts en **watchOS 6.3**, sobre un **
 - **[Mapa de arquitectura](architecture.md)**: cómo encajan entre sí los componentes del kernel: cadena de confianza de arranque, cifrado de almacenamiento, el patrón de coprocesador físico, y el estado de los candidatos de seguridad abiertos.
 - **[Grafo de conceptos](graph.md)**: vista de grafo de cómo se citan entre sí las páginas de la investigación.
 - **[Investigación](paper-intro.md)**: un único recorrido que intercala el relato en primera persona del proceso real (errores propios incluidos, más 60 capturas reales de Ghidra) con el documento de referencia técnico: 102 secciones, cobertura de los **162/162 kexts del catálogo** a nivel de clases `OSMetaClass` y superficie IPC, con el estado honesto de cada candidato de seguridad (confirmado seguro / candidato real sin explotar / sin resolver).
+
+## Hallazgos principales
+
+- Una **autoridad de certificación de test embebida dentro de un kext compilado en modo `RELEASE`** (`AppleImage4`), sin confirmar si se acepta en producción: ver [§3.8](paper/sec3/sec3-011-3-8-los-certificados-raiz-reales-embebidos-en-appleimage4-incluida-una.md).
+- El **único bug de memoria real confirmado** de toda la investigación, un over-read de heap de 1 byte en el parser de URL de `DiskImages`/`KDIURL`, impacto bajo y alcanzabilidad desde userspace sin confirmar: ver [§3.52.14](paper/sec83/sec83-013-3-52-14-diskimages-kdiurl-confirmado-un-over-read-de-heap-de-1-byte-en.md).
+- La **reconstrucción completa de cómo watchOS pasó de no tener validación de firma independiente a tenerla**, en los seis meses entre dos builds de 2018: ver [§3.0.1](paper/sec3/sec3-002-3-0-1-cuarto-punto-temporal-watchos-4-0-sept-2017-build-15r372-sha-256.md) y [§3.0.2](paper/sec3/sec3-003-3-0-2-quinto-punto-temporal-watchos-4-3-marzo-2018-build-15t212-sha-25.md).
 
 ## Qué NO cubre (todavía)
 
