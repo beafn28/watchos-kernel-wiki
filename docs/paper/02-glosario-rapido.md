@@ -2,6 +2,7 @@
 
 Términos técnicos usados constantemente en este documento, para quien no sea experto en IOKit/XNU:
 
+- **build:** una compilación concreta y exacta del firmware, identificada por un código interno de Apple (p. ej. `17U208`), distinto del número de versión visible al usuario (p. ej. "watchOS 6.3"). Dos builds pueden compartir el mismo número de versión visible y aun así ser compilaciones distintas; el documento siempre cita la build exacta, no solo la versión, porque el catálogo de kexts y su contenido cambian de una build a otra.
 - **kext (kernel extension):** módulo de código que se carga dentro del kernel de macOS/iOS/watchOS (XNU) para dar soporte a un driver o subsistema concreto; es la unidad básica de análisis de todo este documento.
 - **kernelcache:** imagen binaria que empaqueta el kernel XNU junto con todos los kexts necesarios para arrancar, ya enlazados entre sí ("prelinked"); es el principal objeto analizado en esta investigación.
 - **IOKit:** framework de Apple (en C++) sobre el que se construyen casi todos los drivers de macOS/iOS/watchOS; define las clases base (`IOService`, `IOUserClient`, etc.) que aparecen en todo el documento.
