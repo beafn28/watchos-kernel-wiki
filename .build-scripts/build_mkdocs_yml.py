@@ -38,7 +38,6 @@ investigacion_nav = [
     P("01-resumen-ejecutivo.md"),
     P("02-glosario-rapido.md"),
     P("03-0-etica-de-investigacion-responsible-research.md"),
-    {"Introducción (narrativa)": "blog-intro.md"},
     B("01-el-dispositivo-y-por-que-watchos-en-concreto.md"),
     P("04-1-metodologia.md"),
     B("02-siete-builds-un-error-de-suposicion-incluido.md"),
