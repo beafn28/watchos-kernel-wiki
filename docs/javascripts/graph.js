@@ -22,11 +22,11 @@ function initConceptGraph() {
           return {
             id: n.id,
             label: n.label,
-            title: n.label,
+            title: n.title || n.label,
             group: n.group,
             value: 1 + n.connections,
             color: groupColors[n.group] || "#7a7a7a",
-            font: { color: "#1a1a1a", size: 12, strokeWidth: 3, strokeColor: "#ffffff" },
+            font: { color: "#1a1a1a", strokeWidth: 3, strokeColor: "#ffffff" },
             path: n.path,
           };
         })
@@ -40,18 +40,22 @@ function initConceptGraph() {
         {
           nodes: {
             shape: "dot",
-            scaling: { min: 6, max: 28 },
+            scaling: {
+              min: 6,
+              max: 28,
+              label: { enabled: true, min: 10, max: 20 },
+            },
             borderWidth: 1,
           },
           edges: {
-            color: { color: "#9a9a9a", opacity: 0.35 },
+            color: { color: "#9a9a9a", opacity: 0.3 },
             width: 0.5,
             smooth: { type: "continuous" },
           },
           physics: {
             solver: "forceAtlas2Based",
-            forceAtlas2Based: { gravitationalConstant: -60, springLength: 90, springConstant: 0.03 },
-            stabilization: { iterations: 150 },
+            forceAtlas2Based: { gravitationalConstant: -90, springLength: 140, springConstant: 0.02, avoidOverlap: 0.8 },
+            stabilization: { iterations: 200 },
           },
           interaction: { hover: true, tooltipDelay: 150 },
         }

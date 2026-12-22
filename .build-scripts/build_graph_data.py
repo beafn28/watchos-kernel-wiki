@@ -20,9 +20,10 @@ def category(path):
 def get_title(text):
     m = re.search(r'^#{1,4}\s+(.+)$', text, re.MULTILINE)
     if not m:
-        return None
+        return None, None
     raw = m.group(1).strip()
     raw = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', raw)
+    full = re.sub(r'`', '', raw)
 
     num_m = re.match(r'^(\d+(?:\.\d+)*)\.?\s+(.*)$', raw)
     section = num_m.group(1) if num_m else None
@@ -30,29 +31,27 @@ def get_title(text):
 
     code_m = re.search(r'`([^`]+)`', rest)
     if code_m:
-        short = code_m.group(1)
-    else:
-        plain = re.sub(r'`', '', rest)
-        words = plain.split()
-        short = " ".join(words[:5])
-        if len(words) > 5:
-            short += "..."
-
+        return code_m.group(1), full
     if section:
-        return f"§{section} {short}"
-    return short
+        return f"§{section}", full
+    plain = re.sub(r'`', '', rest)
+    words = plain.split()
+    return " ".join(words[:2]), full
 
 nodes = {}
 id_for_path = {}
 nid = 0
 for f in all_md:
     text = f.read_text(encoding="utf-8")
-    title = get_title(text) or f.stem
+    short, full = get_title(text)
+    short = short or f.stem
+    full = full or f.stem
     rel = str(f.relative_to(DOCS))
     cat = category(f)
     nodes[rel] = {
         "id": nid,
-        "label": title,
+        "label": short,
+        "title": full,
         "group": cat,
         "path": rel,
         "connections": 0,
