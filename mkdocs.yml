@@ -53,7 +53,6 @@ nav:
 - Mapa de arquitectura: architecture.md
 - Grafo de conceptos: graph.md
 - Investigación:
-  - Introducción: paper-intro.md
   - Alcance y metodología:
     - Resumen ejecutivo: paper/01-resumen-ejecutivo.md
     - Glosario rápido: paper/02-glosario-rapido.md

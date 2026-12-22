@@ -1,6 +1,6 @@
 # Mapa de arquitectura
 
-Vista de conjunto de cómo encajan entre sí los componentes del kernel de watchOS 6.3 (`Watch2,3`) ya documentados en el [whitepaper](paper-intro.md). Cada nodo enlaza a la página donde se decompiló/confirmó ese componente: nada de lo que aparece aquí es una relación inferida sin evidencia de código, salvo que el propio texto de la página lo marque explícitamente como inferencia.
+Vista de conjunto de cómo encajan entre sí los componentes del kernel de watchOS 6.3 (`Watch2,3`) ya documentados en la [investigación](paper/01-resumen-ejecutivo.md). Cada nodo enlaza a la página donde se decompiló/confirmó ese componente: nada de lo que aparece aquí es una relación inferida sin evidencia de código, salvo que el propio texto de la página lo marque explícitamente como inferencia.
 
 ## 1. Cadena de confianza de arranque y firma de código
 
@@ -77,7 +77,6 @@ graph TD
     direction LR
     classDef open stroke:#b91c1c,stroke-width:3px;
     classDef closed stroke:#15803d,stroke-width:3px;
-    classDef mem stroke:#b45309,stroke-width:3px;
 
     AUTH["AppleAuthCP<br/>bcopy sin clamp"]:::open
     MUX["usbmux<br/>asimetría handleMuxTCPInput"]:::open
@@ -88,7 +87,6 @@ graph TD
     ACC["IOAccessoryManager::startTransmit<br/>copia sin clamp, sin gate"]:::open
     APFS["apfs.kext<br/>Tabla B sin atribuir (7 intentos)"]:::open
     SDIO["AppleSDIOA7Firmware<br/>dispatcher RTOS sin decompilar"]:::open
-    KDI["KDIURL<br/>over-read de 1 byte"]:::mem
 
     click AUTH "../paper/sec3/sec3-032-3-28-appleauthcp-y-provinfoiokit-autenticacion-de-accesorios-mfi-y-un-/"
     click MUX "../paper/sec3/sec3-033-3-29-la-pila-usb-hipotesis-de-superficie-minima-refutada-no-confirmada/"
@@ -96,4 +94,4 @@ graph TD
     click APFS "../paper/sec3/sec3-031-3-27-apfs-kext-y-encryptedblockstorage-se-cierra-la-cadena-de-cifrado-/"
 ```
 
-Borde rojo (`open`): candidato real sin cerrar en ninguna dirección. Borde ámbar (`mem`): único bug de memoria confirmado, impacto bajo, alcanzabilidad sin confirmar. Ninguno con borde verde porque, por diseño, este grafo solo lista lo que sigue abierto: ver el [whitepaper](paper-intro.md) para la lista completa de hallazgos ya cerrados como confirmados seguros.
+Borde rojo (`open`): candidato real sin cerrar en ninguna dirección. Ninguno con borde verde porque, por diseño, este grafo solo lista lo que sigue abierto: ver la [investigación](paper/01-resumen-ejecutivo.md) para la lista completa de hallazgos ya cerrados como confirmados seguros, incluido el único bug de memoria confirmado de todo el trabajo (`KDIURL`, cerrado sin alcanzabilidad desde userspace tras auditar los 1276 dylibs reales del runtime, ver [§3.52.14](paper/sec83/sec83-013-3-52-14-diskimages-kdiurl-confirmado-un-over-read-de-heap-de-1-byte-en.md)).

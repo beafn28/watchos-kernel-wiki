@@ -34,7 +34,6 @@ def B(suffix):
 # chapters stay interleaved by topic within each group. No file content
 # changes — purely a nav/presentation reorganization.
 investigacion_nav = [
-    {"Introducción": "paper-intro.md"},
     {"Alcance y metodología": [
         P("01-resumen-ejecutivo.md"),
         P("02-glosario-rapido.md"),

@@ -7,11 +7,21 @@ Ingeniería inversa del kernel (XNU) y sus kexts en **watchOS 6.3**, sobre un **
 !!! warning "Alcance exacto: léelo antes de citar nada de aquí"
     Todo lo documentado en esta wiki corresponde a **watchOS 6.3 (build 17U208) en el modelo `Watch2,3`**, salvo que una página diga explícitamente otra build. El catálogo de kexts **no es el mismo** en builds anteriores (158 en watchOS 5.0, menos en 3.2.3/4.0, ver [§3.2](paper/sec3/sec3-005-3-2-poda-de-superficie-de-ataque-drivers-eliminados.md)) y **nada de esto se ha verificado en otro modelo** de Apple Watch (Series 1, 3, 4...). Tratar esto como válido para "el Apple Watch" en general, sin matizar versión y modelo, sería inexacto.
 
+## Cómo se construyó esto
+
+El análisis es estático de principio a fin: se trabaja directamente sobre el kernelcache y los kexts extraídos de firmware público de Apple, descargado con `ipsw` y examinado con `otool`, `capstone` y Ghidra, en modo headless primero y con interfaz gráfica después para los binarios que lo justificaban.
+
+El corpus cubre siete builds de watchOS, desde 3.2.3 (2017) hasta 6.3 (2020), lo que permite tratar el software del dispositivo como un objeto que cambia en el tiempo en vez de como una fotografía estática: se puede fechar con precisión cuándo se introdujo cada componente de seguridad, cuándo se retiró cada driver heredado, y correlacionar esos cambios con las propias notas de versión públicas de Apple.
+
+El núcleo del trabajo son `CoreTrust` y `AppleImage4`, los dos kexts que validan la firma de todo lo que el kernel ejecuta: las 235 funciones de ambos (54 y 181 respectivamente) están decompiladas en su totalidad, no solo las que parecían relevantes a primera vista. A partir de ahí el análisis se extiende al resto del catálogo de watchOS 6.3: los 162 kexts quedan identificados y catalogados (clases `OSMetaClass` reales y superficie IPC expuesta vía `IOUserClient`), pero no todos con el mismo nivel de profundidad. Un subconjunto adicional, documentado explícitamente sección por sección, recibió decompilación función por función igual que los dos núcleos de seguridad; el resto se verificó por presencia de símbolos y strings de depuración, suficiente para descartar o priorizar, pero sin leer su lógica interna. Cada sección del documento declara en qué nivel de los tres se encuentra el componente que trata, para que la profundidad real del análisis sea verificable y no se dé por supuesta.
+
+El documento distingue en todo momento tres niveles de certeza: lo que está confirmado directamente por código decompilado, lo que es una interpretación razonable mientras no se demuestre lo contrario, y lo que se intentó y no llegó a resolverse. Esa distinción no es un detalle de estilo: es la única forma honesta de presentar un trabajo de este tipo, y por eso cada hallazgo relevante indica explícitamente en cuál de los tres niveles se encuentra. Ningún candidato de seguridad se presenta como vulnerabilidad confirmada salvo que el propio texto lo diga de forma explícita; el criterio completo y las limitaciones del análisis estático están en [§0, Ética de investigación](paper/03-0-etica-de-investigacion-responsible-research.md).
+
 ## Qué hay aquí
 
 - **[Mapa de arquitectura](architecture.md)**: cómo encajan entre sí los componentes del kernel: cadena de confianza de arranque, cifrado de almacenamiento, el patrón de coprocesador físico, y el estado de los candidatos de seguridad abiertos.
 - **[Grafo de conceptos](graph.md)**: vista de grafo de cómo se citan entre sí las páginas de la investigación.
-- **[Investigación](paper-intro.md)**: un único recorrido que intercala el relato en primera persona del proceso real, errores propios incluidos, con el documento de referencia técnico: cobertura de los **162/162 kexts del catálogo** a nivel de clases `OSMetaClass` y superficie IPC, con el estado honesto de cada candidato de seguridad (confirmado seguro / candidato real sin explotar / sin resolver).
+- **[Investigación](paper/01-resumen-ejecutivo.md)**: un único recorrido que intercala el relato en primera persona del proceso real, errores propios incluidos, con el documento de referencia técnico: cobertura de los **162/162 kexts del catálogo** a nivel de clases `OSMetaClass` y superficie IPC, con el estado honesto de cada candidato de seguridad (confirmado seguro / candidato real sin explotar / sin resolver).
 
 ## Algunas curiosidades que me encontré por el camino
 
