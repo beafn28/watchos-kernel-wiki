@@ -71,7 +71,7 @@ nav:
     - '`AppleImage4`: parser IMG4 y UserClient': blog/06-appleimage4-la-clase-iokit-que-si-es-y-lo-que-hay-dentro.md
     - 'AMFI y sandbox: reversing de código': blog/07-amfi-y-sandbox-de-strings-sueltos-a-codigo-real.md
     - Barrido final de verificación (núcleo original): blog/08-el-barrido-final-confirmar-lo-que-ya-creia-saber-no-solo-repetirlo.md
-  - 3. Hallazgo central (índice de kexts, 59 subsecciones):
+  - 'Catálogo de kexts: índice completo':
     - '3. Hallazgo central: evolución de componentes de seguridad del kernel (2017 → 2020)': paper/sec3/sec3-00-index.md
     - 3.0 Resolución temporal con tres puntos de referencia: paper/sec3/sec3-001-3-0-resolucion-temporal-de-tres-puntos-actualizacion-se-anadio-un-punt.md
     - ? '3.0.1 Cuarto punto temporal: watchOS 4.0 (sept. 2017, build 15R372, SHA-256 `32da4813838d178bbdbfd214f75050ba3f60b274612d19ca9cbd7c83f6a04589`)'
@@ -161,7 +161,7 @@ nav:
     - 8.1 CVE-2020-27951 (sin writeup público): paper/14-8-1-pista-de-investigacion-novedosa-cve-2020-27951-sin-writeup-publico.md
     - '8.2 Resultado del diff 6.2.9 vs 6.3: localización negativa': paper/15-8-2-resultado-del-diff-6-2-9-vs-6-3-localizacion-negativa-pero-informativa.md
     - 'CVE-2020-27951: investigación de localización': blog/17-ocho-meses-detras-de-una-cve-sin-nombre-publico.md
-  - 8.3 Trabajo pendiente de la fase de catálogo (27 subsecciones):
+  - Verificación final del catálogo:
     - '8.3 Trabajo pendiente de la fase de catálogo (§3.18 en adelante): consolidado, para no repetirlo más adelante': paper/sec83/sec83-00-index.md
     - '3.52.1.1 `IOSurfaceRootUserClient`: tabla de 44 selectores localizada, validación real confirmada en los de mayor riesgo': paper/sec83/sec83-001-3-52-1-1-iosurfacerootuserclient-tabla-de-44-selectores-localizada-val.md
     - ? '3.52.2 `AppleJPEGDriver`: las strings de overflow son logging a posteriori, no un check preventivo, candidato sin confirmar'

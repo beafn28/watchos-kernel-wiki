@@ -55,7 +55,7 @@ investigacion_nav = [
         B("07-amfi-y-sandbox-de-strings-sueltos-a-codigo-real.md"),
         B("08-el-barrido-final-confirmar-lo-que-ya-creia-saber-no-solo-repetirlo.md"),
     ]},
-    {"3. Hallazgo central (índice de kexts, 59 subsecciones)": sec3_entries},
+    {"Catálogo de kexts: índice completo": sec3_entries},
     {"El resto del catálogo, kext a kext": [
         B("09-lo-que-hay-fuera-de-los-cuatro-kexts-principales-bluetooth-sensores-y-por-fin-co.md"),
         B("10-cosas-que-me-han-parecido-interesantes-sin-mas-pretension.md"),
@@ -79,7 +79,7 @@ investigacion_nav = [
         P("15-8-2-resultado-del-diff-6-2-9-vs-6-3-localizacion-negativa-pero-informativa.md"),
         B("17-ocho-meses-detras-de-una-cve-sin-nombre-publico.md"),
     ]},
-    {"8.3 Trabajo pendiente de la fase de catálogo (27 subsecciones)": sec83_entries},
+    {"Verificación final del catálogo": sec83_entries},
     {"Cierre": [
         B("18-el-hilo-que-trato-con-mas-cuidado-que-ningun-otro-ecg.md"),
         P("17-9-referencias-verificadas-related-work.md"),
